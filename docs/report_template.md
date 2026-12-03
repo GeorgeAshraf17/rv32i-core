@@ -25,16 +25,32 @@
 ## 0. Phase 0: Baseline Hazard-Free Datapath Verification
 
 ### 0.1 Test Program Design (`tb/programs/phase0_basic.s`)
-* Explain the instructions included in your Phase 0 program (ALU ops, `lui`, `sw`, `lw`, `ebreak`) and how you ensured there were no data hazards, control hazards, or exceptions.
+The [35-instruction program](../tb/programs/phase0_basic.s) uses independent instructions and NOPs to leave at least three intervening instructions between each register write and its next read. It executes straight through to `ebreak` and uses aligned word addresses from 0 to 16.
+
+The ALU tests cover arithmetic, bitwise operations, shifts and comparisons. For example, comparing −8 with 5 gives 1 for signed `slt` and 0 for unsigned `sltu`. A `lui` and `addi` form `0x12345678` for a store/load round trip. The final sequence adds two loaded values (17 and 7), stores 24 at address 16 and reads it back into x21.
 
 ### 0.2 Verification Results & Waveforms
-* Confirm that `make test PROGRAM=tb/programs/phase0_basic.s` passed on the unmodified starter RTL, and include a waveform screenshot (`dump.vcd`) tracing one instruction moving cleanly through `IF → ID → EX → MEM → WB`.
+
+Verilator 5.054 ran the starter processor RTL under MSYS2 UCRT64. The simulator used the alternate libstdc++ string ABI to resolve a linker error. The testbench initializes and toggles the clock in the same process to resolve the clock initialization warning.
+
+```bash
+make test PROGRAM=tb/programs/phase0_basic.s
+```
+
+```text
+tb_core: EBREAK retired at PC=0x00000088 after 38 cycles (tb/programs/phase0_basic.hex)
+PASS: tb/programs/phase0_basic.hex matches golden_model.py (26 retirements).
+```
+
+The 26 trace entries cover 21 register writes and five stores. The last entry, `00000084 R 21 00000018`, records the final load.
+
+![Phase 0 waveform showing the final load moving through the pipeline and writing x21](phase0-waveform.png)
+
+The figure shows the 330–385 ns interval from the simulation's `dump.vcd`. Follow PC `0x84` through IF, ID and EX at 335, 345 and 355 ns. The MEM and WB pipeline registers hold PC + 4, so the same instruction appears as `0x88` at 365 and 375 ns. At 375 ns writeback is enabled, the destination is `0x15` (x21) and the data is `0x18` (24).
 
 ### 0.3 Explicit AI Usage (Phase 0)
-* **Tool(s) Used:** (e.g., Claude, Gemini, ChatGPT)
-* **Prompts / Questions Asked:**
-* **AI Output Summary:**
-* **Verification & Corrections:** Explain what you checked against Verilator waveforms or `sw/golden_model.py`, and anything you adjusted or corrected.
+
+OpenAI Codex drafted the assembly in response to “phase 0”. Follow-up requests asked how to check Phase 0 against the repository criteria and how to fix the failed build. Codex checked the register spacing, corrected the hexadecimal operand for the assembler's `lui` encoding, and adjusted the simulator build and testbench clock. Verification compared the full RTL retirement trace with the Python golden model and checked the final load in the VCD. Codex rendered the figure from those signal transitions and drafted this section.
 
 ---
 

@@ -36,6 +36,11 @@ VFLAGS = --binary --timing --trace --assert -Wall \
          --top-module $(TOP_MODULE) \
          --Mdir $(BUILD_DIR)
 
+# Use the alternate libstdc++ string ABI for the UCRT64 simulator build.
+ifeq ($(MSYSTEM),UCRT64)
+VFLAGS += -CFLAGS -D_GLIBCXX_USE_CXX11_ABI=0
+endif
+
 .PHONY: all build test assemble clean
 
 all: test

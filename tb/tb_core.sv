@@ -13,7 +13,7 @@
 
 module tb_core;
 
-  logic clk   = 1'b0;
+  logic clk;
   logic rst_n = 1'b0;
 
   core_top dut (
@@ -21,7 +21,10 @@ module tb_core;
       .rst_n(rst_n)
   );
 
-  always #5 clk <= ~clk;
+  initial begin
+    clk = 1'b0;
+    forever #5 clk = ~clk;
+  end
 
   integer trace_fd;
   string  program_hex;
