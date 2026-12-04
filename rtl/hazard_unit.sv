@@ -1,11 +1,5 @@
 // ============================================================
 // hazard_unit.sv — Phase 1 forwarding and load-use stall control
-// ------------------------------------------------------------
-// Phase 1 TODO:
-//   LOAD-USE STALL (stall_if, stall_id, bubble_ex):
-//      When idex_mem_read && (idex_rd_addr != 0) &&
-//           (idex_rd_addr == id_rs1_addr || idex_rd_addr == id_rs2_addr):
-//      Assert stall_if = 1, stall_id = 1, bubble_ex = 1 for 1 cycle.
 // ============================================================
 module hazard_unit import rv32i_pkg::*; (
     input  logic [4:0] id_rs1_addr,
@@ -42,10 +36,12 @@ module hazard_unit import rv32i_pkg::*; (
   assign fwd_a_sel = forward_sel(idex_rs1_addr);
   assign fwd_b_sel = forward_sel(idex_rs2_addr);
 
-  always_comb begin
-    stall_if  = 1'b0;
-    stall_id  = 1'b0;
-    bubble_ex = 1'b0;
-  end
+  // Hold the consumer in ID while the load advances and a bubble enters EX.
+  logic load_use;
+  assign load_use = idex_mem_read && (idex_rd_addr != 5'd0) &&
+                    ((idex_rd_addr == id_rs1_addr) || (idex_rd_addr == id_rs2_addr));
+  assign stall_if  = load_use;
+  assign stall_id  = load_use;
+  assign bubble_ex = load_use;
 
 endmodule : hazard_unit

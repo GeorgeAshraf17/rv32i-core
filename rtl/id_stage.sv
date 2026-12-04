@@ -28,8 +28,6 @@ module id_stage import rv32i_pkg::*; (
   assign opcode   = instr[6:0];
   assign funct3   = instr[14:12];
   assign funct7   = instr[31:25];
-  assign rs1_addr = instr[19:15];
-  assign rs2_addr = instr[24:20];
   assign rd_addr  = instr[11:7];
 
   regfile regfile_inst (
@@ -58,10 +56,15 @@ module id_stage import rv32i_pkg::*; (
   always_comb begin
     ctrl = '0;
     imm  = 32'd0;
+    // Unused source fields must not create load-use dependencies.
+    rs1_addr = 5'd0;
+    rs2_addr = 5'd0;
 
     unique case (opcode)
 
       7'b0110011: begin // R-type
+        rs1_addr = instr[19:15];
+        rs2_addr = instr[24:20];
         ctrl.reg_write = 1'b1;
         ctrl.opa_sel   = OP_A_RS1;
         ctrl.opb_sel   = OP_B_RS2;
@@ -85,6 +88,7 @@ module id_stage import rv32i_pkg::*; (
       end
 
       7'b0010011: begin // I-type ALU
+        rs1_addr = instr[19:15];
         ctrl.reg_write = 1'b1;
         ctrl.opa_sel   = OP_A_RS1;
         ctrl.opb_sel   = OP_B_IMM;
@@ -109,6 +113,7 @@ module id_stage import rv32i_pkg::*; (
       7'b0000011: begin // Loads
         if (funct3 == 3'b000 || funct3 == 3'b001 || funct3 == 3'b010 ||
             funct3 == 3'b100 || funct3 == 3'b101) begin
+          rs1_addr = instr[19:15];
           ctrl.reg_write    = 1'b1;
           ctrl.mem_read     = 1'b1;
           ctrl.opa_sel      = OP_A_RS1;
@@ -125,6 +130,8 @@ module id_stage import rv32i_pkg::*; (
 
       7'b0100011: begin // Stores
         if (funct3 == 3'b000 || funct3 == 3'b001 || funct3 == 3'b010) begin
+          rs1_addr = instr[19:15];
+          rs2_addr = instr[24:20];
           ctrl.mem_write = 1'b1;
           ctrl.opa_sel   = OP_A_RS1;
           ctrl.opb_sel   = OP_B_IMM;
@@ -162,6 +169,7 @@ module id_stage import rv32i_pkg::*; (
       end
 
       7'b1100111: begin // JALR
+        rs1_addr = instr[19:15];
         ctrl.reg_write = 1'b1;
         ctrl.is_jump   = 1'b1;
         ctrl.opa_sel   = OP_A_RS1;
