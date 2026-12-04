@@ -222,6 +222,7 @@ module core_top import rv32i_pkg::*; (
       .idex_mem_read  (idex_valid_q && idex_ctrl_q.mem_read),
       .exmem_rd_addr  (exmem_rd_addr_q),
       .exmem_reg_write(exmem_valid_q && exmem_ctrl_q.reg_write),
+      .exmem_mem_read (exmem_ctrl_q.mem_read),
       .memwb_rd_addr  (memwb_rd_addr_q),
       .memwb_reg_write(memwb_valid_q && memwb_ctrl_q.reg_write),
       .fwd_a_sel      (fwd_a_sel),
