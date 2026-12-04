@@ -232,4 +232,16 @@ module core_top import rv32i_pkg::*; (
       .bubble_ex      (bubble_ex)
   );
 
+  // When both stages write the same register, the newer ready value wins.
+  always @(posedge clk) begin
+    if (idex_valid_q && exmem_valid_q && exmem_ctrl_q.reg_write &&
+        !exmem_ctrl_q.mem_read && wb_rd_we && exmem_rd_addr_q != 5'd0 &&
+        exmem_rd_addr_q == wb_rd_addr) begin
+      if (idex_rs1_addr_q == exmem_rd_addr_q)
+        assert (fwd_a_sel == 2'b01) else $error("rs1 forwarding must select EX/MEM");
+      if (idex_rs2_addr_q == exmem_rd_addr_q)
+        assert (fwd_b_sel == 2'b01) else $error("rs2 forwarding must select EX/MEM");
+    end
+  end
+
 endmodule : core_top
