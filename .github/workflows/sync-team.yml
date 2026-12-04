@@ -1,0 +1,24 @@
+name: Sync team branches
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+concurrency: sync-team-branches
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy team commits into team/* branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --bare team.git
+          cd team.git
+          git fetch --no-tags https://github.com/Kareem-Zakaria51/RV32I-Pipelined-Processor.git 'refs/heads/*:refs/heads/team/*'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" 'refs/heads/team/*:refs/heads/team/*'
