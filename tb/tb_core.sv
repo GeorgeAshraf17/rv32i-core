@@ -83,77 +83,83 @@ module tb_core;
 
 
   // ================= Load-Use Functional Coverage (Bonus) =================
-  logic cov_lu_stall;
-  logic cov_lu_rs1_match;
-  logic cov_lu_rs2_match;
-  logic cov_lu_rs1_only;
-  logic cov_lu_rs2_only;
-  logic cov_lu_both;
-  logic cov_lu_x0_no_stall;
-  logic cov_lu_prev;
-  logic cov_lu_prev2;
-  logic cov_lu_memwb_fwd;
+  logic cov_stall, cov_rs1_m, cov_rs2_m;
+  logic cov_rs1_only, cov_rs2_only, cov_both;
+  logic cov_x0_no_stall, cov_store_data, cov_load_base, cov_override;
+  logic cov_stall_prev;
 
-  int cov_cnt_total;
-  int cov_cnt_rs1_only;
-  int cov_cnt_rs2_only;
-  int cov_cnt_both;
-  int cov_cnt_x0_no_stall;
-  int cov_cnt_memwb_fwd;
+  int cnt_total, cnt_rs1_only, cnt_rs2_only, cnt_both, cnt_x0_no_stall;
+  int cnt_store_data, cnt_load_base, cnt_override, cnt_double_stall;
 
-  assign cov_lu_stall       = dut.hazard_unit_inst.stall_if &&
-                              dut.hazard_unit_inst.stall_id &&
-                              dut.hazard_unit_inst.bubble_ex;
-  assign cov_lu_rs1_match   = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs1_addr);
-  assign cov_lu_rs2_match   = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs2_addr);
-  assign cov_lu_rs1_only    = cov_lu_stall &&  cov_lu_rs1_match && !cov_lu_rs2_match;
-  assign cov_lu_rs2_only    = cov_lu_stall && !cov_lu_rs1_match &&  cov_lu_rs2_match;
-  assign cov_lu_both        = cov_lu_stall &&  cov_lu_rs1_match &&  cov_lu_rs2_match;
-  assign cov_lu_x0_no_stall = dut.hazard_unit_inst.idex_mem_read &&
-                              (dut.hazard_unit_inst.idex_rd_addr == 5'd0) &&
-                              !cov_lu_stall;
-  assign cov_lu_memwb_fwd   = cov_lu_prev2 &&
-                              ((dut.hazard_unit_inst.fwd_a_sel == 2'b10) ||
-                               (dut.hazard_unit_inst.fwd_b_sel == 2'b10));
+  assign cov_stall = dut.hazard_unit_inst.stall_if &&
+                     dut.hazard_unit_inst.stall_id &&
+                     dut.hazard_unit_inst.bubble_ex;
+  assign cov_rs1_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs1_addr);
+  assign cov_rs2_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs2_addr);
+
+  assign cov_rs1_only = cov_stall &&  cov_rs1_m && !cov_rs2_m;
+  assign cov_rs2_only = cov_stall && !cov_rs1_m &&  cov_rs2_m;
+  assign cov_both     = cov_stall &&  cov_rs1_m &&  cov_rs2_m;
+
+  assign cov_x0_no_stall = dut.hazard_unit_inst.idex_mem_read &&
+                           (dut.hazard_unit_inst.idex_rd_addr == 5'd0) && !cov_stall;
+
+  // consumer in ID is a store and its data register (rs2) matches the load
+  assign cov_store_data = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_write && cov_rs2_m;
+  // consumer in ID is a load and its base register (rs1) matches the load
+  assign cov_load_base  = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_read && cov_rs1_m;
+  // an older ALU writer to the same register sits in MEM while the load is in EX
+  assign cov_override   = cov_stall &&
+                          dut.hazard_unit_inst.exmem_reg_write &&
+                          !dut.hazard_unit_inst.exmem_mem_read &&
+                          (dut.hazard_unit_inst.exmem_rd_addr == dut.hazard_unit_inst.idex_rd_addr);
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      cov_lu_prev         <= 1'b0;
-      cov_lu_prev2        <= 1'b0;
-      cov_cnt_total       <= 0;
-      cov_cnt_rs1_only    <= 0;
-      cov_cnt_rs2_only    <= 0;
-      cov_cnt_both        <= 0;
-      cov_cnt_x0_no_stall <= 0;
-      cov_cnt_memwb_fwd   <= 0;
+      cov_stall_prev <= 1'b0;
+      cnt_total <= 0; cnt_rs1_only <= 0; cnt_rs2_only <= 0; cnt_both <= 0;
+      cnt_x0_no_stall <= 0; cnt_store_data <= 0; cnt_load_base <= 0;
+      cnt_override <= 0; cnt_double_stall <= 0;
     end else begin
-      cov_lu_prev  <= cov_lu_stall;
-      cov_lu_prev2 <= cov_lu_prev;
+      cov_stall_prev <= cov_stall;
 
-      if (cov_lu_stall)       cov_cnt_total       <= cov_cnt_total + 1;
-      if (cov_lu_rs1_only)    cov_cnt_rs1_only    <= cov_cnt_rs1_only + 1;
-      if (cov_lu_rs2_only)    cov_cnt_rs2_only    <= cov_cnt_rs2_only + 1;
-      if (cov_lu_both)        cov_cnt_both        <= cov_cnt_both + 1;
-      if (cov_lu_x0_no_stall) cov_cnt_x0_no_stall <= cov_cnt_x0_no_stall + 1;
-      if (cov_lu_memwb_fwd)   cov_cnt_memwb_fwd   <= cov_cnt_memwb_fwd + 1;
+      if (cov_stall)        cnt_total       <= cnt_total + 1;
+      if (cov_rs1_only)     cnt_rs1_only    <= cnt_rs1_only + 1;
+      if (cov_rs2_only)     cnt_rs2_only    <= cnt_rs2_only + 1;
+      if (cov_both)         cnt_both        <= cnt_both + 1;
+      if (cov_x0_no_stall)  cnt_x0_no_stall <= cnt_x0_no_stall + 1;
+      if (cov_store_data)   cnt_store_data  <= cnt_store_data + 1;
+      if (cov_load_base)    cnt_load_base   <= cnt_load_base + 1;
+      if (cov_override)     cnt_override    <= cnt_override + 1;
 
-      cover (cov_lu_stall);
-      cover (cov_lu_rs1_only);
-      cover (cov_lu_rs2_only);
-      cover (cov_lu_both);
-      cover (cov_lu_x0_no_stall);
-      cover (cov_lu_memwb_fwd);
+      // Exactly one stall cycle per load-use event: never two stall cycles in a row
+      if (cov_stall && cov_stall_prev) begin
+        cnt_double_stall <= cnt_double_stall + 1;
+        $error("load-use stalled for more than one cycle");
+      end
+
+      cover (cov_stall);
+      cover (cov_rs1_only);
+      cover (cov_rs2_only);
+      cover (cov_both);
+      cover (cov_x0_no_stall);
+      cover (cov_store_data);
+      cover (cov_load_base);
+      cover (cov_override);
     end
   end
 
   final begin
     $display("=== Load-Use Coverage Summary (%s) ===", program_hex);
-    $display("  load_use_stall_total    : %0d", cov_cnt_total);
-    $display("  load_use_rs1_only       : %0d", cov_cnt_rs1_only);
-    $display("  load_use_rs2_only       : %0d", cov_cnt_rs2_only);
-    $display("  load_use_both_rs1_rs2   : %0d", cov_cnt_both);
-    $display("  load_to_x0_no_stall     : %0d", cov_cnt_x0_no_stall);
-    $display("  load_use_then_memwb_fwd : %0d", cov_cnt_memwb_fwd);
+    $display("  load_use_stall_total  : %0d", cnt_total);
+    $display("  load_use_rs1_only     : %0d", cnt_rs1_only);
+    $display("  load_use_rs2_only     : %0d", cnt_rs2_only);
+    $display("  load_use_both         : %0d", cnt_both);
+    $display("  load_to_x0_no_stall   : %0d", cnt_x0_no_stall);
+    $display("  load_use_store_data   : %0d", cnt_store_data);
+    $display("  load_use_load_base    : %0d", cnt_load_base);
+    $display("  load_overrides_alu    : %0d", cnt_override);
+    $display("  double_stall_errors   : %0d (must be 0)", cnt_double_stall);
   end
 
 endmodule : tb_core
