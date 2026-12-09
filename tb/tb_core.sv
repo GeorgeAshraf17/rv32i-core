@@ -81,4 +81,105 @@ module tb_core;
     end
   end
 
+
+  // ================= Load-Use Functional Coverage (Bonus) =================
+  logic cov_stall, cov_rs1_m, cov_rs2_m;
+  logic cov_rs1_only, cov_rs2_only, cov_both;
+  logic cov_x0_no_stall, cov_store_data, cov_load_base, cov_override;
+  logic cov_stall_prev;
+
+  int cnt_total, cnt_rs1_only, cnt_rs2_only, cnt_both, cnt_x0_no_stall;
+  int cnt_store_data, cnt_load_base, cnt_override, cnt_double_stall;
+  int cnt_events, cnt_back_to_back;
+
+  // Identity of the consumer that was stalled in the previous cycle. One hazard
+  // event = one consumer instruction held for one cycle, so two consecutive
+  // stall cycles are only an error if they belong to the SAME consumer.
+  logic [31:0] cov_prev_consumer_pc, cov_prev_consumer_instr;
+
+  assign cov_stall = dut.hazard_unit_inst.stall_if &&
+                     dut.hazard_unit_inst.stall_id &&
+                     dut.hazard_unit_inst.bubble_ex;
+  assign cov_rs1_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs1_addr);
+  assign cov_rs2_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs2_addr);
+
+  assign cov_rs1_only = cov_stall &&  cov_rs1_m && !cov_rs2_m;
+  assign cov_rs2_only = cov_stall && !cov_rs1_m &&  cov_rs2_m;
+  assign cov_both     = cov_stall &&  cov_rs1_m &&  cov_rs2_m;
+
+  assign cov_x0_no_stall = dut.hazard_unit_inst.idex_mem_read &&
+                           (dut.hazard_unit_inst.idex_rd_addr == 5'd0) && !cov_stall;
+
+  // consumer in ID is a store and its data register (rs2) matches the load
+  assign cov_store_data = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_write && cov_rs2_m;
+  // consumer in ID is a load and its base register (rs1) matches the load
+  assign cov_load_base  = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_read && cov_rs1_m;
+  // an older ALU writer to the same register sits in MEM while the load is in EX
+  assign cov_override   = cov_stall &&
+                          dut.hazard_unit_inst.exmem_reg_write &&
+                          !dut.hazard_unit_inst.exmem_mem_read &&
+                          (dut.hazard_unit_inst.exmem_rd_addr == dut.hazard_unit_inst.idex_rd_addr);
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      cov_stall_prev <= 1'b0;
+      cnt_total <= 0; cnt_rs1_only <= 0; cnt_rs2_only <= 0; cnt_both <= 0;
+      cnt_x0_no_stall <= 0; cnt_store_data <= 0; cnt_load_base <= 0;
+      cnt_override <= 0; cnt_double_stall <= 0;
+      cnt_events <= 0; cnt_back_to_back <= 0;
+      cov_prev_consumer_pc <= 32'd0; cov_prev_consumer_instr <= 32'd0;
+    end else begin
+      cov_stall_prev <= cov_stall;
+
+      if (cov_stall)        cnt_total       <= cnt_total + 1;
+      if (cov_rs1_only)     cnt_rs1_only    <= cnt_rs1_only + 1;
+      if (cov_rs2_only)     cnt_rs2_only    <= cnt_rs2_only + 1;
+      if (cov_both)         cnt_both        <= cnt_both + 1;
+      if (cov_x0_no_stall)  cnt_x0_no_stall <= cnt_x0_no_stall + 1;
+      if (cov_store_data)   cnt_store_data  <= cnt_store_data + 1;
+      if (cov_load_base)    cnt_load_base   <= cnt_load_base + 1;
+      if (cov_override)     cnt_override    <= cnt_override + 1;
+
+      // Exactly one stall cycle per load-use EVENT (event = one stalled consumer).
+      // Same consumer stalled in two consecutive cycles -> one hazard lasted too long.
+      // Different consumers in consecutive cycles -> two separate events (allowed).
+      if (cov_stall) begin
+        cov_prev_consumer_pc    <= dut.ifid_pc_q;
+        cov_prev_consumer_instr <= dut.ifid_instr_q;
+        if (cov_stall_prev && dut.ifid_pc_q == cov_prev_consumer_pc &&
+                              dut.ifid_instr_q == cov_prev_consumer_instr) begin
+          cnt_double_stall <= cnt_double_stall + 1;
+          $error("load-use hazard for the same consumer stalled for more than one cycle");
+        end else begin
+          cnt_events <= cnt_events + 1;
+          if (cov_stall_prev) cnt_back_to_back <= cnt_back_to_back + 1;
+        end
+      end
+
+      cover (cov_stall);
+      cover (cov_rs1_only);
+      cover (cov_rs2_only);
+      cover (cov_both);
+      cover (cov_x0_no_stall);
+      cover (cov_store_data);
+      cover (cov_load_base);
+      cover (cov_override);
+    end
+  end
+
+  final begin
+    $display("=== Load-Use Coverage Summary (%s) ===", program_hex);
+    $display("  load_use_stall_total  : %0d", cnt_total);
+    $display("  load_use_events       : %0d", cnt_events);
+    $display("  back_to_back_events   : %0d", cnt_back_to_back);
+    $display("  load_use_rs1_only     : %0d", cnt_rs1_only);
+    $display("  load_use_rs2_only     : %0d", cnt_rs2_only);
+    $display("  load_use_both         : %0d", cnt_both);
+    $display("  load_to_x0_no_stall   : %0d", cnt_x0_no_stall);
+    $display("  load_use_store_data   : %0d", cnt_store_data);
+    $display("  load_use_load_base    : %0d", cnt_load_base);
+    $display("  load_overrides_alu    : %0d", cnt_override);
+    $display("  double_stall_errors   : %0d (must be 0)", cnt_double_stall);
+  end
+
 endmodule : tb_core
