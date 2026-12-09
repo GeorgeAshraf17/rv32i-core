@@ -190,9 +190,20 @@ module id_stage import rv32i_pkg::*; (
         end
       end
 
+      7'b1100011: begin // Branches
+        if (funct3 == 3'b010 || funct3 == 3'b011) begin
+          ctrl.illegal = 1'b1;     // funct3 010/011 are not valid branches
+        end else begin
+          rs1_addr = instr[19:15];
+          rs2_addr = instr[24:20];
+          ctrl.is_branch     = 1'b1;
+          ctrl.branch_funct3 = funct3;
+          ctrl.opa_sel       = OP_A_PC;   // so jump_target = PC + imm
+          imm = imm_b;
+        end
+      end
+
       default: begin
-        // Phase 2: Add 7'b1100011 (Branches: BEQ/BNE/BLT/BGE/BLTU/BGEU)
-        // using imm_b, ctrl.is_branch = 1'b1, and ctrl.branch_funct3 = funct3.
         ctrl.illegal = 1'b1;
       end
     endcase
