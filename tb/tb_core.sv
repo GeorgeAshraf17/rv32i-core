@@ -201,4 +201,37 @@ module tb_core;
     $display("  instructions      : %0d", cnt_instr);
   end
 
+  // ================= Bonus: flushed instructions must not write =================
+  logic prev_redirect, prev_trap;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      prev_redirect <= 1'b0;
+      prev_trap     <= 1'b0;
+    end else begin
+      prev_redirect <= dut.jump_taken_ex;
+      prev_trap     <= dut.trap_ex;
+
+      // 1) After a redirect, the ID/EX slot is a bubble that cannot write
+      assert (!prev_redirect ||
+              (!dut.idex_valid_q && !dut.idex_ctrl_q.reg_write && !dut.idex_ctrl_q.mem_write))
+        else $error("FLUSH: wrong-path instruction survived in ID/EX");
+
+      // 2) The trapping instruction must not reach MEM with write enables
+      assert (!prev_trap ||
+              (!dut.exmem_valid_q && !dut.exmem_ctrl_q.reg_write && !dut.exmem_ctrl_q.mem_write))
+        else $error("TRAP: trapping instruction was not squashed in EX/MEM");
+
+      // 3) An invalid stage never carries a write enable
+      assert (dut.idex_valid_q  || !(dut.idex_ctrl_q.reg_write  | dut.idex_ctrl_q.mem_write))
+        else $error("ID/EX: write enable on an invalid slot");
+      assert (dut.exmem_valid_q || !(dut.exmem_ctrl_q.reg_write | dut.exmem_ctrl_q.mem_write))
+        else $error("EX/MEM: write enable on an invalid slot");
+
+      // Cover: log every misprediction (for the report)
+      if (dut.mispredict_ex)
+        $display("[COVER] t=%0t MISPREDICT pc=0x%08h predicted_taken=%0b actual_taken=%0b",
+                 $time, dut.idex_pc_q, dut.idex_pred_taken_q, dut.br_taken_ex);
+    end
+  end
+
 endmodule : tb_core
