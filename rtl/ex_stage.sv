@@ -21,7 +21,12 @@ module ex_stage import rv32i_pkg::*; (
     output logic [31:0] store_data,
     output logic [31:0] jump_target,
     output logic        jump_taken,
-    output logic        trap        // precise trap: squash this instruction
+    output logic        trap,       // precise trap: squash this instruction
+    input  logic        pred_taken,
+    input  logic [31:0] pred_target,
+    output logic        branch_taken,
+    output logic [31:0] branch_target,
+    output logic        mispredict
 );
 
   logic [31:0] rs1_fwd, rs2_fwd;
@@ -71,10 +76,21 @@ module ex_stage import rv32i_pkg::*; (
     endcase
   end
 
+  assign branch_taken  = ctrl.is_branch & branch_cond;
+  assign branch_target = pc + imm;
+  assign mispredict    = ctrl.is_branch &
+                         ((pred_taken != branch_taken) |
+                          (branch_taken & (pred_target != branch_target)));
+
   always_comb begin
-    jump_taken = ctrl.is_jump | (ctrl.is_branch & branch_cond);
-    if (ctrl.opa_sel == OP_A_RS1) jump_target = (rs1_fwd + imm) & ~32'd1;
-    else                          jump_target = pc + imm;
+    if (ctrl.is_branch) begin
+      // Redirect only on a misprediction: wrong direction or wrong target
+      jump_taken  = mispredict;
+      jump_target = branch_taken ? branch_target : (pc + 32'd4);
+    end else begin
+      jump_taken  = ctrl.is_jump;
+      jump_target = (ctrl.opa_sel == OP_A_RS1) ? ((rs1_fwd + imm) & ~32'd1) : (pc + imm);
+    end
   end
 
   // Misaligned load/store (size: 00=byte, 01=half, 10=word)

@@ -182,4 +182,23 @@ module tb_core;
     $display("  double_stall_errors   : %0d (must be 0)", cnt_double_stall);
   end
 
+  // ================= Branch Prediction Stats (report) =================
+  int cnt_branches, cnt_mispred, cnt_instr;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      cnt_branches <= 0; cnt_mispred <= 0; cnt_instr <= 0;
+    end else begin
+      if (dut.idex_ctrl_q.is_branch) cnt_branches <= cnt_branches + 1;
+      if (dut.mispredict_ex)         cnt_mispred  <= cnt_mispred + 1;
+      if (dut.memwb_valid_q)         cnt_instr    <= cnt_instr + 1;
+    end
+  end
+
+  final begin
+    $display("=== Branch Prediction Stats (%s) ===", program_hex);
+    $display("  branches_executed : %0d", cnt_branches);
+    $display("  mispredictions    : %0d", cnt_mispred);
+    $display("  instructions      : %0d", cnt_instr);
+  end
+
 endmodule : tb_core
