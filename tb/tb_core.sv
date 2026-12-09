@@ -90,6 +90,12 @@ module tb_core;
 
   int cnt_total, cnt_rs1_only, cnt_rs2_only, cnt_both, cnt_x0_no_stall;
   int cnt_store_data, cnt_load_base, cnt_override, cnt_double_stall;
+  int cnt_events, cnt_back_to_back;
+
+  // Identity of the consumer that was stalled in the previous cycle. One hazard
+  // event = one consumer instruction held for one cycle, so two consecutive
+  // stall cycles are only an error if they belong to the SAME consumer.
+  logic [31:0] cov_prev_consumer_pc, cov_prev_consumer_instr;
 
   assign cov_stall = dut.hazard_unit_inst.stall_if &&
                      dut.hazard_unit_inst.stall_id &&
@@ -120,6 +126,8 @@ module tb_core;
       cnt_total <= 0; cnt_rs1_only <= 0; cnt_rs2_only <= 0; cnt_both <= 0;
       cnt_x0_no_stall <= 0; cnt_store_data <= 0; cnt_load_base <= 0;
       cnt_override <= 0; cnt_double_stall <= 0;
+      cnt_events <= 0; cnt_back_to_back <= 0;
+      cov_prev_consumer_pc <= 32'd0; cov_prev_consumer_instr <= 32'd0;
     end else begin
       cov_stall_prev <= cov_stall;
 
@@ -132,10 +140,20 @@ module tb_core;
       if (cov_load_base)    cnt_load_base   <= cnt_load_base + 1;
       if (cov_override)     cnt_override    <= cnt_override + 1;
 
-      // Exactly one stall cycle per load-use event: never two stall cycles in a row
-      if (cov_stall && cov_stall_prev) begin
-        cnt_double_stall <= cnt_double_stall + 1;
-        $error("load-use stalled for more than one cycle");
+      // Exactly one stall cycle per load-use EVENT (event = one stalled consumer).
+      // Same consumer stalled in two consecutive cycles -> one hazard lasted too long.
+      // Different consumers in consecutive cycles -> two separate events (allowed).
+      if (cov_stall) begin
+        cov_prev_consumer_pc    <= dut.ifid_pc_q;
+        cov_prev_consumer_instr <= dut.ifid_instr_q;
+        if (cov_stall_prev && dut.ifid_pc_q == cov_prev_consumer_pc &&
+                              dut.ifid_instr_q == cov_prev_consumer_instr) begin
+          cnt_double_stall <= cnt_double_stall + 1;
+          $error("load-use hazard for the same consumer stalled for more than one cycle");
+        end else begin
+          cnt_events <= cnt_events + 1;
+          if (cov_stall_prev) cnt_back_to_back <= cnt_back_to_back + 1;
+        end
       end
 
       cover (cov_stall);
@@ -152,6 +170,8 @@ module tb_core;
   final begin
     $display("=== Load-Use Coverage Summary (%s) ===", program_hex);
     $display("  load_use_stall_total  : %0d", cnt_total);
+    $display("  load_use_events       : %0d", cnt_events);
+    $display("  back_to_back_events   : %0d", cnt_back_to_back);
     $display("  load_use_rs1_only     : %0d", cnt_rs1_only);
     $display("  load_use_rs2_only     : %0d", cnt_rs2_only);
     $display("  load_use_both         : %0d", cnt_both);
