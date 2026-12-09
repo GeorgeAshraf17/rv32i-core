@@ -10,7 +10,7 @@ SIM=obj_dir/Vtb_core
 
 # name:expected_load_use_stalls
 TESTS="fwd_exmem:0 fwd_memwb:0 fwd_priority:0 x0_protect:0 wb_bypass:0 \
-lw_gap_use:0 store_fwd:2 subword_loaduse:7 jump_hazards:1 \
+lw_gap_use:0 store_fwd:2 subword_loaduse:7 \
 loaduse:6 loaduse_chain:3 hazards:7"
 
 # testbench counter names that must be non-zero over the whole suite

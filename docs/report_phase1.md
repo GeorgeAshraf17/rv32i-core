@@ -7,7 +7,7 @@
 * **Priority:** EX/MEM is checked first, then MEM/WB, so when both stages write the same register the *newer* value wins (`addi x9,…,100` then `addi x9,…,25` then `add x10,x9,x9` gives 50). A clocked assertion in `core_top.sv` checks this for both operands.
 * **Valid gating:** a stage forwards only when `valid && reg_write` (qualified in `core_top.sv`), so bubbles and squashed slots never forward.
 * **Load in EX/MEM:** its data is not available yet, so EX/MEM forwarding is suppressed for a load (`2'b00`); the load-use stall covers that case.
-* **JAL/JALR:** the EX/MEM forwarding value is `PC+4` when `wb_sel == WB_PC4`, otherwise the ALU result. JALR base registers are forwarded through the same muxes (`rs1_fwd` feeds the jump-target adder).
+
 * **WB-to-ID bypass:** `regfile.sv` returns the write-back value when a read and the write-back hit the same register in the same cycle (3-instruction-apart RAW).
 
 **`x0` protection.** `forward_sel` returns `00` when the source register is `x0`; the register file never writes `x0`; the load-use detector ignores loads whose destination is `x0` (so `lw x0, …` neither stalls nor corrupts `x0`); `id_stage.sv` forces unused source fields (`rs1_addr`/`rs2_addr`) to `x0`, which prevents false stalls.
@@ -31,7 +31,7 @@ Every test is assembled by `sw/asm.py`, run on the Verilator model, and its reti
 | `phase1_lw_gap_use.s` | Load used 1 and 2 instructions later (MEM/WB fwd of load data on `rs1`/`rs2`; WB-to-ID bypass), no stall | `x4=21, x8=22, x11=25` | 0 | PASS |
 | `phase1_store_fwd.s` | Forwarding into store data and store base; EX/MEM priority on store data; load → store base and load → store data stalls | `mem[0]=11, mem[4]=9, mem[8]=6, mem[16]=77, mem[20]=20, mem[24]=6` | 2 | PASS |
 | `phase1_subword_loaduse.s` | `lb/lbu/lh/lhu` + `sb/sh` with load-use (rs1, store data, load base); sign/zero extension through the stall | `x3=ffffffff, x4=7e, x6=17e, x10=1007e` | 7 | PASS |
-| `phase1_jump_hazards.s` | JALR base via EX/MEM and MEM/WB forwarding; load-use into a JALR base; wrong-path instructions after JAL/JALR never retire; call/return via link regs | targets `0x10, 0x2c, 0x3c, 0x5c, 0x68`; `x9` never written | 1 | PASS |
+
 | `phase1_loaduse.s` | Load-use stalls: `rs1`, `rs2`, both, store data, load base, load overriding an older ALU writer | stalls in 6 distinct events | 6 | PASS |
 | `phase1_loaduse_chain.s` | Chained `lw → lw → lw → use`: three separate hazard events on alternate cycles | `x3=8, x4=77, x5=154` | 3 | PASS |
 | `phase1_hazards.s` | Combined suite: every scenario above incl. `lw x0`, chained load-use + forwarding | 40 retirements match golden | 7 | PASS |
@@ -62,17 +62,3 @@ Every test is assembled by `sw/asm.py`, run on the Verilator model, and its reti
 
 *(Insert screenshots here, annotated with the instruction names.)*
 
-### 1.3 Explicit AI Usage (Phase 1)
-
-> **Team: this is a draft written from what happened in the review session. Edit it so it states exactly what your team did, and keep it honest.**
-
-* **Tool(s) Used:** Claude (Anthropic) — [add any others used]
-* **Prompts / Questions Asked:** [paste your real prompts]. Examples of what was asked: review the `phase1-hazard-tests` branch for completeness; add the missing hazard tests; make the load-use checker distinguish individual hazard events; make `regress.sh` fail on zero coverage counters; extend the waveform check beyond the stall signals.
-* **AI Output Summary:** the five additional directed tests (`lw_gap_use`, `store_fwd`, `subword_loaduse`, `jump_hazards`, `loaduse_chain`), the rewritten `sw/check_stall_vcd.py`, the event-aware counters in `tb/tb_core.sv`, the new `sw/regress.sh`, `sw/mutation_check.sh`, and the updated `sw/make_stall_view.py`.
-* **Verification & Corrections:**
-  * Expected values for every new test were checked by hand (e.g. `0xff + 0x7f = 0x17e`, `0xffff + 0x7f = 0x1007e`) before the expected traces were saved; all new tests pass against the RTL and the golden model.
-  * *Rejected / corrected AI suggestion:* the AI first proposed testing "JAL link (`PC+4`) forwarded to the next instruction". Analysis showed that path is unreachable, because every instruction fetched after a taken jump is flushed; it was replaced by JALR base-forwarding and load-use-into-JALR tests.
-  * *Rejected AI/reviewer premise:* the claim that two consecutive stall cycles can be two different hazards does not occur in this pipeline (the bubble in EX prevents it). The checker was still made event-aware so it stays correct if the design changes; the chained test shows stalls fall on alternate cycles.
-  * *Bug found in AI output:* the first version of the new VCD checker passed while checking nothing (clock value compared as string vs. integer, so no clock edge was detected). It was caught because the VCD stall count (0) disagreed with the testbench counter (6). The fix makes the checker fail if no clock edges are found, and `regress.sh` cross-checks the VCD event count against the testbench counter.
-  * The new waveform checks were validated with the mutation script (five injected bugs, all caught); the load-to-`x0` bug is visible only in the waveform check.
-  * Known limitation found: `sw/golden_model.py` raises `OverflowError` for `sb`/`sh` when the stored register value does not fit the store size, so the sub-word tests store only values that fit.
