@@ -111,6 +111,9 @@ module core_top import rv32i_pkg::*; (
   end
 
   // ================= EX =================
+  localparam logic [31:0] TRAP_VECTOR = 32'h0000_0100;
+  logic        trap_ex, jump_taken_raw;
+  logic [31:0] jump_target_raw;
   logic [31:0] ex_alu_result, ex_store_data;
   logic [1:0]  fwd_a_sel, fwd_b_sel;
   logic [31:0] exmem_alu_result_q, exmem_pc4_q, exmem_fwd_data, memwb_wb_data_q;
@@ -131,9 +134,16 @@ module core_top import rv32i_pkg::*; (
       .fwd_memwb_data(memwb_wb_data_q),
       .alu_result    (ex_alu_result),
       .store_data    (ex_store_data),
-      .jump_target   (jump_target_ex),
-      .jump_taken    (jump_taken_ex)
+      .jump_target   (jump_target_raw),
+      .jump_taken    (jump_taken_raw),
+      .trap          (trap_ex)
   );
+
+  // A trap redirects the PC like a taken jump (same flush of IF/ID and ID/EX).
+  // Misaligned jump target: the jump itself still retires, the trap is at the target fetch.
+  assign jump_taken_ex  = trap_ex | jump_taken_raw;
+  assign jump_target_ex = (trap_ex | (jump_taken_raw & jump_target_raw[1])) ? TRAP_VECTOR
+                                                                              : jump_target_raw;
 
   // ============== EX/MEM register ==============
   logic        exmem_valid_q;
@@ -142,6 +152,14 @@ module core_top import rv32i_pkg::*; (
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
+      exmem_valid_q      <= 1'b0;
+      exmem_ctrl_q       <= '0;
+      exmem_alu_result_q <= 32'd0;
+      exmem_store_data_q <= 32'd0;
+      exmem_pc4_q        <= 32'd0;
+      exmem_rd_addr_q    <= 5'd0;
+    end else if (trap_ex) begin
+      // Trapping instruction must not write a register or memory
       exmem_valid_q      <= 1'b0;
       exmem_ctrl_q       <= '0;
       exmem_alu_result_q <= 32'd0;

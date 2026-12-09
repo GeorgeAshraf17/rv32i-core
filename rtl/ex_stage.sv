@@ -20,7 +20,8 @@ module ex_stage import rv32i_pkg::*; (
     output logic [31:0] alu_result,
     output logic [31:0] store_data,
     output logic [31:0] jump_target,
-    output logic        jump_taken
+    output logic        jump_taken,
+    output logic        trap        // precise trap: squash this instruction
 );
 
   logic [31:0] rs1_fwd, rs2_fwd;
@@ -75,5 +76,21 @@ module ex_stage import rv32i_pkg::*; (
     if (ctrl.opa_sel == OP_A_RS1) jump_target = (rs1_fwd + imm) & ~32'd1;
     else                          jump_target = pc + imm;
   end
+
+  // Misaligned load/store (size: 00=byte, 01=half, 10=word)
+  logic mem_misaligned;
+  always_comb begin
+    mem_misaligned = 1'b0;
+    if (ctrl.mem_read || ctrl.mem_write) begin
+      case (ctrl.mem_size)
+        2'b01:   mem_misaligned = alu_result[0];
+        2'b10:   mem_misaligned = |alu_result[1:0];
+        default: mem_misaligned = 1'b0;
+      endcase
+    end
+  end
+
+  // ctrl is all-zero for bubbles, so no valid check is needed here
+  assign trap = ctrl.illegal | ctrl.is_ecall | mem_misaligned;
 
 endmodule : ex_stage
