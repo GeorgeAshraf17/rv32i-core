@@ -1,0 +1,577 @@
+make: Nothing to be done for 'build'.
+=== branch_all_6_types_taken_nottaken (tb/programs/phase2_branch_all.s) ===
+asm.py: assembled 47 instructions -> tb/programs/phase2_branch_all.hex
+[COVER] t=105000 MISPREDICT pc=0x0000001c predicted_taken=0 actual_taken=1
+[COVER] t=155000 MISPREDICT pc=0x00000030 predicted_taken=0 actual_taken=1
+[COVER] t=205000 MISPREDICT pc=0x00000044 predicted_taken=0 actual_taken=1
+[COVER] t=255000 MISPREDICT pc=0x00000058 predicted_taken=0 actual_taken=1
+[COVER] t=305000 MISPREDICT pc=0x0000006c predicted_taken=0 actual_taken=1
+[COVER] t=355000 MISPREDICT pc=0x00000080 predicted_taken=0 actual_taken=1
+tb_core: EBREAK retired at PC=0x000000b8 after 50 cycles (tb/programs/phase2_branch_all.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_branch_all.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_branch_all.hex) ===
+  branches_executed : 12
+  mispredictions    : 6
+  instructions      : 35
+golden_model: halted (EBREAK at PC=0x000000b8)
+golden_model: 16 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_branch_all.s -> tb/programs/phase2_branch_all.hex ==
+== Running RTL simulation on tb/programs/phase2_branch_all.hex ==
+== Running golden model on tb/programs/phase2_branch_all.hex ==
+PASS: tb/programs/phase2_branch_all.hex matches golden_model.py (16 retirements).
+=== branch_forwarding_load_use_basic (tb/programs/phase2_branch_hazard.s) ===
+asm.py: assembled 17 instructions -> tb/programs/phase2_branch_hazard.hex
+[COVER] t=55000 MISPREDICT pc=0x00000008 predicted_taken=0 actual_taken=1
+[COVER] t=125000 MISPREDICT pc=0x00000020 predicted_taken=0 actual_taken=1
+[COVER] t=165000 MISPREDICT pc=0x00000030 predicted_taken=0 actual_taken=1
+tb_core: EBREAK retired at PC=0x00000040 after 21 cycles (tb/programs/phase2_branch_hazard.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_branch_hazard.hex) ===
+  load_use_stall_total  : 1
+  load_use_events       : 1
+  back_to_back_events   : 0
+  load_use_rs1_only     : 1
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_branch_hazard.hex) ===
+  branches_executed : 3
+  mispredictions    : 3
+  instructions      : 11
+golden_model: halted (EBREAK at PC=0x00000040)
+golden_model: 7 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_branch_hazard.s -> tb/programs/phase2_branch_hazard.hex ==
+== Running RTL simulation on tb/programs/phase2_branch_hazard.hex ==
+== Running golden model on tb/programs/phase2_branch_hazard.hex ==
+PASS: tb/programs/phase2_branch_hazard.hex matches golden_model.py (7 retirements).
+=== branch_forwarding_all_paths (tb/programs/phase2_branch_fwd_all.s) ===
+asm.py: assembled 27 instructions -> tb/programs/phase2_branch_fwd_all.hex
+[COVER] t=55000 MISPREDICT pc=0x00000008 predicted_taken=0 actual_taken=1
+[COVER] t=105000 MISPREDICT pc=0x00000018 predicted_taken=0 actual_taken=1
+[COVER] t=185000 MISPREDICT pc=0x00000034 predicted_taken=0 actual_taken=1
+[COVER] t=285000 MISPREDICT pc=0x00000054 predicted_taken=0 actual_taken=1
+tb_core: EBREAK retired at PC=0x00000068 after 35 cycles (tb/programs/phase2_branch_fwd_all.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_branch_fwd_all.hex) ===
+  load_use_stall_total  : 1
+  load_use_events       : 1
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 1
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_branch_fwd_all.hex) ===
+  branches_executed : 6
+  mispredictions    : 4
+  instructions      : 23
+golden_model: halted (EBREAK at PC=0x00000068)
+golden_model: 16 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_branch_fwd_all.s -> tb/programs/phase2_branch_fwd_all.hex ==
+== Running RTL simulation on tb/programs/phase2_branch_fwd_all.hex ==
+== Running golden model on tb/programs/phase2_branch_fwd_all.hex ==
+PASS: tb/programs/phase2_branch_fwd_all.hex matches golden_model.py (16 retirements).
+=== wrong_path_no_side_effects (tb/programs/phase2_wrongpath.s) ===
+asm.py: assembled 12 instructions -> tb/programs/phase2_wrongpath.hex
+[COVER] t=75000 MISPREDICT pc=0x00000010 predicted_taken=0 actual_taken=1
+[COVER] t=155000 MISPREDICT pc=0x00000010 predicted_taken=1 actual_taken=0
+[COVER] t=205000 MISPREDICT pc=0x0000001c predicted_taken=0 actual_taken=1
+tb_core: EBREAK retired at PC=0x0000002c after 25 cycles (tb/programs/phase2_wrongpath.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_wrongpath.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_wrongpath.hex) ===
+  branches_executed : 5
+  mispredictions    : 3
+  instructions      : 16
+golden_model: halted (EBREAK at PC=0x0000002c)
+golden_model: 10 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_wrongpath.s -> tb/programs/phase2_wrongpath.hex ==
+== Running RTL simulation on tb/programs/phase2_wrongpath.hex ==
+== Running golden model on tb/programs/phase2_wrongpath.hex ==
+PASS: tb/programs/phase2_wrongpath.hex matches golden_model.py (10 retirements).
+=== predictor_sample_branch (tb/programs/sample_branch.s) ===
+asm.py: assembled 8 instructions -> tb/programs/sample_branch.hex
+[COVER] t=85000 MISPREDICT pc=0x00000014 predicted_taken=0 actual_taken=1
+[COVER] t=225000 MISPREDICT pc=0x00000014 predicted_taken=1 actual_taken=0
+tb_core: EBREAK retired at PC=0x0000001c after 27 cycles (tb/programs/sample_branch.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/sample_branch.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/sample_branch.hex) ===
+  branches_executed : 5
+  mispredictions    : 2
+  instructions      : 20
+golden_model: halted (EBREAK at PC=0x0000001c)
+golden_model: 14 retirements written to golden_log.txt
+== Assembling tb/programs/sample_branch.s -> tb/programs/sample_branch.hex ==
+== Running RTL simulation on tb/programs/sample_branch.hex ==
+== Running golden model on tb/programs/sample_branch.hex ==
+PASS: tb/programs/sample_branch.hex matches golden_model.py (14 retirements).
+=== nested_loops_alternating_branch (tb/programs/phase2_pred_loops.s) ===
+asm.py: assembled 15 instructions -> tb/programs/phase2_pred_loops.hex
+[COVER] t=95000 MISPREDICT pc=0x00000018 predicted_taken=0 actual_taken=1
+[COVER] t=175000 MISPREDICT pc=0x00000018 predicted_taken=1 actual_taken=0
+[COVER] t=215000 MISPREDICT pc=0x00000020 predicted_taken=0 actual_taken=1
+[COVER] t=255000 MISPREDICT pc=0x0000002c predicted_taken=0 actual_taken=1
+[COVER] t=385000 MISPREDICT pc=0x00000018 predicted_taken=1 actual_taken=0
+[COVER] t=425000 MISPREDICT pc=0x00000020 predicted_taken=1 actual_taken=0
+[COVER] t=585000 MISPREDICT pc=0x00000018 predicted_taken=1 actual_taken=0
+[COVER] t=625000 MISPREDICT pc=0x00000020 predicted_taken=0 actual_taken=1
+[COVER] t=775000 MISPREDICT pc=0x00000018 predicted_taken=1 actual_taken=0
+[COVER] t=815000 MISPREDICT pc=0x00000020 predicted_taken=1 actual_taken=0
+[COVER] t=865000 MISPREDICT pc=0x0000002c predicted_taken=1 actual_taken=0
+tb_core: EBREAK retired at PC=0x00000038 after 92 cycles (tb/programs/phase2_pred_loops.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_pred_loops.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_pred_loops.hex) ===
+  branches_executed : 20
+  mispredictions    : 11
+  instructions      : 67
+golden_model: halted (EBREAK at PC=0x00000038)
+golden_model: 46 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_pred_loops.s -> tb/programs/phase2_pred_loops.hex ==
+== Running RTL simulation on tb/programs/phase2_pred_loops.hex ==
+== Running golden model on tb/programs/phase2_pred_loops.hex ==
+PASS: tb/programs/phase2_pred_loops.hex matches golden_model.py (46 retirements).
+=== phase1_hazards_sample (tb/programs/sample_hazards.s) ===
+asm.py: assembled 8 instructions -> tb/programs/sample_hazards.hex
+tb_core: EBREAK retired at PC=0x0000001c after 12 cycles (tb/programs/sample_hazards.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/sample_hazards.hex) ===
+  load_use_stall_total  : 1
+  load_use_events       : 1
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 1
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/sample_hazards.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 8
+golden_model: halted (EBREAK at PC=0x0000001c)
+golden_model: 7 retirements written to golden_log.txt
+== Assembling tb/programs/sample_hazards.s -> tb/programs/sample_hazards.hex ==
+== Running RTL simulation on tb/programs/sample_hazards.hex ==
+== Running golden model on tb/programs/sample_hazards.hex ==
+PASS: tb/programs/sample_hazards.hex matches golden_model.py (7 retirements).
+=== trap_ecall (tb/programs/phase2_trap_ecall.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_ecall.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_ecall.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_ecall.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_ecall.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_ecall.s -> tb/programs/phase2_trap_ecall.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_ecall.hex ==
+== Running golden model on tb/programs/phase2_trap_ecall.hex ==
+PASS: tb/programs/phase2_trap_ecall.hex matches golden_model.py (3 retirements).
+=== trap_illegal (tb/programs/phase2_trap_illegal.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_illegal.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_illegal.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal.s -> tb/programs/phase2_trap_illegal.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal.hex ==
+== Running golden model on tb/programs/phase2_trap_illegal.hex ==
+PASS: tb/programs/phase2_trap_illegal.hex matches golden_model.py (3 retirements).
+=== trap_illegal_sys (tb/programs/phase2_trap_illegal_sys.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_sys.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_illegal_sys.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_sys.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_illegal_sys.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_sys.s -> tb/programs/phase2_trap_illegal_sys.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_sys.hex ==
+== Running golden model on tb/programs/phase2_trap_illegal_sys.hex ==
+PASS: tb/programs/phase2_trap_illegal_sys.hex matches golden_model.py (3 retirements).
+=== trap_lw_misaligned (tb/programs/phase2_trap_lw_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_lw_misaligned.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_lw_misaligned.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_lw_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_lw_misaligned.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_lw_misaligned.s -> tb/programs/phase2_trap_lw_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_lw_misaligned.hex ==
+== Running golden model on tb/programs/phase2_trap_lw_misaligned.hex ==
+PASS: tb/programs/phase2_trap_lw_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_lh_misaligned (tb/programs/phase2_trap_lh_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_lh_misaligned.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_lh_misaligned.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_lh_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_lh_misaligned.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_lh_misaligned.s -> tb/programs/phase2_trap_lh_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_lh_misaligned.hex ==
+== Running golden model on tb/programs/phase2_trap_lh_misaligned.hex ==
+PASS: tb/programs/phase2_trap_lh_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_sw_misaligned (tb/programs/phase2_trap_sw_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_sw_misaligned.hex
+tb_core: EBREAK retired at PC=0x00000108 after 11 cycles (tb/programs/phase2_trap_sw_misaligned.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_sw_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_sw_misaligned.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 5
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 4 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_sw_misaligned.s -> tb/programs/phase2_trap_sw_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_sw_misaligned.hex ==
+== Running golden model on tb/programs/phase2_trap_sw_misaligned.hex ==
+PASS: tb/programs/phase2_trap_sw_misaligned.hex matches golden_model.py (4 retirements).
+=== trap_jalr_misalign (tb/programs/phase2_trap_jalr_misalign.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_jalr_misalign.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_jalr_misalign.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_jalr_misalign.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_jalr_misalign.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_jalr_misalign.s -> tb/programs/phase2_trap_jalr_misalign.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_jalr_misalign.hex ==
+== Running golden model on tb/programs/phase2_trap_jalr_misalign.hex ==
+PASS: tb/programs/phase2_trap_jalr_misalign.hex matches golden_model.py (3 retirements).
+=== trap_jal_misalign (tb/programs/phase2_trap_jal_misalign.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_jal_misalign.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_jal_misalign.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_jal_misalign.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_jal_misalign.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_jal_misalign.s -> tb/programs/phase2_trap_jal_misalign.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_jal_misalign.hex ==
+== Running golden model on tb/programs/phase2_trap_jal_misalign.hex ==
+PASS: tb/programs/phase2_trap_jal_misalign.hex matches golden_model.py (3 retirements).
+=== trap_br_taken_misaligned (tb/programs/phase2_trap_br_taken_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_br_taken_misaligned.hex
+[COVER] t=45000 MISPREDICT pc=0x00000004 predicted_taken=0 actual_taken=1
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_br_taken_misaligned.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_br_taken_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_br_taken_misaligned.hex) ===
+  branches_executed : 1
+  mispredictions    : 1
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_br_taken_misaligned.s -> tb/programs/phase2_trap_br_taken_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_br_taken_misaligned.hex ==
+== Running golden model on tb/programs/phase2_trap_br_taken_misaligned.hex ==
+PASS: tb/programs/phase2_trap_br_taken_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_br_nottaken_misaligned (tb/programs/phase2_trap_br_nottaken_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_br_nottaken_misaligned.hex
+tb_core: EBREAK retired at PC=0x00000010 after 8 cycles (tb/programs/phase2_trap_br_nottaken_misaligned.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_br_nottaken_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_br_nottaken_misaligned.hex) ===
+  branches_executed : 1
+  mispredictions    : 0
+  instructions      : 5
+golden_model: halted (EBREAK at PC=0x00000010)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_br_nottaken_misaligned.s -> tb/programs/phase2_trap_br_nottaken_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_br_nottaken_misaligned.hex ==
+== Running golden model on tb/programs/phase2_trap_br_nottaken_misaligned.hex ==
+PASS: tb/programs/phase2_trap_br_nottaken_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_illegal_slli_f7 (tb/programs/phase2_trap_illegal_slli_f7.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_slli_f7.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_illegal_slli_f7.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_slli_f7.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_illegal_slli_f7.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_slli_f7.s -> tb/programs/phase2_trap_illegal_slli_f7.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_slli_f7.hex ==
+== Running golden model on tb/programs/phase2_trap_illegal_slli_f7.hex ==
+PASS: tb/programs/phase2_trap_illegal_slli_f7.hex matches golden_model.py (3 retirements).
+=== trap_illegal_srli_f7 (tb/programs/phase2_trap_illegal_srli_f7.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_srli_f7.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_illegal_srli_f7.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_srli_f7.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_illegal_srli_f7.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_srli_f7.s -> tb/programs/phase2_trap_illegal_srli_f7.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_srli_f7.hex ==
+== Running golden model on tb/programs/phase2_trap_illegal_srli_f7.hex ==
+PASS: tb/programs/phase2_trap_illegal_srli_f7.hex matches golden_model.py (3 retirements).
+=== trap_illegal_sll_f7 (tb/programs/phase2_trap_illegal_sll_f7.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_sll_f7.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_illegal_sll_f7.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_sll_f7.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_illegal_sll_f7.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_sll_f7.s -> tb/programs/phase2_trap_illegal_sll_f7.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_sll_f7.hex ==
+== Running golden model on tb/programs/phase2_trap_illegal_sll_f7.hex ==
+PASS: tb/programs/phase2_trap_illegal_sll_f7.hex matches golden_model.py (3 retirements).
+=== trap_illegal_branch_f3 (tb/programs/phase2_trap_illegal_branch_f3.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_branch_f3.hex
+tb_core: EBREAK retired at PC=0x00000108 after 10 cycles (tb/programs/phase2_trap_illegal_branch_f3.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_branch_f3.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_trap_illegal_branch_f3.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 4
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_branch_f3.s -> tb/programs/phase2_trap_illegal_branch_f3.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_branch_f3.hex ==
+== Running golden model on tb/programs/phase2_trap_illegal_branch_f3.hex ==
+PASS: tb/programs/phase2_trap_illegal_branch_f3.hex matches golden_model.py (3 retirements).
