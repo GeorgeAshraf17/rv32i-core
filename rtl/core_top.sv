@@ -181,8 +181,7 @@ module core_top import rv32i_pkg::*; (
   // A trap redirects the PC like a taken jump (same flush of IF/ID and ID/EX).
   // Misaligned jump target: the jump itself still retires, the trap is at the target fetch.
   assign jump_taken_ex  = trap_ex | jump_taken_raw;
-  assign jump_target_ex = (trap_ex | (jump_taken_raw & jump_target_raw[1])) ? TRAP_VECTOR
-                                                                              : jump_target_raw;
+  assign jump_target_ex = trap_ex ? TRAP_VECTOR : jump_target_raw;
 
   // ============== EX/MEM register ==============
   logic        exmem_valid_q;

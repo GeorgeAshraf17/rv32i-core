@@ -107,6 +107,14 @@ module ex_stage import rv32i_pkg::*; (
   end
 
   // ctrl is all-zero for bubbles, so no valid check is needed here
-  assign trap = ctrl.illegal | ctrl.is_ecall | mem_misaligned;
+  // Instruction-address-misaligned: only for a jump that is ACTUALLY taken
+  // (jal/jalr always, branch only when its condition holds).
+  logic target_misaligned;
+  always_comb begin
+    if (ctrl.is_branch) target_misaligned = branch_taken & branch_target[1];
+    else                target_misaligned = ctrl.is_jump  & jump_target[1];
+  end
+
+  assign trap = ctrl.illegal | ctrl.is_ecall | mem_misaligned | target_misaligned;
 
 endmodule : ex_stage

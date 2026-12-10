@@ -101,8 +101,16 @@ module id_stage import rv32i_pkg::*; (
           3'b100:  ctrl.alu_op = ALU_XOR;
           3'b010:  ctrl.alu_op = ALU_SLT;
           3'b011:  ctrl.alu_op = ALU_SLTU;
-          3'b001:  ctrl.alu_op = ALU_SLL;
-          3'b101:  ctrl.alu_op = funct7[5] ? ALU_SRA : ALU_SRL;
+          3'b001: begin
+            ctrl.alu_op = ALU_SLL;
+            if (funct7 != 7'b0000000) begin ctrl.illegal = 1'b1; ctrl.reg_write = 1'b0; end
+          end
+          3'b101: begin
+            ctrl.alu_op = funct7[5] ? ALU_SRA : ALU_SRL;
+            if (funct7 != 7'b0000000 && funct7 != 7'b0100000) begin
+              ctrl.illegal = 1'b1; ctrl.reg_write = 1'b0;
+            end
+          end
           default: begin
             ctrl.illegal   = 1'b1;
             ctrl.reg_write = 1'b0;
@@ -168,15 +176,19 @@ module id_stage import rv32i_pkg::*; (
         imm = imm_j;
       end
 
-      7'b1100111: begin // JALR
-        rs1_addr = instr[19:15];
-        ctrl.reg_write = 1'b1;
-        ctrl.is_jump   = 1'b1;
-        ctrl.opa_sel   = OP_A_RS1;
-        ctrl.opb_sel   = OP_B_IMM;
-        ctrl.alu_op    = ALU_ADD;
-        ctrl.wb_sel    = WB_PC4;
-        imm = imm_i;
+      7'b1100111: begin // JALR (funct3 must be 000)
+        if (funct3 != 3'b000) begin
+          ctrl.illegal = 1'b1;
+        end else begin
+          rs1_addr = instr[19:15];
+          ctrl.reg_write = 1'b1;
+          ctrl.is_jump   = 1'b1;
+          ctrl.opa_sel   = OP_A_RS1;
+          ctrl.opb_sel   = OP_B_IMM;
+          ctrl.alu_op    = ALU_ADD;
+          ctrl.wb_sel    = WB_PC4;
+          imm = imm_i;
+        end
       end
 
       7'b1110011: begin // SYSTEM (EBREAK = halt; ECALL arrives in Phase 2)

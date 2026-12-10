@@ -158,6 +158,10 @@ class RV32ICore:
             }
             if funct3 not in ops:
                 raise Trap(f"illegal I-type funct3={funct3}", pc)
+            if funct3 == 0x1 and funct7 != 0x00:
+                raise Trap(f"illegal SLLI funct7={funct7:#x}", pc)
+            if funct3 == 0x5 and funct7 not in (0x00, 0x20):
+                raise Trap(f"illegal SRLI/SRAI funct7={funct7:#x}", pc)
             result = ops[funct3]()
             self.write_reg(rd, result)
             self.log_reg_write(pc, rd, result)
@@ -194,7 +198,10 @@ class RV32ICore:
             if funct3 not in conds:
                 raise Trap(f"illegal branch funct3={funct3}", pc)
             if conds[funct3]:
-                next_pc = to_u32(pc + imm_b)
+                tgt = to_u32(pc + imm_b)
+                if tgt % 4 != 0:
+                    raise Trap("instruction address misaligned (branch)", pc)
+                next_pc = tgt
 
         elif opcode == 0b0110111:  # LUI
             self.write_reg(rd, imm_u)
@@ -206,12 +213,19 @@ class RV32ICore:
             self.log_reg_write(pc, rd, result)
 
         elif opcode == 0b1101111:  # JAL
+            tgt = to_u32(pc + imm_j)
+            if tgt % 4 != 0:
+                raise Trap("instruction address misaligned (jal)", pc)
             self.write_reg(rd, next_pc)
             self.log_reg_write(pc, rd, next_pc)
-            next_pc = to_u32(pc + imm_j)
+            next_pc = tgt
 
         elif opcode == 0b1100111:  # JALR
+            if funct3 != 0:
+                raise Trap(f"illegal JALR funct3={funct3}", pc)
             target = to_u32((self.read_reg(rs1) + imm_i) & ~1)
+            if target % 4 != 0:
+                raise Trap("instruction address misaligned (jalr)", pc)
             self.write_reg(rd, next_pc)
             self.log_reg_write(pc, rd, next_pc)
             next_pc = target
