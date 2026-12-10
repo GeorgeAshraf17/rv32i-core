@@ -2,6 +2,7 @@
 
 ## 1. Predictor architecture
 - 64 entries, direct-mapped, indexed by PC[7:2], tagged with PC[31:8].
+  The tag is 24 bits wide. After reset every entry is invalid and its counter is 01 (weakly not-taken).
 - Each entry: valid bit, tag, 32-bit BTB target, 2-bit saturating BHT counter.
 - Fetch: on a BTB hit with BHT >= 2 the next PC is the stored target; otherwise PC+4.
   PC priority: EX redirect > prediction > PC+4.
@@ -37,7 +38,7 @@ Instructions executed (testbench WB counter, includes branches and ebreak): 20 a
 CPI static -> dynamic: sample_branch 1.55 -> 1.35; phase2_pred_loops 1.43 -> 1.37.
 The golden/retire log counts only instructions with an architectural effect (14 and 46).
 
-Regression: Phase 2 script 21/21 PASS (exit code 0); Phase 1 `make regress` ALL PASSED;
+Regression: Phase 2 script 23/23 PASS (exit code 0, includes the legal-shift test and the predictor unit test); Phase 1 `make regress` ALL PASSED;
 predictor unit test (tb/tb_bpred.sv) all checks PASS; build has 0 Verilator warnings/errors.
 Logs: docs/phase2_regress_log.txt, docs/phase1_regress_log.txt, docs/bpred_unit_test_log.txt.
 

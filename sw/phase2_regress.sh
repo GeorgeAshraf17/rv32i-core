@@ -30,6 +30,7 @@ run branch_all_6_types_taken_nottaken $P/phase2_branch_all.s
 run branch_forwarding_load_use_basic  $P/phase2_branch_hazard.s
 run branch_forwarding_all_paths       $P/phase2_branch_fwd_all.s
 run wrong_path_no_side_effects        $P/phase2_wrongpath.s
+run shift_immediates_legal            $P/phase2_shift_legal.s
 run predictor_sample_branch           $P/sample_branch.s
 run nested_loops_alternating_branch   $P/phase2_pred_loops.s
 run phase1_hazards_sample             $P/sample_hazards.s
@@ -39,6 +40,15 @@ for t in ecall illegal illegal_sys lw_misaligned lh_misaligned sw_misaligned \
          illegal_slli_f7 illegal_srli_f7 illegal_sll_f7 illegal_branch_f3; do
   run "trap_$t" $P/phase2_trap_$t.s --trap-vector 0x100
 done
+
+# --- predictor unit test (standalone module) ---
+total=$((total+1))
+verilator --binary --timing --top-module tb_bpred rtl/branch_predictor.sv tb/tb_bpred.sv -Mdir obj_bpred >> "$LOG" 2>&1
+if ./obj_bpred/Vtb_bpred 2>&1 | tee -a "$LOG" | grep -q "ALL BPRED TESTS PASSED"; then
+  echo "PASS  predictor_unit_test"
+else
+  echo "FAIL  predictor_unit_test"; fail=$((fail+1))
+fi
 
 echo "----"; echo "$((total-fail))/$total passed (log: $LOG)"
 [ $fail -eq 0 ]

@@ -119,6 +119,32 @@ golden_model: 10 retirements written to golden_log.txt
 == Running RTL simulation on tb/programs/phase2_wrongpath.hex ==
 == Running golden model on tb/programs/phase2_wrongpath.hex ==
 PASS: tb/programs/phase2_wrongpath.hex matches golden_model.py (10 retirements).
+=== shift_immediates_legal (tb/programs/phase2_shift_legal.s) ===
+asm.py: assembled 21 instructions -> tb/programs/phase2_shift_legal.hex
+tb_core: EBREAK retired at PC=0x00000050 after 24 cycles (tb/programs/phase2_shift_legal.hex)
+- tb/tb_core.sv:72: Verilog $finish
+=== Load-Use Coverage Summary (tb/programs/phase2_shift_legal.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+=== Branch Prediction Stats (tb/programs/phase2_shift_legal.hex) ===
+  branches_executed : 0
+  mispredictions    : 0
+  instructions      : 21
+golden_model: halted (EBREAK at PC=0x00000050)
+golden_model: 14 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_shift_legal.s -> tb/programs/phase2_shift_legal.hex ==
+== Running RTL simulation on tb/programs/phase2_shift_legal.hex ==
+== Running golden model on tb/programs/phase2_shift_legal.hex ==
+PASS: tb/programs/phase2_shift_legal.hex matches golden_model.py (14 retirements).
 === predictor_sample_branch (tb/programs/sample_branch.s) ===
 asm.py: assembled 8 instructions -> tb/programs/sample_branch.hex
 [COVER] t=85000 MISPREDICT pc=0x00000014 predicted_taken=0 actual_taken=1
@@ -575,3 +601,29 @@ golden_model: 3 retirements written to golden_log.txt
 == Running RTL simulation on tb/programs/phase2_trap_illegal_branch_f3.hex ==
 == Running golden model on tb/programs/phase2_trap_illegal_branch_f3.hex ==
 PASS: tb/programs/phase2_trap_illegal_branch_f3.hex matches golden_model.py (3 retirements).
+make: Entering directory '/home/refaat_shokry/projects/RV32I-Pipelined-Processor/obj_bpred'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/home/refaat_shokry/projects/RV32I-Pipelined-Processor/obj_bpred'
+PASS: invalid entry -> not taken
+PASS: invalid entry -> target = pc+4
+PASS: first taken allocates BHT=10
+PASS: hit + BHT>=2 -> predict taken
+PASS: BTB returns stored target
+PASS: taken: 10->11
+PASS: taken: saturates at 11
+PASS: not-taken: 11->10
+PASS: 10 still predicts taken
+PASS: not-taken: 10->01
+PASS: 01 predicts not taken
+PASS: not-taken: 01->00
+PASS: not-taken: saturates at 00
+PASS: taken: 00->01
+PASS: taken updates BTB target
+PASS: 01->10 predicts taken again
+PASS: tag mismatch -> not taken
+PASS: tag mismatch -> target = pc+4
+PASS: alias replaces entry, BHT=01
+PASS: old PC now misses (tag mismatch)
+PASS: misaligned target is not learned
+ALL BPRED TESTS PASSED
+- tb/tb_bpred.sv:56: Verilog $finish

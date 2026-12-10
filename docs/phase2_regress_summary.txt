@@ -2,6 +2,7 @@ PASS  branch_all_6_types_taken_nottaken
 PASS  branch_forwarding_load_use_basic
 PASS  branch_forwarding_all_paths
 PASS  wrong_path_no_side_effects
+PASS  shift_immediates_legal
 PASS  predictor_sample_branch
 PASS  nested_loops_alternating_branch
 PASS  phase1_hazards_sample
@@ -19,5 +20,6 @@ PASS  trap_illegal_slli_f7
 PASS  trap_illegal_srli_f7
 PASS  trap_illegal_sll_f7
 PASS  trap_illegal_branch_f3
+PASS  predictor_unit_test
 ----
-21/21 passed (log: logs/phase2_regress.log)
+23/23 passed (log: logs/phase2_regress.log)
