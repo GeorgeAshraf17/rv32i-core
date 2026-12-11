@@ -1,6 +1,0 @@
-M1_pc_not_held: CAUGHT by golden(loaduse) waveform(loaduse) golden(hazards) waveform(hazards)
-M2_ifid_not_held: CAUGHT by golden(loaduse) waveform(loaduse) golden(hazards) waveform(hazards)
-M3_no_bubble: CAUGHT by golden(loaduse) waveform(loaduse) golden(hazards) waveform(hazards)
-M4_rs2_ignored: CAUGHT by golden(loaduse) waveform(loaduse) golden(hazards) waveform(hazards)
-M5_x0_load_stalls: CAUGHT by waveform(hazards)
-ALL MUTANTS CAUGHT

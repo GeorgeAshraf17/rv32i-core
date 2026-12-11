@@ -53,9 +53,9 @@ module tb_core;
       cycle_count++;
     end
 
-    $fclose(trace_fd);
-    $display("tb_core: reached MAX_CYCLES (%0d) on %s", max_cycles, program_hex);
-    $finish;
+      $fclose(trace_fd);
+      $fatal(1, "FAIL: reached MAX_CYCLES (%0d) without EBREAK on %s",
+       max_cycles, program_hex);
   end
 
   logic [31:0] retire_pc;
@@ -180,6 +180,58 @@ module tb_core;
     $display("  load_use_load_base    : %0d", cnt_load_base);
     $display("  load_overrides_alu    : %0d", cnt_override);
     $display("  double_stall_errors   : %0d (must be 0)", cnt_double_stall);
+  end
+
+  // ================= Branch Prediction Stats (report) =================
+  int cnt_branches, cnt_mispred, cnt_instr;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      cnt_branches <= 0; cnt_mispred <= 0; cnt_instr <= 0;
+    end else begin
+      if (dut.idex_ctrl_q.is_branch) cnt_branches <= cnt_branches + 1;
+      if (dut.mispredict_ex)         cnt_mispred  <= cnt_mispred + 1;
+      if (dut.memwb_valid_q)         cnt_instr    <= cnt_instr + 1;
+    end
+  end
+
+  final begin
+    $display("=== Branch Prediction Stats (%s) ===", program_hex);
+    $display("  branches_executed : %0d", cnt_branches);
+    $display("  mispredictions    : %0d", cnt_mispred);
+    $display("  instructions      : %0d", cnt_instr);
+  end
+
+  // ================= Bonus: flushed instructions must not write =================
+  logic prev_redirect, prev_trap;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      prev_redirect <= 1'b0;
+      prev_trap     <= 1'b0;
+    end else begin
+      prev_redirect <= dut.jump_taken_ex;
+      prev_trap     <= dut.trap_ex;
+
+      // 1) After a redirect, the ID/EX slot is a bubble that cannot write
+      assert (!prev_redirect ||
+              (!dut.idex_valid_q && !dut.idex_ctrl_q.reg_write && !dut.idex_ctrl_q.mem_write))
+        else $error("FLUSH: wrong-path instruction survived in ID/EX");
+
+      // 2) The trapping instruction must not reach MEM with write enables
+      assert (!prev_trap ||
+              (!dut.exmem_valid_q && !dut.exmem_ctrl_q.reg_write && !dut.exmem_ctrl_q.mem_write))
+        else $error("TRAP: trapping instruction was not squashed in EX/MEM");
+
+      // 3) An invalid stage never carries a write enable
+      assert (dut.idex_valid_q  || !(dut.idex_ctrl_q.reg_write  | dut.idex_ctrl_q.mem_write))
+        else $error("ID/EX: write enable on an invalid slot");
+      assert (dut.exmem_valid_q || !(dut.exmem_ctrl_q.reg_write | dut.exmem_ctrl_q.mem_write))
+        else $error("EX/MEM: write enable on an invalid slot");
+
+      // Cover: log every misprediction (for the report)
+      if (dut.mispredict_ex)
+        $display("[COVER] t=%0t MISPREDICT pc=0x%08h predicted_taken=%0b actual_taken=%0b",
+                 $time, dut.idex_pc_q, dut.idex_pred_taken_q, dut.br_taken_ex);
+    end
   end
 
 endmodule : tb_core
