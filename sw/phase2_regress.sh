@@ -62,8 +62,18 @@ if verilator --binary --timing --top-module tb_bpred \
     rtl/branch_predictor.sv tb/tb_bpred.sv \
     -Mdir obj_bpred >> "$LOG" 2>&1; then
 
-    if ./obj_bpred/Vtb_bpred 2>&1 | tee -a "$LOG" \
-        | grep -q "ALL BPRED TESTS PASSED"; then
+    if bpred_out=$(./obj_bpred/Vtb_bpred 2>&1)
+bpred_rc=$?
+
+printf '%s\n' "$bpred_out" >> "$LOG"
+
+if [ "$bpred_rc" -eq 0 ] && \
+   grep -qF "ALL BPRED TESTS PASSED" <<< "$bpred_out"; then
+    echo "PASS  predictor_unit_test"
+else
+    echo "FAIL  predictor_unit_test"
+    fail=$((fail+1))
+fi  ; then
         echo "PASS  predictor_unit_test"
     else
         echo "FAIL  predictor_unit_test"
