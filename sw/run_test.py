@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """
 run_test.py — Cross-platform test runner (WSL/Linux, Windows MSYS2, macOS).
@@ -28,7 +29,10 @@ def main():
     if prog_path.endswith(".s"):
         hex_path = prog_path[:-2] + ".hex"
         print(f"== Assembling {prog_path} -> {hex_path} ==")
-        subprocess.run([sys.executable, "sw/asm.py", prog_path, "-o", hex_path], check=True)
+        subprocess.run(
+            [sys.executable, "sw/asm.py", prog_path, "-o", hex_path],
+            check=True,
+        )
     else:
         hex_path = prog_path
 
@@ -37,42 +41,92 @@ def main():
         sim_bin += ".exe"
 
     if not os.path.exists(sim_bin):
-        print(f"ERROR: Simulation binary '{sim_bin}' not found. Run 'make build' first.", file=sys.stderr)
+        print(
+            f"ERROR: Simulation binary '{sim_bin}' not found. Run 'make build' first.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
+    # Run RTL simulation and capture its output.
     print(f"== Running RTL simulation on {hex_path} ==")
-    subprocess.run(
+
+    sim_result = subprocess.run(
         [sim_bin, f"+PROGRAM={hex_path}", f"+MAX_CYCLES={args.max_cycles}"],
-        check=True,
+        capture_output=True,
+        text=True,
     )
 
+    print(sim_result.stdout, end="")
+    print(sim_result.stderr, end="", file=sys.stderr)
+
+    sim_output = sim_result.stdout + sim_result.stderr
+
+    # Check that the simulator exited successfully.
+    if sim_result.returncode != 0:
+        print(
+            f"FAIL: RTL simulation exited with code {sim_result.returncode}",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    # Check that EBREAK actually retired.
+    if "tb_core: EBREAK retired" not in sim_output:
+        print(
+            "FAIL: EBREAK was not observed in the RTL simulation.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    print("PASS: RTL simulation completed with EBREAK.")
+
+    # Run golden model.
     print(f"== Running golden model on {hex_path} ==")
+
     gm_cmd = [
-        sys.executable, "sw/golden_model.py", hex_path,
-        "--max-instrs", str(args.max_cycles),
-        "--out", "golden_log.txt",
+        sys.executable,
+        "sw/golden_model.py",
+        hex_path,
+        "--max-instrs",
+        str(args.max_cycles),
+        "--out",
+        "golden_log.txt",
     ]
+
     if args.trap_vector is not None:
         gm_cmd += ["--trap-vector", args.trap_vector]
+
     subprocess.run(gm_cmd, check=True)
 
+    # Read retirement traces.
     with open("golden_log.txt", "r", encoding="utf-8") as f:
         golden_lines = f.readlines()
+
     with open("retire_log.txt", "r", encoding="utf-8") as f:
         rtl_lines = f.readlines()
 
-    diff = list(difflib.unified_diff(
-        golden_lines, rtl_lines,
-        fromfile="golden_log.txt", tofile="retire_log.txt"
-    ))
+    # Compare RTL and golden model.
+    diff = list(
+        difflib.unified_diff(
+            golden_lines,
+            rtl_lines,
+            fromfile="golden_log.txt",
+            tofile="retire_log.txt",
+        )
+    )
 
     if not diff:
-        print(f"PASS: {hex_path} matches golden_model.py ({len(rtl_lines)} retirements).")
+        print(
+            f"PASS: {hex_path} matches golden_model.py "
+            f"({len(rtl_lines)} retirements)."
+        )
         sys.exit(0)
-    else:
-        print(f"FAIL: {hex_path} — RTL retirement trace does not match golden_model.py!")
-        sys.stdout.writelines(diff)
-        sys.exit(1)
+
+    print(
+        f"FAIL: {hex_path} — RTL retirement trace "
+        "does not match golden_model.py!"
+    )
+    sys.stdout.writelines(diff)
+    sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -53,9 +53,9 @@ module tb_core;
       cycle_count++;
     end
 
-    $fclose(trace_fd);
-    $display("tb_core: reached MAX_CYCLES (%0d) on %s", max_cycles, program_hex);
-    $finish;
+      $fclose(trace_fd);
+      $fatal(1, "FAIL: reached MAX_CYCLES (%0d) without EBREAK on %s",
+       max_cycles, program_hex);
   end
 
   logic [31:0] retire_pc;

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -o pipefail
 # Phase 2 regression. Exit code != 0 if any test fails.
 cd "$(dirname "$0")/.." || exit 2
 mkdir -p logs
@@ -20,9 +21,19 @@ run() {  # run <name> <program.s> [extra run_test.py args]
   fi
 }
 
-if make build 2>&1 | tee -a "$LOG" | grep -E "%Warning|%Error"; then
-  echo "FAIL  build"; exit 1
+echo "=== Building core ===" | tee -a "$LOG"
+
+if ! make build 2>&1 | tee -a "$LOG"; then
+    echo "FAIL  build"
+    exit 1
 fi
+
+if grep -Eq "%Warning|%Error" "$LOG"; then
+    echo "FAIL  build: Verilator warnings/errors found"
+    exit 1
+fi
+
+echo "PASS  build"
 
 P=tb/programs
 # --- branches / hazards / predictor ---
@@ -43,12 +54,39 @@ done
 
 # --- predictor unit test (standalone module) ---
 total=$((total+1))
-verilator --binary --timing --top-module tb_bpred rtl/branch_predictor.sv tb/tb_bpred.sv -Mdir obj_bpred >> "$LOG" 2>&1
-if ./obj_bpred/Vtb_bpred 2>&1 | tee -a "$LOG" | grep -q "ALL BPRED TESTS PASSED"; then
-  echo "PASS  predictor_unit_test"
+
+# Remove old build to prevent running a stale executable.
+rm -rf obj_bpred
+
+if verilator --binary --timing --top-module tb_bpred \
+    rtl/branch_predictor.sv tb/tb_bpred.sv \
+    -Mdir obj_bpred >> "$LOG" 2>&1; then
+
+    if ./obj_bpred/Vtb_bpred 2>&1 | tee -a "$LOG" \
+        | grep -q "ALL BPRED TESTS PASSED"; then
+        echo "PASS  predictor_unit_test"
+    else
+        echo "FAIL  predictor_unit_test"
+        fail=$((fail+1))
+    fi
+
 else
-  echo "FAIL  predictor_unit_test"; fail=$((fail+1))
+    echo "FAIL  predictor_unit_test: compilation failed"
+    fail=$((fail+1))
 fi
 
-echo "----"; echo "$((total-fail))/$total passed (log: $LOG)"
-[ $fail -eq 0 ]
+echo "----"
+echo "$((total-fail))/$total passed (log: $LOG)"
+
+if [ "$fail" -eq 0 ]; then
+    echo ""
+    echo "======================================"
+    echo "ALL PHASE 2 TESTS PASSED"
+    echo "======================================"
+else
+    echo ""
+    echo "======================================"
+    echo "PHASE 2 TESTS FAILED: $fail failure(s)"
+    echo "======================================"
+    exit 1
+fi
