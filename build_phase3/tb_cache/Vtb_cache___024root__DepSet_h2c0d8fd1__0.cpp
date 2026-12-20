@@ -1,0 +1,1287 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design implementation internals
+// See Vtb_cache.h for the primary calling header
+
+#include "Vtb_cache__pch.h"
+#include "Vtb_cache__Syms.h"
+#include "Vtb_cache___024root.h"
+
+VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vtb_cache___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___eval_initial__TOP__Vtiming__0\n"); );
+    // Init
+    IData/*31:0*/ tb_cache__DOT__rd;
+    tb_cache__DOT__rd = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__0__wr;
+    __Vtask_tb_cache__DOT__access__0__wr = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__0__a;
+    __Vtask_tb_cache__DOT__access__0__a = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__0__wd;
+    __Vtask_tb_cache__DOT__access__0__wd = 0;
+    CData/*1:0*/ __Vtask_tb_cache__DOT__access__0__sz;
+    __Vtask_tb_cache__DOT__access__0__sz = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__0__uns;
+    __Vtask_tb_cache__DOT__access__0__uns = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__0__rd;
+    __Vtask_tb_cache__DOT__access__0__rd = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__0__timeout;
+    __Vtask_tb_cache__DOT__access__0__timeout = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__1__wr;
+    __Vtask_tb_cache__DOT__access__1__wr = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__1__a;
+    __Vtask_tb_cache__DOT__access__1__a = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__1__wd;
+    __Vtask_tb_cache__DOT__access__1__wd = 0;
+    CData/*1:0*/ __Vtask_tb_cache__DOT__access__1__sz;
+    __Vtask_tb_cache__DOT__access__1__sz = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__1__uns;
+    __Vtask_tb_cache__DOT__access__1__uns = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__1__rd;
+    __Vtask_tb_cache__DOT__access__1__rd = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__1__timeout;
+    __Vtask_tb_cache__DOT__access__1__timeout = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__2__wr;
+    __Vtask_tb_cache__DOT__access__2__wr = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__2__a;
+    __Vtask_tb_cache__DOT__access__2__a = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__2__wd;
+    __Vtask_tb_cache__DOT__access__2__wd = 0;
+    CData/*1:0*/ __Vtask_tb_cache__DOT__access__2__sz;
+    __Vtask_tb_cache__DOT__access__2__sz = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__2__uns;
+    __Vtask_tb_cache__DOT__access__2__uns = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__2__rd;
+    __Vtask_tb_cache__DOT__access__2__rd = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__2__timeout;
+    __Vtask_tb_cache__DOT__access__2__timeout = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__3__wr;
+    __Vtask_tb_cache__DOT__access__3__wr = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__3__a;
+    __Vtask_tb_cache__DOT__access__3__a = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__3__wd;
+    __Vtask_tb_cache__DOT__access__3__wd = 0;
+    CData/*1:0*/ __Vtask_tb_cache__DOT__access__3__sz;
+    __Vtask_tb_cache__DOT__access__3__sz = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__3__uns;
+    __Vtask_tb_cache__DOT__access__3__uns = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__3__rd;
+    __Vtask_tb_cache__DOT__access__3__rd = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__3__timeout;
+    __Vtask_tb_cache__DOT__access__3__timeout = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__4__wr;
+    __Vtask_tb_cache__DOT__access__4__wr = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__4__a;
+    __Vtask_tb_cache__DOT__access__4__a = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__4__wd;
+    __Vtask_tb_cache__DOT__access__4__wd = 0;
+    CData/*1:0*/ __Vtask_tb_cache__DOT__access__4__sz;
+    __Vtask_tb_cache__DOT__access__4__sz = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__4__uns;
+    __Vtask_tb_cache__DOT__access__4__uns = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__4__rd;
+    __Vtask_tb_cache__DOT__access__4__rd = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__4__timeout;
+    __Vtask_tb_cache__DOT__access__4__timeout = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__5__wr;
+    __Vtask_tb_cache__DOT__access__5__wr = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__5__a;
+    __Vtask_tb_cache__DOT__access__5__a = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__5__wd;
+    __Vtask_tb_cache__DOT__access__5__wd = 0;
+    CData/*1:0*/ __Vtask_tb_cache__DOT__access__5__sz;
+    __Vtask_tb_cache__DOT__access__5__sz = 0;
+    CData/*0:0*/ __Vtask_tb_cache__DOT__access__5__uns;
+    __Vtask_tb_cache__DOT__access__5__uns = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__5__rd;
+    __Vtask_tb_cache__DOT__access__5__rd = 0;
+    IData/*31:0*/ __Vtask_tb_cache__DOT__access__5__timeout;
+    __Vtask_tb_cache__DOT__access__5__timeout = 0;
+    // Body
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       63);
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       63);
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       63);
+    vlSelf->tb_cache__DOT__rst_n = 1U;
+    __Vtask_tb_cache__DOT__access__0__uns = 1U;
+    __Vtask_tb_cache__DOT__access__0__sz = 2U;
+    __Vtask_tb_cache__DOT__access__0__wd = 0U;
+    __Vtask_tb_cache__DOT__access__0__a = 0x10U;
+    __Vtask_tb_cache__DOT__access__0__wr = 0U;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       46);
+    vlSelf->tb_cache__DOT__req_valid = 1U;
+    vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__0__wr;
+    vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__0__a;
+    vlSelf->tb_cache__DOT__req_wdata = __Vtask_tb_cache__DOT__access__0__wd;
+    vlSelf->tb_cache__DOT__req_size = __Vtask_tb_cache__DOT__access__0__sz;
+    vlSelf->tb_cache__DOT__req_unsigned = __Vtask_tb_cache__DOT__access__0__uns;
+    __Vtask_tb_cache__DOT__access__0__timeout = 0U;
+    while (((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+            & VL_GTS_III(32, 0x64U, __Vtask_tb_cache__DOT__access__0__timeout))) {
+        co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                           nullptr, 
+                                                           "@(negedge tb_cache.clk)", 
+                                                           "tb/tb_cache.sv", 
+                                                           51);
+        __Vtask_tb_cache__DOT__access__0__timeout = 
+            ((IData)(1U) + __Vtask_tb_cache__DOT__access__0__timeout);
+    }
+    if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
+                  32,__Vtask_tb_cache__DOT__access__0__a);
+        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+    }
+    __Vtask_tb_cache__DOT__access__0__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       56);
+    vlSelf->tb_cache__DOT__req_valid = 0U;
+    vlSelf->tb_cache__DOT__req_we = 0U;
+    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__0__rd;
+    if (VL_UNLIKELY((0U != tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:66: Assertion failed in %Ntb_cache: initial miss should read zero\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
+        VL_STOP_MT("tb/tb_cache.sv", 66, "");
+    }
+    __Vtask_tb_cache__DOT__access__1__uns = 1U;
+    __Vtask_tb_cache__DOT__access__1__sz = 2U;
+    __Vtask_tb_cache__DOT__access__1__wd = 0U;
+    __Vtask_tb_cache__DOT__access__1__a = 0x10U;
+    __Vtask_tb_cache__DOT__access__1__wr = 0U;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       46);
+    vlSelf->tb_cache__DOT__req_valid = 1U;
+    vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__1__wr;
+    vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__1__a;
+    vlSelf->tb_cache__DOT__req_wdata = __Vtask_tb_cache__DOT__access__1__wd;
+    vlSelf->tb_cache__DOT__req_size = __Vtask_tb_cache__DOT__access__1__sz;
+    vlSelf->tb_cache__DOT__req_unsigned = __Vtask_tb_cache__DOT__access__1__uns;
+    __Vtask_tb_cache__DOT__access__1__timeout = 0U;
+    while (((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+            & VL_GTS_III(32, 0x64U, __Vtask_tb_cache__DOT__access__1__timeout))) {
+        co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                           nullptr, 
+                                                           "@(negedge tb_cache.clk)", 
+                                                           "tb/tb_cache.sv", 
+                                                           51);
+        __Vtask_tb_cache__DOT__access__1__timeout = 
+            ((IData)(1U) + __Vtask_tb_cache__DOT__access__1__timeout);
+    }
+    if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
+                  32,__Vtask_tb_cache__DOT__access__1__a);
+        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+    }
+    __Vtask_tb_cache__DOT__access__1__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       56);
+    vlSelf->tb_cache__DOT__req_valid = 0U;
+    vlSelf->tb_cache__DOT__req_we = 0U;
+    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__1__rd;
+    if (VL_UNLIKELY((0U != tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:68: Assertion failed in %Ntb_cache: cache hit read mismatch\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
+        VL_STOP_MT("tb/tb_cache.sv", 68, "");
+    }
+    __Vtask_tb_cache__DOT__access__2__uns = 1U;
+    __Vtask_tb_cache__DOT__access__2__sz = 2U;
+    __Vtask_tb_cache__DOT__access__2__wd = 0xa1b2c3d4U;
+    __Vtask_tb_cache__DOT__access__2__a = 0x10U;
+    __Vtask_tb_cache__DOT__access__2__wr = 1U;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       46);
+    vlSelf->tb_cache__DOT__req_valid = 1U;
+    vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__2__wr;
+    vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__2__a;
+    vlSelf->tb_cache__DOT__req_wdata = __Vtask_tb_cache__DOT__access__2__wd;
+    vlSelf->tb_cache__DOT__req_size = __Vtask_tb_cache__DOT__access__2__sz;
+    vlSelf->tb_cache__DOT__req_unsigned = __Vtask_tb_cache__DOT__access__2__uns;
+    __Vtask_tb_cache__DOT__access__2__timeout = 0U;
+    while (((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+            & VL_GTS_III(32, 0x64U, __Vtask_tb_cache__DOT__access__2__timeout))) {
+        co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                           nullptr, 
+                                                           "@(negedge tb_cache.clk)", 
+                                                           "tb/tb_cache.sv", 
+                                                           51);
+        __Vtask_tb_cache__DOT__access__2__timeout = 
+            ((IData)(1U) + __Vtask_tb_cache__DOT__access__2__timeout);
+    }
+    if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
+                  32,__Vtask_tb_cache__DOT__access__2__a);
+        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+    }
+    __Vtask_tb_cache__DOT__access__2__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       56);
+    vlSelf->tb_cache__DOT__req_valid = 0U;
+    vlSelf->tb_cache__DOT__req_we = 0U;
+    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__2__rd;
+    __Vtask_tb_cache__DOT__access__3__uns = 1U;
+    __Vtask_tb_cache__DOT__access__3__sz = 2U;
+    __Vtask_tb_cache__DOT__access__3__wd = 0U;
+    __Vtask_tb_cache__DOT__access__3__a = 0x10U;
+    __Vtask_tb_cache__DOT__access__3__wr = 0U;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       46);
+    vlSelf->tb_cache__DOT__req_valid = 1U;
+    vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__3__wr;
+    vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__3__a;
+    vlSelf->tb_cache__DOT__req_wdata = __Vtask_tb_cache__DOT__access__3__wd;
+    vlSelf->tb_cache__DOT__req_size = __Vtask_tb_cache__DOT__access__3__sz;
+    vlSelf->tb_cache__DOT__req_unsigned = __Vtask_tb_cache__DOT__access__3__uns;
+    __Vtask_tb_cache__DOT__access__3__timeout = 0U;
+    while (((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+            & VL_GTS_III(32, 0x64U, __Vtask_tb_cache__DOT__access__3__timeout))) {
+        co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                           nullptr, 
+                                                           "@(negedge tb_cache.clk)", 
+                                                           "tb/tb_cache.sv", 
+                                                           51);
+        __Vtask_tb_cache__DOT__access__3__timeout = 
+            ((IData)(1U) + __Vtask_tb_cache__DOT__access__3__timeout);
+    }
+    if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
+                  32,__Vtask_tb_cache__DOT__access__3__a);
+        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+    }
+    __Vtask_tb_cache__DOT__access__3__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       56);
+    vlSelf->tb_cache__DOT__req_valid = 0U;
+    vlSelf->tb_cache__DOT__req_we = 0U;
+    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__3__rd;
+    if (VL_UNLIKELY((0xa1b2c3d4U != tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:71: Assertion failed in %Ntb_cache: write-through/write-allocate word mismatch\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
+        VL_STOP_MT("tb/tb_cache.sv", 71, "");
+    }
+    __Vtask_tb_cache__DOT__access__4__uns = 1U;
+    __Vtask_tb_cache__DOT__access__4__sz = 0U;
+    __Vtask_tb_cache__DOT__access__4__wd = 0xeeU;
+    __Vtask_tb_cache__DOT__access__4__a = 0x11U;
+    __Vtask_tb_cache__DOT__access__4__wr = 1U;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       46);
+    vlSelf->tb_cache__DOT__req_valid = 1U;
+    vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__4__wr;
+    vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__4__a;
+    vlSelf->tb_cache__DOT__req_wdata = __Vtask_tb_cache__DOT__access__4__wd;
+    vlSelf->tb_cache__DOT__req_size = __Vtask_tb_cache__DOT__access__4__sz;
+    vlSelf->tb_cache__DOT__req_unsigned = __Vtask_tb_cache__DOT__access__4__uns;
+    __Vtask_tb_cache__DOT__access__4__timeout = 0U;
+    while (((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+            & VL_GTS_III(32, 0x64U, __Vtask_tb_cache__DOT__access__4__timeout))) {
+        co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                           nullptr, 
+                                                           "@(negedge tb_cache.clk)", 
+                                                           "tb/tb_cache.sv", 
+                                                           51);
+        __Vtask_tb_cache__DOT__access__4__timeout = 
+            ((IData)(1U) + __Vtask_tb_cache__DOT__access__4__timeout);
+    }
+    if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
+                  32,__Vtask_tb_cache__DOT__access__4__a);
+        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+    }
+    __Vtask_tb_cache__DOT__access__4__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       56);
+    vlSelf->tb_cache__DOT__req_valid = 0U;
+    vlSelf->tb_cache__DOT__req_we = 0U;
+    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__4__rd;
+    __Vtask_tb_cache__DOT__access__5__uns = 1U;
+    __Vtask_tb_cache__DOT__access__5__sz = 0U;
+    __Vtask_tb_cache__DOT__access__5__wd = 0U;
+    __Vtask_tb_cache__DOT__access__5__a = 0x11U;
+    __Vtask_tb_cache__DOT__access__5__wr = 0U;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       46);
+    vlSelf->tb_cache__DOT__req_valid = 1U;
+    vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__5__wr;
+    vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__5__a;
+    vlSelf->tb_cache__DOT__req_wdata = __Vtask_tb_cache__DOT__access__5__wd;
+    vlSelf->tb_cache__DOT__req_size = __Vtask_tb_cache__DOT__access__5__sz;
+    vlSelf->tb_cache__DOT__req_unsigned = __Vtask_tb_cache__DOT__access__5__uns;
+    __Vtask_tb_cache__DOT__access__5__timeout = 0U;
+    while (((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+            & VL_GTS_III(32, 0x64U, __Vtask_tb_cache__DOT__access__5__timeout))) {
+        co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                           nullptr, 
+                                                           "@(negedge tb_cache.clk)", 
+                                                           "tb/tb_cache.sv", 
+                                                           51);
+        __Vtask_tb_cache__DOT__access__5__timeout = 
+            ((IData)(1U) + __Vtask_tb_cache__DOT__access__5__timeout);
+    }
+    if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
+                  32,__Vtask_tb_cache__DOT__access__5__a);
+        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+    }
+    __Vtask_tb_cache__DOT__access__5__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
+    co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
+                                                       nullptr, 
+                                                       "@(negedge tb_cache.clk)", 
+                                                       "tb/tb_cache.sv", 
+                                                       56);
+    vlSelf->tb_cache__DOT__req_valid = 0U;
+    vlSelf->tb_cache__DOT__req_we = 0U;
+    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__5__rd;
+    if (VL_UNLIKELY((0xeeU != tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:74: Assertion failed in %Ntb_cache: byte lane read mismatch\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
+        VL_STOP_MT("tb/tb_cache.sv", 74, "");
+    }
+    if (VL_UNLIKELY(((((6U > vlSelf->tb_cache__DOT__accesses) 
+                       | (3U > vlSelf->tb_cache__DOT__hits)) 
+                      | (1U > vlSelf->tb_cache__DOT__misses)) 
+                     | (1U > vlSelf->tb_cache__DOT__refills)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:76: Assertion failed in %Ntb_cache: performance event counters invalid\n",
+                  64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
+        VL_STOP_MT("tb/tb_cache.sv", 76, "");
+    }
+    VL_WRITEF("PASS: tb_cache - accesses=%0# hits=%0# misses=%0# refills=%0#\n",
+              32,vlSelf->tb_cache__DOT__accesses,32,
+              vlSelf->tb_cache__DOT__hits,32,vlSelf->tb_cache__DOT__misses,
+              32,vlSelf->tb_cache__DOT__refills);
+    VL_FINISH_MT("tb/tb_cache.sv", 79, "");
+}
+
+VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__1(Vtb_cache___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___eval_initial__TOP__Vtiming__1\n"); );
+    // Body
+    co_await vlSelf->__VdlySched.delay(0x5f5e100ULL, 
+                                       nullptr, "tb/tb_cache.sv", 
+                                       81);
+    VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:81: Assertion failed in %Ntb_cache: tb_cache timeout\n",
+              64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
+    VL_STOP_MT("tb/tb_cache.sv", 81, "");
+}
+
+#ifdef VL_DEBUG
+VL_ATTR_COLD void Vtb_cache___024root___dump_triggers__act(Vtb_cache___024root* vlSelf);
+#endif  // VL_DEBUG
+
+void Vtb_cache___024root___eval_triggers__act(Vtb_cache___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___eval_triggers__act\n"); );
+    // Body
+    vlSelf->__VactTriggered.set(0U, ((IData)(vlSelf->tb_cache__DOT__clk) 
+                                     & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__clk__0))));
+    vlSelf->__VactTriggered.set(1U, (((IData)(vlSelf->tb_cache__DOT__clk) 
+                                      & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__clk__0))) 
+                                     | ((~ (IData)(vlSelf->tb_cache__DOT__rst_n)) 
+                                        & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__rst_n__0))));
+    vlSelf->__VactTriggered.set(2U, ((~ (IData)(vlSelf->tb_cache__DOT__clk)) 
+                                     & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__clk__0)));
+    vlSelf->__VactTriggered.set(3U, vlSelf->__VdlySched.awaitingCurrentTime());
+    vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__clk__0 
+        = vlSelf->tb_cache__DOT__clk;
+    vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__rst_n__0 
+        = vlSelf->tb_cache__DOT__rst_n;
+#ifdef VL_DEBUG
+    if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {
+        Vtb_cache___024root___dump_triggers__act(vlSelf);
+    }
+#endif
+}
+
+VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__0(Vtb_cache___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___nba_sequent__TOP__0\n"); );
+    // Init
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0;
+    __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 = 0;
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1;
+    __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 = 0;
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2 = 0;
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3;
+    __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 = 0;
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4 = 0;
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5 = 0;
+    SData/*13:0*/ __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6;
+    __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6 = 0;
+    CData/*7:0*/ __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6;
+    __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6 = 0;
+    // Body
+    __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 = 0U;
+    __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 = 0U;
+    __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 = 0U;
+    if (vlSelf->tb_cache__DOT__perf_access) {
+        vlSelf->tb_cache__DOT__accesses = ((IData)(1U) 
+                                           + vlSelf->tb_cache__DOT__accesses);
+    }
+    if (((~ (IData)(vlSelf->tb_cache__DOT__dut__DOT__hit)) 
+         & (IData)(vlSelf->tb_cache__DOT__perf_access))) {
+        vlSelf->tb_cache__DOT__misses = ((IData)(1U) 
+                                         + vlSelf->tb_cache__DOT__misses);
+    }
+    if (((IData)(vlSelf->tb_cache__DOT__perf_access) 
+         & (IData)(vlSelf->tb_cache__DOT__dut__DOT__hit))) {
+        vlSelf->tb_cache__DOT__hits = ((IData)(1U) 
+                                       + vlSelf->tb_cache__DOT__hits);
+    }
+    if (((1U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
+         & ((IData)(vlSelf->tb_cache__DOT__mem_resp_ready) 
+            & (3U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__refill_word))))) {
+        vlSelf->tb_cache__DOT__refills = ((IData)(1U) 
+                                          + vlSelf->tb_cache__DOT__refills);
+    }
+    if (((IData)(vlSelf->tb_cache__DOT__memory__DOT__active) 
+         & ((IData)(vlSelf->tb_cache__DOT__memory__DOT__we_q) 
+            & (IData)(vlSelf->tb_cache__DOT__mem_resp_ready)))) {
+        if ((1U & (~ VL_ONEHOT0_I((((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q)) 
+                                    << 1U) | (0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))))))) {
+            if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+                VL_WRITEF("[%0t] %%Error: dmem.sv:54: Assertion failed in %Ntb_cache.memory.dmem_inst: synthesis parallel_case, but multiple matches found\n",
+                          64,VL_TIME_UNITED_Q(1000),
+                          -9,vlSymsp->name());
+                VL_STOP_MT("rtl/dmem.sv", 54, "");
+            }
+        }
+        if ((0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))) {
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 
+                = (0xffU & vlSelf->tb_cache__DOT__memory__DOT__wdata_q);
+            __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 = 1U;
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0 
+                = (0x3fffU & vlSelf->tb_cache__DOT__memory__DOT__addr_q);
+        } else if ((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))) {
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 
+                = (0xffU & vlSelf->tb_cache__DOT__memory__DOT__wdata_q);
+            __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 = 1U;
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1 
+                = (0x3fffU & vlSelf->tb_cache__DOT__memory__DOT__addr_q);
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2 
+                = (0xffU & (vlSelf->tb_cache__DOT__memory__DOT__wdata_q 
+                            >> 8U));
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2 
+                = (0x3fffU & ((IData)(1U) + vlSelf->tb_cache__DOT__memory__DOT__addr_q));
+        } else {
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 
+                = (0xffU & vlSelf->tb_cache__DOT__memory__DOT__wdata_q);
+            __Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 = 1U;
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3 
+                = (0x3fffU & vlSelf->tb_cache__DOT__memory__DOT__addr_q);
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4 
+                = (0xffU & (vlSelf->tb_cache__DOT__memory__DOT__wdata_q 
+                            >> 8U));
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4 
+                = (0x3fffU & ((IData)(1U) + vlSelf->tb_cache__DOT__memory__DOT__addr_q));
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5 
+                = (0xffU & (vlSelf->tb_cache__DOT__memory__DOT__wdata_q 
+                            >> 0x10U));
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5 
+                = (0x3fffU & ((IData)(2U) + vlSelf->tb_cache__DOT__memory__DOT__addr_q));
+            __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6 
+                = (vlSelf->tb_cache__DOT__memory__DOT__wdata_q 
+                   >> 0x18U);
+            __Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6 
+                = (0x3fffU & ((IData)(3U) + vlSelf->tb_cache__DOT__memory__DOT__addr_q));
+        }
+    }
+    if (__Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0) {
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v0;
+    }
+    if (__Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1) {
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v1;
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v2;
+    }
+    if (__Vdlyvset__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3) {
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v3;
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v4;
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v5;
+        vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vdlyvdim0__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6] 
+            = __Vdlyvval__tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem__v6;
+    }
+}
+
+VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__1(Vtb_cache___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___nba_sequent__TOP__1\n"); );
+    // Init
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__Vfuncout;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__Vfuncout = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__old_word;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__old_word = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__size;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__size = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__Vfuncout;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__Vfuncout = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__word;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__word = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__size;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__size = 0;
+    CData/*0:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__uns;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__uns = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__lane;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__lane = 0;
+    CData/*7:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__b;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__b = 0;
+    SData/*15:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__h;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__h = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__Vfuncout;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__Vfuncout = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__old_word;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__old_word = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__size;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__size = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v;
+    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__Vfuncout;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__Vfuncout = 0;
+    IData/*31:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__word;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__word = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__size;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__size = 0;
+    CData/*0:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__uns;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__uns = 0;
+    CData/*1:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__lane;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__lane = 0;
+    CData/*7:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__b;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__b = 0;
+    SData/*15:0*/ __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__h;
+    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__h = 0;
+    CData/*2:0*/ __Vdly__tb_cache__DOT__dut__DOT__state;
+    __Vdly__tb_cache__DOT__dut__DOT__state = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v0;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v0 = 0;
+    CData/*0:0*/ __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v0;
+    __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v0 = 0;
+    CData/*1:0*/ __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v0;
+    __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v0 = 0;
+    IData/*31:0*/ __Vdlyvval__tb_cache__DOT__dut__DOT__data__v0;
+    __Vdlyvval__tb_cache__DOT__dut__DOT__data__v0 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__data__v0;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v0 = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__valid__v0;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__valid__v0 = 0;
+    CData/*0:0*/ __Vdlyvdim1__tb_cache__DOT__dut__DOT__valid__v0;
+    __Vdlyvdim1__tb_cache__DOT__dut__DOT__valid__v0 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__valid__v0;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__valid__v0 = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__tags__v0;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__tags__v0 = 0;
+    CData/*0:0*/ __Vdlyvdim1__tb_cache__DOT__dut__DOT__tags__v0;
+    __Vdlyvdim1__tb_cache__DOT__dut__DOT__tags__v0 = 0;
+    IData/*24:0*/ __Vdlyvval__tb_cache__DOT__dut__DOT__tags__v0;
+    __Vdlyvval__tb_cache__DOT__dut__DOT__tags__v0 = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v0;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v0 = 0;
+    CData/*0:0*/ __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v0;
+    __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v0 = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v1;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v1 = 0;
+    CData/*0:0*/ __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v1;
+    __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v1 = 0;
+    CData/*1:0*/ __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v1;
+    __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v1 = 0;
+    IData/*31:0*/ __Vdlyvval__tb_cache__DOT__dut__DOT__data__v1;
+    __Vdlyvval__tb_cache__DOT__dut__DOT__data__v1 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__data__v1;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v1 = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v1;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v1 = 0;
+    CData/*0:0*/ __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v1;
+    __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v1 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v1;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v1 = 0;
+    CData/*2:0*/ __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v2;
+    __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v2 = 0;
+    CData/*0:0*/ __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v2;
+    __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v2 = 0;
+    CData/*1:0*/ __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v2;
+    __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v2 = 0;
+    IData/*31:0*/ __Vdlyvval__tb_cache__DOT__dut__DOT__data__v2;
+    __Vdlyvval__tb_cache__DOT__dut__DOT__data__v2 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__data__v2;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v2 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__data__v3;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v3 = 0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v2;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v2 = 0;
+    CData/*0:0*/ __Vdly__tb_cache__DOT__memory__DOT__active;
+    __Vdly__tb_cache__DOT__memory__DOT__active = 0;
+    IData/*31:0*/ __Vdly__tb_cache__DOT__memory__DOT__count;
+    __Vdly__tb_cache__DOT__memory__DOT__count = 0;
+    // Body
+    __Vdly__tb_cache__DOT__memory__DOT__count = vlSelf->tb_cache__DOT__memory__DOT__count;
+    __Vdly__tb_cache__DOT__memory__DOT__active = vlSelf->tb_cache__DOT__memory__DOT__active;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v1 = 0U;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v0 = 0U;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v1 = 0U;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v2 = 0U;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v3 = 0U;
+    __Vdly__tb_cache__DOT__dut__DOT__state = vlSelf->tb_cache__DOT__dut__DOT__state;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__valid__v0 = 0U;
+    __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v2 = 0U;
+    if (vlSelf->tb_cache__DOT__rst_n) {
+        if ((4U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+            __Vdly__tb_cache__DOT__dut__DOT__state = 0U;
+        } else if ((2U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+            if ((1U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+                __Vdly__tb_cache__DOT__dut__DOT__state = 0U;
+            } else if (vlSelf->tb_cache__DOT__mem_resp_ready) {
+                __Vdly__tb_cache__DOT__dut__DOT__state = 3U;
+            }
+        } else if ((1U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+            if (vlSelf->tb_cache__DOT__mem_resp_ready) {
+                __Vdlyvval__tb_cache__DOT__dut__DOT__data__v0 
+                    = ((0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))
+                        ? ((IData)(vlSelf->tb_cache__DOT__memory__DOT__unsigned_q)
+                            ? (0xffU & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)
+                            : (((- (IData)((1U & (vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word 
+                                                  >> 7U)))) 
+                                << 8U) | (0xffU & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)))
+                        : ((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))
+                            ? ((IData)(vlSelf->tb_cache__DOT__memory__DOT__unsigned_q)
+                                ? (0xffffU & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)
+                                : (((- (IData)((1U 
+                                                & (vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word 
+                                                   >> 0xfU)))) 
+                                    << 0x10U) | (0xffffU 
+                                                 & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)))
+                            : vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word));
+                __Vdlyvset__tb_cache__DOT__dut__DOT__data__v0 = 1U;
+                __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v0 
+                    = vlSelf->tb_cache__DOT__dut__DOT__refill_word;
+                __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v0 
+                    = vlSelf->tb_cache__DOT__dut__DOT__victim_way;
+                __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v0 
+                    = vlSelf->tb_cache__DOT__dut__DOT__set_q;
+                if ((3U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__refill_word))) {
+                    __Vdlyvset__tb_cache__DOT__dut__DOT__valid__v0 = 1U;
+                    __Vdlyvdim1__tb_cache__DOT__dut__DOT__valid__v0 
+                        = vlSelf->tb_cache__DOT__dut__DOT__victim_way;
+                    __Vdlyvdim0__tb_cache__DOT__dut__DOT__valid__v0 
+                        = vlSelf->tb_cache__DOT__dut__DOT__set_q;
+                    __Vdlyvval__tb_cache__DOT__dut__DOT__tags__v0 
+                        = vlSelf->tb_cache__DOT__dut__DOT__tag_q;
+                    __Vdlyvdim1__tb_cache__DOT__dut__DOT__tags__v0 
+                        = vlSelf->tb_cache__DOT__dut__DOT__victim_way;
+                    __Vdlyvdim0__tb_cache__DOT__dut__DOT__tags__v0 
+                        = vlSelf->tb_cache__DOT__dut__DOT__set_q;
+                    __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v0 
+                        = (1U & (~ (IData)(vlSelf->tb_cache__DOT__dut__DOT__victim_way)));
+                    __Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v0 
+                        = vlSelf->tb_cache__DOT__dut__DOT__set_q;
+                    if (vlSelf->tb_cache__DOT__dut__DOT__we_q) {
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane 
+                            = (3U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q));
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__size 
+                            = vlSelf->tb_cache__DOT__dut__DOT__size_q;
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data 
+                            = vlSelf->tb_cache__DOT__dut__DOT__wdata_q;
+                        __Vdly__tb_cache__DOT__dut__DOT__state = 2U;
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__old_word 
+                            = (((3U & ((IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q) 
+                                       >> 2U)) == (IData)(vlSelf->tb_cache__DOT__dut__DOT__refill_word))
+                                ? ((0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))
+                                    ? ((IData)(vlSelf->tb_cache__DOT__memory__DOT__unsigned_q)
+                                        ? (0xffU & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)
+                                        : (((- (IData)(
+                                                       (1U 
+                                                        & (vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word 
+                                                           >> 7U)))) 
+                                            << 8U) 
+                                           | (0xffU 
+                                              & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)))
+                                    : ((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))
+                                        ? ((IData)(vlSelf->tb_cache__DOT__memory__DOT__unsigned_q)
+                                            ? (0xffffU 
+                                               & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)
+                                            : (((- (IData)(
+                                                           (1U 
+                                                            & (vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word 
+                                                               >> 0xfU)))) 
+                                                << 0x10U) 
+                                               | (0xffffU 
+                                                  & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)))
+                                        : vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word))
+                                : vlSelf->tb_cache__DOT__dut__DOT__data
+                               [vlSelf->tb_cache__DOT__dut__DOT__set_q]
+                               [vlSelf->tb_cache__DOT__dut__DOT__victim_way]
+                               [(3U & ((IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q) 
+                                       >> 2U))]);
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v 
+                            = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__old_word;
+                        if ((0U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__size))) {
+                            __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v 
+                                = (((~ ((IData)(0xffU) 
+                                        << (0x1fU & 
+                                            VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane))))) 
+                                    & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v) 
+                                   | (0xffffffffULL 
+                                      & ((0xffU & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data) 
+                                         << (0x1fU 
+                                             & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane))))));
+                        } else if ((1U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__size))) {
+                            __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v 
+                                = (((~ ((IData)(0xffU) 
+                                        << (0x1fU & 
+                                            VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane))))) 
+                                    & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v) 
+                                   | (0xffffffffULL 
+                                      & ((0xffU & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data) 
+                                         << (0x1fU 
+                                             & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane))))));
+                            __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v 
+                                = (((~ ((IData)(0xffU) 
+                                        << (0x1fU & 
+                                            VL_MULS_III(32, (IData)(8U), 
+                                                        ((IData)(1U) 
+                                                         + (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane)))))) 
+                                    & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v) 
+                                   | (0xffffffffULL 
+                                      & ((0xffU & (__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data 
+                                                   >> 8U)) 
+                                         << (0x1fU 
+                                             & VL_MULS_III(32, (IData)(8U), 
+                                                           ((IData)(1U) 
+                                                            + (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__lane)))))));
+                        } else {
+                            __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v 
+                                = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__new_data;
+                        }
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__Vfuncout 
+                            = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__v;
+                        __Vdlyvval__tb_cache__DOT__dut__DOT__data__v1 
+                            = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__6__Vfuncout;
+                        __Vdlyvset__tb_cache__DOT__dut__DOT__data__v1 = 1U;
+                        __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v1 
+                            = (3U & ((IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q) 
+                                     >> 2U));
+                        __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v1 
+                            = vlSelf->tb_cache__DOT__dut__DOT__victim_way;
+                        __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v1 
+                            = vlSelf->tb_cache__DOT__dut__DOT__set_q;
+                    } else {
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__lane 
+                            = (3U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q));
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__uns 
+                            = vlSelf->tb_cache__DOT__dut__DOT__unsigned_q;
+                        __Vdly__tb_cache__DOT__dut__DOT__state = 3U;
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__size 
+                            = vlSelf->tb_cache__DOT__dut__DOT__size_q;
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__word 
+                            = (((3U & ((IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q) 
+                                       >> 2U)) == (IData)(vlSelf->tb_cache__DOT__dut__DOT__refill_word))
+                                ? ((0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))
+                                    ? ((IData)(vlSelf->tb_cache__DOT__memory__DOT__unsigned_q)
+                                        ? (0xffU & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)
+                                        : (((- (IData)(
+                                                       (1U 
+                                                        & (vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word 
+                                                           >> 7U)))) 
+                                            << 8U) 
+                                           | (0xffU 
+                                              & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)))
+                                    : ((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))
+                                        ? ((IData)(vlSelf->tb_cache__DOT__memory__DOT__unsigned_q)
+                                            ? (0xffffU 
+                                               & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)
+                                            : (((- (IData)(
+                                                           (1U 
+                                                            & (vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word 
+                                                               >> 0xfU)))) 
+                                                << 0x10U) 
+                                               | (0xffffU 
+                                                  & vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word)))
+                                        : vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word))
+                                : vlSelf->tb_cache__DOT__dut__DOT__data
+                               [vlSelf->tb_cache__DOT__dut__DOT__set_q]
+                               [vlSelf->tb_cache__DOT__dut__DOT__victim_way]
+                               [(3U & ((IData)(vlSelf->tb_cache__DOT__dut__DOT__offset_q) 
+                                       >> 2U))]);
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__b 
+                            = (0xffU & (__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__word 
+                                        >> (0x1fU & 
+                                            VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__lane)))));
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__h 
+                            = (0xffffU & (__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__word 
+                                          >> (0x1fU 
+                                              & VL_MULS_III(32, (IData)(0x10U), 
+                                                            (1U 
+                                                             & ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__lane) 
+                                                                >> 1U))))));
+                        __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__Vfuncout 
+                            = ((0U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__size))
+                                ? ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__uns)
+                                    ? (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__b)
+                                    : (((- (IData)(
+                                                   (1U 
+                                                    & ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__b) 
+                                                       >> 7U)))) 
+                                        << 8U) | (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__b)))
+                                : ((1U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__size))
+                                    ? ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__uns)
+                                        ? (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__h)
+                                        : (((- (IData)(
+                                                       (1U 
+                                                        & ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__h) 
+                                                           >> 0xfU)))) 
+                                            << 0x10U) 
+                                           | (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__h)))
+                                    : __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__word));
+                        vlSelf->tb_cache__DOT__dut__DOT__response_q 
+                            = __Vfunc_tb_cache__DOT__dut__DOT__extend_load__7__Vfuncout;
+                    }
+                } else {
+                    vlSelf->tb_cache__DOT__dut__DOT__refill_word 
+                        = (3U & ((IData)(1U) + (IData)(vlSelf->tb_cache__DOT__dut__DOT__refill_word)));
+                }
+            }
+        } else if (vlSelf->tb_cache__DOT__req_valid) {
+            vlSelf->tb_cache__DOT__dut__DOT__addr_q 
+                = vlSelf->tb_cache__DOT__req_addr;
+            vlSelf->tb_cache__DOT__dut__DOT__wdata_q 
+                = vlSelf->tb_cache__DOT__req_wdata;
+            vlSelf->tb_cache__DOT__dut__DOT__we_q = vlSelf->tb_cache__DOT__req_we;
+            vlSelf->tb_cache__DOT__dut__DOT__size_q 
+                = vlSelf->tb_cache__DOT__req_size;
+            vlSelf->tb_cache__DOT__dut__DOT__unsigned_q 
+                = vlSelf->tb_cache__DOT__req_unsigned;
+            vlSelf->tb_cache__DOT__dut__DOT__set_q 
+                = (7U & (vlSelf->tb_cache__DOT__req_addr 
+                         >> 4U));
+            vlSelf->tb_cache__DOT__dut__DOT__tag_q 
+                = (vlSelf->tb_cache__DOT__req_addr 
+                   >> 7U);
+            vlSelf->tb_cache__DOT__dut__DOT__offset_q 
+                = (0xfU & vlSelf->tb_cache__DOT__req_addr);
+            if (vlSelf->tb_cache__DOT__dut__DOT__hit) {
+                __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v1 
+                    = (1U & (~ (IData)(vlSelf->tb_cache__DOT__dut__DOT__hit_way)));
+                __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v1 = 1U;
+                __Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v1 
+                    = vlSelf->tb_cache__DOT__dut__DOT__lookup_set;
+                if (vlSelf->tb_cache__DOT__req_we) {
+                    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane 
+                        = (3U & vlSelf->tb_cache__DOT__req_addr);
+                    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__size 
+                        = vlSelf->tb_cache__DOT__req_size;
+                    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data 
+                        = vlSelf->tb_cache__DOT__req_wdata;
+                    __Vdly__tb_cache__DOT__dut__DOT__state = 2U;
+                    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__old_word 
+                        = vlSelf->tb_cache__DOT__dut__DOT__data
+                        [vlSelf->tb_cache__DOT__dut__DOT__lookup_set]
+                        [vlSelf->tb_cache__DOT__dut__DOT__hit_way]
+                        [(3U & (vlSelf->tb_cache__DOT__req_addr 
+                                >> 2U))];
+                    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v 
+                        = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__old_word;
+                    if ((0U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__size))) {
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v 
+                            = (((~ ((IData)(0xffU) 
+                                    << (0x1fU & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane))))) 
+                                & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v) 
+                               | (0xffffffffULL & (
+                                                   (0xffU 
+                                                    & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data) 
+                                                   << 
+                                                   (0x1fU 
+                                                    & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane))))));
+                    } else if ((1U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__size))) {
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v 
+                            = (((~ ((IData)(0xffU) 
+                                    << (0x1fU & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane))))) 
+                                & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v) 
+                               | (0xffffffffULL & (
+                                                   (0xffU 
+                                                    & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data) 
+                                                   << 
+                                                   (0x1fU 
+                                                    & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane))))));
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v 
+                            = (((~ ((IData)(0xffU) 
+                                    << (0x1fU & VL_MULS_III(32, (IData)(8U), 
+                                                            ((IData)(1U) 
+                                                             + (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane)))))) 
+                                & __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v) 
+                               | (0xffffffffULL & (
+                                                   (0xffU 
+                                                    & (__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data 
+                                                       >> 8U)) 
+                                                   << 
+                                                   (0x1fU 
+                                                    & VL_MULS_III(32, (IData)(8U), 
+                                                                  ((IData)(1U) 
+                                                                   + (IData)(__Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__lane)))))));
+                    } else {
+                        __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v 
+                            = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__new_data;
+                    }
+                    __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__Vfuncout 
+                        = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__v;
+                    __Vdlyvval__tb_cache__DOT__dut__DOT__data__v2 
+                        = __Vfunc_tb_cache__DOT__dut__DOT__merge_store__8__Vfuncout;
+                    __Vdlyvset__tb_cache__DOT__dut__DOT__data__v2 = 1U;
+                    __Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v2 
+                        = (3U & (vlSelf->tb_cache__DOT__req_addr 
+                                 >> 2U));
+                    __Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v2 
+                        = vlSelf->tb_cache__DOT__dut__DOT__hit_way;
+                    __Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v2 
+                        = vlSelf->tb_cache__DOT__dut__DOT__lookup_set;
+                } else {
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__lane 
+                        = (3U & vlSelf->tb_cache__DOT__req_addr);
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__uns 
+                        = vlSelf->tb_cache__DOT__req_unsigned;
+                    __Vdly__tb_cache__DOT__dut__DOT__state = 3U;
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__size 
+                        = vlSelf->tb_cache__DOT__req_size;
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__word 
+                        = vlSelf->tb_cache__DOT__dut__DOT__data
+                        [vlSelf->tb_cache__DOT__dut__DOT__lookup_set]
+                        [vlSelf->tb_cache__DOT__dut__DOT__hit_way]
+                        [(3U & (vlSelf->tb_cache__DOT__req_addr 
+                                >> 2U))];
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__b 
+                        = (0xffU & (__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__word 
+                                    >> (0x1fU & VL_MULS_III(32, (IData)(8U), (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__lane)))));
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__h 
+                        = (0xffffU & (__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__word 
+                                      >> (0x1fU & VL_MULS_III(32, (IData)(0x10U), 
+                                                              (1U 
+                                                               & ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__lane) 
+                                                                  >> 1U))))));
+                    __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__Vfuncout 
+                        = ((0U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__size))
+                            ? ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__uns)
+                                ? (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__b)
+                                : (((- (IData)((1U 
+                                                & ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__b) 
+                                                   >> 7U)))) 
+                                    << 8U) | (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__b)))
+                            : ((1U == (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__size))
+                                ? ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__uns)
+                                    ? (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__h)
+                                    : (((- (IData)(
+                                                   (1U 
+                                                    & ((IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__h) 
+                                                       >> 0xfU)))) 
+                                        << 0x10U) | (IData)(__Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__h)))
+                                : __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__word));
+                    vlSelf->tb_cache__DOT__dut__DOT__response_q 
+                        = __Vfunc_tb_cache__DOT__dut__DOT__extend_load__9__Vfuncout;
+                }
+            } else {
+                vlSelf->tb_cache__DOT__dut__DOT__victim_way 
+                    = vlSelf->tb_cache__DOT__dut__DOT__lru
+                    [(7U & (vlSelf->tb_cache__DOT__req_addr 
+                            >> 4U))];
+                vlSelf->tb_cache__DOT__dut__DOT__refill_word = 0U;
+                __Vdly__tb_cache__DOT__dut__DOT__state = 1U;
+            }
+        }
+        if (((~ (IData)(vlSelf->tb_cache__DOT__memory__DOT__active)) 
+             & (IData)(vlSelf->tb_cache__DOT__mem_req_valid))) {
+            __Vdly__tb_cache__DOT__memory__DOT__active = 1U;
+            __Vdly__tb_cache__DOT__memory__DOT__count = 1U;
+            vlSelf->tb_cache__DOT__memory__DOT__addr_q 
+                = vlSelf->tb_cache__DOT__mem_req_addr;
+            vlSelf->tb_cache__DOT__memory__DOT__wdata_q 
+                = vlSelf->tb_cache__DOT__mem_req_wdata;
+            vlSelf->tb_cache__DOT__memory__DOT__size_q 
+                = vlSelf->tb_cache__DOT__mem_req_size;
+            vlSelf->tb_cache__DOT__memory__DOT__unsigned_q = 1U;
+            vlSelf->tb_cache__DOT__memory__DOT__we_q 
+                = vlSelf->tb_cache__DOT__mem_req_we;
+        } else if (vlSelf->tb_cache__DOT__memory__DOT__active) {
+            if (VL_LTS_III(32, 0U, vlSelf->tb_cache__DOT__memory__DOT__count)) {
+                __Vdly__tb_cache__DOT__memory__DOT__count 
+                    = (vlSelf->tb_cache__DOT__memory__DOT__count 
+                       - (IData)(1U));
+            } else if (vlSelf->tb_cache__DOT__mem_req_valid) {
+                __Vdly__tb_cache__DOT__memory__DOT__active = 0U;
+            }
+        }
+    } else {
+        __Vdlyvset__tb_cache__DOT__dut__DOT__data__v3 = 1U;
+        __Vdly__tb_cache__DOT__dut__DOT__state = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__addr_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__wdata_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__we_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__unsigned_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__size_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__set_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tag_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__offset_q = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__refill_word = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__victim_way = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__response_q = 0U;
+        __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v2 = 1U;
+        __Vdly__tb_cache__DOT__memory__DOT__active = 0U;
+        __Vdly__tb_cache__DOT__memory__DOT__count = 0U;
+        vlSelf->tb_cache__DOT__memory__DOT__addr_q = 0U;
+        vlSelf->tb_cache__DOT__memory__DOT__wdata_q = 0U;
+        vlSelf->tb_cache__DOT__memory__DOT__size_q = 2U;
+        vlSelf->tb_cache__DOT__memory__DOT__unsigned_q = 1U;
+        vlSelf->tb_cache__DOT__memory__DOT__we_q = 0U;
+    }
+    vlSelf->tb_cache__DOT__dut__DOT__state = __Vdly__tb_cache__DOT__dut__DOT__state;
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__valid__v0) {
+        vlSelf->tb_cache__DOT__dut__DOT__lru[__Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v0] 
+            = __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v0;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[__Vdlyvdim0__tb_cache__DOT__dut__DOT__valid__v0][__Vdlyvdim1__tb_cache__DOT__dut__DOT__valid__v0] = 1U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[__Vdlyvdim0__tb_cache__DOT__dut__DOT__tags__v0][__Vdlyvdim1__tb_cache__DOT__dut__DOT__tags__v0] 
+            = __Vdlyvval__tb_cache__DOT__dut__DOT__tags__v0;
+    }
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__lru__v1) {
+        vlSelf->tb_cache__DOT__dut__DOT__lru[__Vdlyvdim0__tb_cache__DOT__dut__DOT__lru__v1] 
+            = __Vdlyvval__tb_cache__DOT__dut__DOT__lru__v1;
+    }
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__data__v0) {
+        vlSelf->tb_cache__DOT__dut__DOT__data[__Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v0][__Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v0][__Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v0] 
+            = __Vdlyvval__tb_cache__DOT__dut__DOT__data__v0;
+    }
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__data__v1) {
+        vlSelf->tb_cache__DOT__dut__DOT__data[__Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v1][__Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v1][__Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v1] 
+            = __Vdlyvval__tb_cache__DOT__dut__DOT__data__v1;
+    }
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__data__v2) {
+        vlSelf->tb_cache__DOT__dut__DOT__data[__Vdlyvdim0__tb_cache__DOT__dut__DOT__data__v2][__Vdlyvdim1__tb_cache__DOT__dut__DOT__data__v2][__Vdlyvdim2__tb_cache__DOT__dut__DOT__data__v2] 
+            = __Vdlyvval__tb_cache__DOT__dut__DOT__data__v2;
+    }
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__data__v3) {
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][0U][0U] = 0U;
+    }
+    if (__Vdlyvset__tb_cache__DOT__dut__DOT__lru__v2) {
+        vlSelf->tb_cache__DOT__dut__DOT__lru[0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[4U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[5U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[6U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__lru[7U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[0U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[1U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[2U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[3U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[4U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[5U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[6U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][0U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][0U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][1U][2U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__data[7U][1U][3U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[2U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[2U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[3U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[3U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[4U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[4U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[5U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[5U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[6U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[6U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[7U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__valid[7U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[0U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[0U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[1U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[1U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[2U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[2U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[3U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[3U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[4U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[4U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[5U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[5U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[6U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[6U][1U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[7U][0U] = 0U;
+        vlSelf->tb_cache__DOT__dut__DOT__tags[7U][1U] = 0U;
+    }
+    vlSelf->tb_cache__DOT__mem_req_we = 0U;
+    vlSelf->tb_cache__DOT__mem_req_wdata = 0U;
+    vlSelf->tb_cache__DOT__mem_req_size = 2U;
+    if ((1U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+        if ((2U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+            vlSelf->tb_cache__DOT__mem_req_we = 1U;
+            vlSelf->tb_cache__DOT__mem_req_wdata = vlSelf->tb_cache__DOT__dut__DOT__wdata_q;
+            vlSelf->tb_cache__DOT__mem_req_size = vlSelf->tb_cache__DOT__dut__DOT__size_q;
+        }
+    }
+    vlSelf->tb_cache__DOT__mem_req_addr = 0U;
+    vlSelf->tb_cache__DOT__mem_req_valid = 0U;
+    if ((1U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+        vlSelf->tb_cache__DOT__mem_req_addr = ((0xfffffff0U 
+                                                & vlSelf->tb_cache__DOT__dut__DOT__addr_q) 
+                                               + VL_SHIFTL_III(32,32,32, (IData)(vlSelf->tb_cache__DOT__dut__DOT__refill_word), 2U));
+        vlSelf->tb_cache__DOT__mem_req_valid = 1U;
+    } else if ((2U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
+        vlSelf->tb_cache__DOT__mem_req_addr = vlSelf->tb_cache__DOT__dut__DOT__addr_q;
+        vlSelf->tb_cache__DOT__mem_req_valid = 1U;
+    }
+    vlSelf->tb_cache__DOT__memory__DOT__active = __Vdly__tb_cache__DOT__memory__DOT__active;
+    vlSelf->tb_cache__DOT__memory__DOT__count = __Vdly__tb_cache__DOT__memory__DOT__count;
+    if ((1U & (~ VL_ONEHOT0_I((((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q)) 
+                                << 1U) | (0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))))))) {
+        if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+            VL_WRITEF("[%0t] %%Error: dmem.sv:43: Assertion failed in %Ntb_cache.memory.dmem_inst: synthesis parallel_case, but multiple matches found\n",
+                      64,VL_TIME_UNITED_Q(1000),-9,
+                      vlSymsp->name());
+            VL_STOP_MT("rtl/dmem.sv", 43, "");
+        }
+    }
+    vlSelf->tb_cache__DOT__mem_resp_ready = ((IData)(vlSelf->tb_cache__DOT__mem_req_valid) 
+                                             & ((IData)(vlSelf->tb_cache__DOT__memory__DOT__active) 
+                                                & (0U 
+                                                   == vlSelf->tb_cache__DOT__memory__DOT__count)));
+}

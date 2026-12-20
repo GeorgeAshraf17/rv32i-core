@@ -40,7 +40,9 @@
 module mem_stage import rv32i_pkg::*; #(
     parameter int PAGE_BITS   = 12,
     parameter int TLB_ENTRIES = 8,
-    parameter int PT_ENTRIES  = 8
+    parameter int PT_ENTRIES  = 8,
+    parameter bit USE_CACHE = 1'b1,
+    parameter int MEM_LATENCY = 0
 ) (
     input  logic        clk,
     input  logic        rst_n,
@@ -72,7 +74,16 @@ module mem_stage import rv32i_pkg::*; #(
 
     // page-table mapping-port status (see page_table_walker.sv)
     output logic        map_full_err,
-    output logic        map_busy_err
+    output logic        map_busy_err,
+    output logic [31:0] perf_cache_accesses,
+    output logic [31:0] perf_cache_hits,
+    output logic [31:0] perf_cache_misses,
+    output logic [31:0] perf_cache_refills,
+    output logic [31:0] perf_tlb_hits,
+    output logic [31:0] perf_tlb_misses,
+    output logic [31:0] perf_page_walks,
+    output logic [31:0] perf_mem_stall_cycles,
+    output logic [31:0] perf_translation_stall_cycles
 );
 
     logic        mem_req;
@@ -82,8 +93,17 @@ module mem_stage import rv32i_pkg::*; #(
     logic        pt_full;
     logic        resp_ack;
     logic [31:0] physical_addr;
-    logic [31:0] dmem_rdata;
-    logic        dmem_we;
+    logic [31:0] backing_rdata;
+    logic backing_ready;
+    logic backing_req_valid, backing_req_we;
+    logic [31:0] backing_addr, backing_wdata;
+    logic [1:0] backing_size;
+    logic backing_unsigned;
+    logic backing_perf_rd, backing_perf_wr;
+    logic cache_resp_ready;
+    logic [31:0] cache_resp_rdata;
+    logic cache_access, cache_hit, cache_miss, cache_refill;
+    logic translation_seen;
 
     assign mem_req = valid && (ctrl.mem_read || ctrl.mem_write);
 
@@ -121,32 +141,88 @@ module mem_stage import rv32i_pkg::*; #(
     assign phys_size      = ctrl.mem_size;
     assign phys_unsigned  = ctrl.mem_unsigned;
 
-    // Stall until translation is done, then while memory is not ready.
-    assign mem_stall = (mem_req && !translation_done) ||
-                       (phys_req_valid && mem_wait);
+    // Physical-address cache lookup occurs only after VA->PA translation.
+    generate
+        if (USE_CACHE) begin : g_cached
+            cache #(.NUM_SETS(8), .BLOCK_SIZE(16), .ASSOC(2)) dcache_inst (
+                .clk(clk), .rst_n(rst_n),
+                .req_valid(phys_req_valid && !mem_wait),
+                .req_we(phys_req_we), .req_addr(phys_addr),
+                .req_wdata(phys_wdata), .req_size(phys_size),
+                .req_unsigned(phys_unsigned),
+                .resp_rdata(cache_resp_rdata), .resp_ready(cache_resp_ready),
+                .mem_req_valid(backing_req_valid), .mem_req_we(backing_req_we),
+                .mem_req_addr(backing_addr), .mem_req_wdata(backing_wdata),
+                .mem_req_size(backing_size), .mem_req_unsigned(backing_unsigned),
+                .mem_resp_rdata(backing_rdata), .mem_resp_ready(backing_ready),
+                .perf_access(cache_access), .perf_hit(cache_hit),
+                .perf_miss(cache_miss), .perf_refill(cache_refill)
+            );
+        end else begin : g_uncached
+            assign backing_req_valid = phys_req_valid && !mem_wait;
+            assign backing_req_we = phys_req_we;
+            assign backing_addr = phys_addr;
+            assign backing_wdata = phys_wdata;
+            assign backing_size = phys_size;
+            assign backing_unsigned = phys_unsigned;
+            assign cache_resp_ready = backing_ready;
+            assign cache_resp_rdata = backing_rdata;
+            assign cache_access = 1'b0;
+            assign cache_hit = 1'b0;
+            assign cache_miss = 1'b0;
+            assign cache_refill = 1'b0;
+        end
+    endgenerate
 
-    // The instruction leaves MEM this cycle: release the translator.
+    dmem_ctrl #(.BYTES(16384), .LATENCY(MEM_LATENCY)) backing_memory (
+    .clk(clk), .rst_n(rst_n),
+    .req_valid(backing_req_valid), .req_we(backing_req_we),
+    .req_addr(backing_addr), .req_wdata(backing_wdata),
+    .req_size(backing_size), .req_unsigned(backing_unsigned),
+    .resp_rdata(backing_rdata), .resp_ready(backing_ready),
+    .perf_rd(backing_perf_rd),
+    .perf_wr(backing_perf_wr)
+        );
+
+    assign mem_stall = (mem_req && !translation_done) ||
+                       (phys_req_valid && (mem_wait || !cache_resp_ready));
     assign resp_ack = translation_done && !mem_stall;
 
-    // The store is committed once, in the cycle MEM retires.
-    assign dmem_we = phys_req_valid && ctrl.mem_write && !mem_wait;
-
-    dmem #(
-        .BYTES(16384)
-    ) dmem_inst (
-        .clk        (clk),
-        .addr       (physical_addr),
-        .wdata      (store_data),
-        .we         (dmem_we),
-        .size       (ctrl.mem_size),
-        .is_unsigned(ctrl.mem_unsigned),
-        .rdata      (dmem_rdata)
-    );
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            perf_cache_accesses <= 0;
+            perf_cache_hits <= 0;
+            perf_cache_misses <= 0;
+            perf_cache_refills <= 0;
+            perf_tlb_hits <= 0;
+            perf_tlb_misses <= 0;
+            perf_page_walks <= 0;
+            perf_mem_stall_cycles <= 0;
+            perf_translation_stall_cycles <= 0;
+            translation_seen <= 1'b0;
+        end else begin
+            if (cache_access) perf_cache_accesses <= perf_cache_accesses + 1;
+            if (cache_hit) perf_cache_hits <= perf_cache_hits + 1;
+            if (cache_miss) perf_cache_misses <= perf_cache_misses + 1;
+            if (cache_refill) perf_cache_refills <= perf_cache_refills + 1;
+            if (tlb_hit && !translation_seen)
+                perf_tlb_hits <= perf_tlb_hits + 1;
+            if (resp_ack) translation_seen <= 1'b0;
+            else if (translation_done) translation_seen <= 1'b1;
+            if (walk_start) begin
+                perf_tlb_misses <= perf_tlb_misses + 1;
+                perf_page_walks <= perf_page_walks + 1;
+            end
+            if (mem_stall) perf_mem_stall_cycles <= perf_mem_stall_cycles + 1;
+            if (mem_req && !translation_done)
+                perf_translation_stall_cycles <= perf_translation_stall_cycles + 1;
+        end
+    end
 
     always_comb begin
         mem_rdata = 32'b0;
-        if (phys_req_valid && ctrl.mem_read)
-            mem_rdata = dmem_rdata;
+        if (phys_req_valid && ctrl.mem_read && cache_resp_ready && !mem_wait)
+            mem_rdata = cache_resp_rdata;
     end
 
 endmodule

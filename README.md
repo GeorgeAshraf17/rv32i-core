@@ -16,7 +16,7 @@ The phases below are provided purely as a structured outline to guide your imple
 | **Phase 0: Baseline Datapath Check** | Write your own simple **hazard-free** RV32I assembly program (spacing dependencies by 3+ instructions/`nop`s, covering ALU ops, `lui`, `sw`, `lw`, and `ebreak`) to verify the unmodified 5-stage pipeline passes against `sw/golden_model.py` and inspect its waveform in `dump.vcd`. | `tb/programs/phase0_basic.s`, `sw/asm.py` |
 | **Phase 1: Pipeline Hazards** | Implement full forwarding (`EX/MEM` & `MEM/WB` → `EX`) with priority, `x0` protection, and 1-cycle load-use stalling. Write at least 5 directed `.s` hazard tests. | `rtl/hazard_unit.sv`, `rtl/core_top.sv` |
 | **Phase 2: Exceptions & Branch Prediction** | Add RV32I branches (`BEQ/BNE/BLT/BGE/BLTU/BGEU`), precise exceptions (`ECALL`, illegal instruction, misaligned load/store) with pipeline flush & handler redirect, and upgrade static not-taken prediction to a **2-bit saturating-counter BHT + BTB**. Measure static vs. dynamic CPI and misprediction rate. | `rtl/branch_predictor.sv`, `rtl/id_stage.sv`, `rtl/ex_stage.sv`, `rtl/core_top.sv` |
-| **Phase 3: Memory Hierarchy** | Insert a direct-mapped or 2-way set-associative **cache** and a 4–8 entry **TLB** (with single-level page table walk) in front of memory. Measure cache/TLB hit rates and CPI impact on locality traces. | `rtl/cache.sv`, `rtl/tlb.sv`, `rtl/if_stage.sv`, `rtl/mem_stage.sv` |
+| **Phase 3: Memory Hierarchy** | Insert a 2-way set-associative data cache (8 sets, 16-byte blocks, write-through/write-allocate) and an 8-entry **TLB** with a single-level page-table walk in front of memory. Measure cache/TLB hit rates and CPI impact on locality traces. | `rtl/cache.sv`, `rtl/tlb.sv`, `rtl/if_stage.sv`, `rtl/mem_stage.sv` |
 | **Bonus: Assertions & Coverage *(Optional)*** | Add Verilator-compatible assertions (`assert`) for at least 4 pipeline invariants (e.g., no double-retirement, no forwarding from squashed slots, bounded exception redirect) and functional coverage points (`cover` / `--coverage`) across hazards, branches, exceptions, and cache/TLB events. | `rtl/core_top.sv`, `tb/tb_core.sv` |
 
 ---
@@ -37,7 +37,7 @@ rv32i-core/
 │   ├── wb_stage.sv           # Writeback stage
 │   ├── hazard_unit.sv        # [Phase 1 STUB]
 │   ├── branch_predictor.sv   # [Phase 2 STUB]
-│   ├── cache.sv              # [Phase 3 STUB]
+│   ├── cache.sv              # 2-way set-associative data cache
 │   ├── tlb.sv                # [Phase 3 STUB]
 │   └── core_top.sv           # Top-level 5-stage pipeline
 ├── tb/
@@ -51,7 +51,7 @@ rv32i-core/
 │   ├── golden_model.py       # Reference RV32I simulator (Phases 0–3)
 │   └── run_test.py           # Cross-platform assemble + simulate + diff runner
 ├── docs/
-│   └── report_template.md    # Final report template (cover page, testbenches, AI usage)
+│   ├── report_template.md    # Final report template\n│   └── report_phase3.md      # Phase 3 design and measurement record (cover page, testbenches, AI usage)
 └── Makefile                  # Verilator 5 build & test targets
 ```
 

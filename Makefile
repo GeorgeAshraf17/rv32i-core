@@ -16,6 +16,7 @@ RTL_SRCS = rtl/rv32i_pkg.sv \
            rtl/alu.sv \
            rtl/imem.sv \
            rtl/dmem.sv \
+           rtl/dmem_ctrl.sv \
            rtl/if_stage.sv \
            rtl/id_stage.sv \
            rtl/ex_stage.sv \
@@ -37,7 +38,7 @@ VFLAGS = --binary --timing --trace --assert -Wall \
          --top-module $(TOP_MODULE) \
          --Mdir $(BUILD_DIR)
 
-.PHONY: all build test coverage regress assemble clean
+.PHONY: all build test coverage regress phase3 cache-test assemble clean
 
 all: test
 
@@ -53,7 +54,7 @@ assemble:
 	$(PYTHON) sw/asm.py $(PROGRAM)
 
 clean:
-	rm -rf $(BUILD_DIR) *.vcd retire_log.txt golden_log.txt logs cov_report coverage.dat
+	rm -rf $(BUILD_DIR) build_phase3 build_cache *.vcd retire_log.txt golden_log.txt logs cov_report coverage.dat
 
 coverage:
 	mkdir -p logs cov_report
@@ -61,5 +62,14 @@ coverage:
 	$(PYTHON) sw/run_test.py $(PROGRAM) --sim $(SIM_BIN) --max-cycles $(MAX_CYCLES)
 	@if [ -f logs/coverage.dat ]; then verilator_coverage --annotate cov_report logs/coverage.dat; elif [ -f coverage.dat ]; then verilator_coverage --annotate cov_report coverage.dat; fi
 
-regress: build
-	bash sw/regress.sh
+regress: phase3
+
+phase3:
+	bash sw/phase3_regress.sh
+
+cache-test:
+	$(VERILATOR) --binary --timing --assert -Wall --timescale 1ns/1ps \
+		-Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM \
+		--top-module tb_cache --Mdir build_cache \
+		rtl/dmem.sv rtl/dmem_ctrl.sv rtl/cache.sv tb/tb_cache.sv
+	build_cache/Vtb_cache
