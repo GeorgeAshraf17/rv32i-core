@@ -1,83 +1,70 @@
-# ============================================================
-# phase0_basic.s — PHASE 0 STUB (Student-Written Smoke Test)
-# ------------------------------------------------------------
-# Phase 0 TODO:
-#   Write a simple, hazard-free RV32I assembly program to
-#   verify that the unmodified starter datapath (IF -> ID ->
-#   EX -> MEM -> WB) works before implementing Phase 1.
-#
-# Guidelines:
-#   - Space every producer and consumer by at least 3
-#     independent instructions (or `nop`s) so no forwarding
-#     or load-use stalling is needed.
-#   - Exercise basic ALU ops (e.g., addi, add, sub, xor),
-#     upper immediates (lui), and memory access (sw, lw).
-#   - End the program with `ebreak` for a clean simulation halt.
-#
-# Run with:
-#   make test PROGRAM=tb/programs/phase0_basic.s
-# ============================================================
+# phase0_basic.s - hazard-free smoke test
+# Rule: >= 3 nops between every register write and its first read
+# (including lw -> use). No branches, no exceptions. Ends in ebreak.
 
-    # TODO: Write your hazard-free test program here
+    # 1. Load immediates
+    addi x1, x0, 7
+    addi x2, x0, 12
+    addi x3, x0, -5
+    lui  x4, 0x12345000     # asm.py: a 0x... operand is already shifted
+    nop
+    nop
+    nop
 
-# ============================================================
-# Phase 0 - Basic RV32I Pipeline Test
-# ============================================================
+    # 2. R-type ALU
+    add  x5, x1, x2
+    sub  x6, x2, x1
+    xor  x7, x1, x2
+    or   x8, x1, x2
+    and  x9, x1, x2
+    slt  x10, x3, x1
+    sltu x11, x3, x1
+    nop
+    nop
+    nop
 
-    # Initialize registers
-    addi x1, x0, 10
-    addi x2, x0, 3
-    addi x3, x0, 7
-    addi x4, x0, 2
+    # 3. I-type ALU and shifts
+    addi x12, x5, 100
+    andi x13, x8, 0x0C
+    ori  x14, x1, 0x30
+    xori x15, x2, 0x0F
+    slli x16, x1, 4
+    srli x17, x3, 4
+    srai x18, x3, 4
+    nop
+    nop
+    nop
 
-    # Give x2 enough separation before using it
-    addi x0, x0, 0
+    # 4. Build 0x12345678
+    addi x19, x4, 0x678
+    nop
+    nop
+    nop
 
-    # Test ADD: x5 = 10 + 3 = 13
-    add x5, x1, x2
+    # 5. Memory: sw then lw
+    sw   x19, 0(x0)
+    sw   x5,  4(x0)
+    sw   x3,  8(x0)
+    nop
+    nop
+    nop
+    lw   x20, 0(x0)
+    lw   x21, 4(x0)
+    lw   x22, 8(x0)
+    nop
+    nop
+    nop
 
-    # Independent instructions
-    addi x6, x0, 20
-    addi x7, x0, 5
-    addi x8, x0, 12
+    # 6. Use the loaded values
+    add  x23, x20, x21
+    sub  x24, x22, x21
+    nop
+    nop
+    nop
+    sw   x23, 12(x0)
+    nop
+    nop
+    nop
 
-    # Test SUB: x9 = 13 - 2 = 11
-    sub x9, x5, x4
-
-    # Independent instructions
-    addi x11, x0, 1
-    addi x12, x0, 2
-    addi x13, x0, 3
-
-    # Test XOR: x14 = 11 XOR 7 = 12
-    xor x14, x9, x3
-
-    # Test LUI: x10 = 0x00001000
-    lui x10, 0x1
-
-    # Independent instructions before SW
-    addi x16, x0, 11
-    addi x17, x0, 22
-    addi x18, x0, 33
-
-    # Test SW: memory[0x1000] = x14
-    sw x14, 0(x10)
-
-    # Independent instructions before LW
-    addi x20, x0, 4
-    addi x21, x0, 5
-    addi x22, x0, 6
-
-    # Test LW: x19 = memory[0x1000]
-    lw x19, 0(x10)
-
-    # Independent instructions before using loaded value
-    addi x23, x0, 7
-    addi x24, x0, 8
-    addi x25, x0, 9
-
-    # Verify loaded value: x26 = x19
-    add x26, x19, x0
-
-    # End simulation
     ebreak
+

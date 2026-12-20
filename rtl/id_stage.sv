@@ -28,8 +28,6 @@ module id_stage import rv32i_pkg::*; (
   assign opcode   = instr[6:0];
   assign funct3   = instr[14:12];
   assign funct7   = instr[31:25];
-  assign rs1_addr = instr[19:15];
-  assign rs2_addr = instr[24:20];
   assign rd_addr  = instr[11:7];
 
   regfile regfile_inst (
@@ -58,10 +56,15 @@ module id_stage import rv32i_pkg::*; (
   always_comb begin
     ctrl = '0;
     imm  = 32'd0;
+    // Unused source fields must not create load-use dependencies.
+    rs1_addr = 5'd0;
+    rs2_addr = 5'd0;
 
     unique case (opcode)
 
       7'b0110011: begin // R-type
+        rs1_addr = instr[19:15];
+        rs2_addr = instr[24:20];
         ctrl.reg_write = 1'b1;
         ctrl.opa_sel   = OP_A_RS1;
         ctrl.opb_sel   = OP_B_RS2;
@@ -85,6 +88,7 @@ module id_stage import rv32i_pkg::*; (
       end
 
       7'b0010011: begin // I-type ALU
+        rs1_addr = instr[19:15];
         ctrl.reg_write = 1'b1;
         ctrl.opa_sel   = OP_A_RS1;
         ctrl.opb_sel   = OP_B_IMM;
@@ -97,8 +101,16 @@ module id_stage import rv32i_pkg::*; (
           3'b100:  ctrl.alu_op = ALU_XOR;
           3'b010:  ctrl.alu_op = ALU_SLT;
           3'b011:  ctrl.alu_op = ALU_SLTU;
-          3'b001:  ctrl.alu_op = ALU_SLL;
-          3'b101:  ctrl.alu_op = funct7[5] ? ALU_SRA : ALU_SRL;
+          3'b001: begin
+            ctrl.alu_op = ALU_SLL;
+            if (funct7 != 7'b0000000) begin ctrl.illegal = 1'b1; ctrl.reg_write = 1'b0; end
+          end
+          3'b101: begin
+            ctrl.alu_op = funct7[5] ? ALU_SRA : ALU_SRL;
+            if (funct7 != 7'b0000000 && funct7 != 7'b0100000) begin
+              ctrl.illegal = 1'b1; ctrl.reg_write = 1'b0;
+            end
+          end
           default: begin
             ctrl.illegal   = 1'b1;
             ctrl.reg_write = 1'b0;
@@ -109,6 +121,7 @@ module id_stage import rv32i_pkg::*; (
       7'b0000011: begin // Loads
         if (funct3 == 3'b000 || funct3 == 3'b001 || funct3 == 3'b010 ||
             funct3 == 3'b100 || funct3 == 3'b101) begin
+          rs1_addr = instr[19:15];
           ctrl.reg_write    = 1'b1;
           ctrl.mem_read     = 1'b1;
           ctrl.opa_sel      = OP_A_RS1;
@@ -125,6 +138,8 @@ module id_stage import rv32i_pkg::*; (
 
       7'b0100011: begin // Stores
         if (funct3 == 3'b000 || funct3 == 3'b001 || funct3 == 3'b010) begin
+          rs1_addr = instr[19:15];
+          rs2_addr = instr[24:20];
           ctrl.mem_write = 1'b1;
           ctrl.opa_sel   = OP_A_RS1;
           ctrl.opb_sel   = OP_B_IMM;
@@ -161,14 +176,19 @@ module id_stage import rv32i_pkg::*; (
         imm = imm_j;
       end
 
-      7'b1100111: begin // JALR
-        ctrl.reg_write = 1'b1;
-        ctrl.is_jump   = 1'b1;
-        ctrl.opa_sel   = OP_A_RS1;
-        ctrl.opb_sel   = OP_B_IMM;
-        ctrl.alu_op    = ALU_ADD;
-        ctrl.wb_sel    = WB_PC4;
-        imm = imm_i;
+      7'b1100111: begin // JALR (funct3 must be 000)
+        if (funct3 != 3'b000) begin
+          ctrl.illegal = 1'b1;
+        end else begin
+          rs1_addr = instr[19:15];
+          ctrl.reg_write = 1'b1;
+          ctrl.is_jump   = 1'b1;
+          ctrl.opa_sel   = OP_A_RS1;
+          ctrl.opb_sel   = OP_B_IMM;
+          ctrl.alu_op    = ALU_ADD;
+          ctrl.wb_sel    = WB_PC4;
+          imm = imm_i;
+        end
       end
 
       7'b1110011: begin // SYSTEM (EBREAK = halt; ECALL arrives in Phase 2)
@@ -182,9 +202,20 @@ module id_stage import rv32i_pkg::*; (
         end
       end
 
+      7'b1100011: begin // Branches
+        if (funct3 == 3'b010 || funct3 == 3'b011) begin
+          ctrl.illegal = 1'b1;     // funct3 010/011 are not valid branches
+        end else begin
+          rs1_addr = instr[19:15];
+          rs2_addr = instr[24:20];
+          ctrl.is_branch     = 1'b1;
+          ctrl.branch_funct3 = funct3;
+          ctrl.opa_sel       = OP_A_PC;   // so jump_target = PC + imm
+          imm = imm_b;
+        end
+      end
+
       default: begin
-        // Phase 2: Add 7'b1100011 (Branches: BEQ/BNE/BLT/BGE/BLTU/BGEU)
-        // using imm_b, ctrl.is_branch = 1'b1, and ctrl.branch_funct3 = funct3.
         ctrl.illegal = 1'b1;
       end
     endcase

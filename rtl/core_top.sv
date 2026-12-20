@@ -10,8 +10,11 @@ module core_top import rv32i_pkg::*; #(
     input  logic map_valid,
     input  logic [(31-PAGE_BITS):0] map_vpn,
     input  logic [(31-PAGE_BITS):0] map_ppn,
-
+    input  logic tlb_flush,
+    
     output logic page_fault
+    output logic map_full_err,
+    output logic map_busy_err
 );
 
     // ================= IF =================

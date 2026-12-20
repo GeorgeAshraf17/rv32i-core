@@ -1,0 +1,23 @@
+PASS: invalid entry -> not taken
+PASS: invalid entry -> target = pc+4
+PASS: first taken allocates BHT=10
+PASS: hit + BHT>=2 -> predict taken
+PASS: BTB returns stored target
+PASS: taken: 10->11
+PASS: taken: saturates at 11
+PASS: not-taken: 11->10
+PASS: 10 still predicts taken
+PASS: not-taken: 10->01
+PASS: 01 predicts not taken
+PASS: not-taken: 01->00
+PASS: not-taken: saturates at 00
+PASS: taken: 00->01
+PASS: taken updates BTB target
+PASS: 01->10 predicts taken again
+PASS: tag mismatch -> not taken
+PASS: tag mismatch -> target = pc+4
+PASS: alias replaces entry, BHT=01
+PASS: old PC now misses (tag mismatch)
+PASS: misaligned target is not learned
+ALL BPRED TESTS PASSED
+- tb/tb_bpred.sv:56: Verilog $finish

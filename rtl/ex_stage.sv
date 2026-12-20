@@ -20,7 +20,13 @@ module ex_stage import rv32i_pkg::*; (
     output logic [31:0] alu_result,
     output logic [31:0] store_data,
     output logic [31:0] jump_target,
-    output logic        jump_taken
+    output logic        jump_taken,
+    output logic        trap,       // precise trap: squash this instruction
+    input  logic        pred_taken,
+    input  logic [31:0] pred_target,
+    output logic        branch_taken,
+    output logic [31:0] branch_target,
+    output logic        mispredict
 );
 
   logic [31:0] rs1_fwd, rs2_fwd;
@@ -56,10 +62,59 @@ module ex_stage import rv32i_pkg::*; (
   // JAL target  = PC + imm
   // JALR target = (rs1 + imm) & ~1
   // Phase 2: Add branch comparator using rs1_fwd, rs2_fwd, ctrl.branch_funct3
+  // Branch comparator (uses forwarded operands)
+  logic branch_cond;
   always_comb begin
-    jump_taken = ctrl.is_jump;
-    if (ctrl.opa_sel == OP_A_RS1) jump_target = (rs1_fwd + imm) & ~32'd1;
-    else                          jump_target = pc + imm;
+    unique case (ctrl.branch_funct3)
+      3'b000:  branch_cond = (rs1_fwd == rs2_fwd);                    // BEQ
+      3'b001:  branch_cond = (rs1_fwd != rs2_fwd);                    // BNE
+      3'b100:  branch_cond = ($signed(rs1_fwd) <  $signed(rs2_fwd));  // BLT
+      3'b101:  branch_cond = ($signed(rs1_fwd) >= $signed(rs2_fwd));  // BGE
+      3'b110:  branch_cond = (rs1_fwd <  rs2_fwd);                    // BLTU
+      3'b111:  branch_cond = (rs1_fwd >= rs2_fwd);                    // BGEU
+      default: branch_cond = 1'b0;
+    endcase
   end
+
+  assign branch_taken  = ctrl.is_branch & branch_cond;
+  assign branch_target = pc + imm;
+  assign mispredict    = ctrl.is_branch &
+                         ((pred_taken != branch_taken) |
+                          (branch_taken & (pred_target != branch_target)));
+
+  always_comb begin
+    if (ctrl.is_branch) begin
+      // Redirect only on a misprediction: wrong direction or wrong target
+      jump_taken  = mispredict;
+      jump_target = branch_taken ? branch_target : (pc + 32'd4);
+    end else begin
+      jump_taken  = ctrl.is_jump;
+      jump_target = (ctrl.opa_sel == OP_A_RS1) ? ((rs1_fwd + imm) & ~32'd1) : (pc + imm);
+    end
+  end
+
+  // Misaligned load/store (size: 00=byte, 01=half, 10=word)
+  logic mem_misaligned;
+  always_comb begin
+    mem_misaligned = 1'b0;
+    if (ctrl.mem_read || ctrl.mem_write) begin
+      case (ctrl.mem_size)
+        2'b01:   mem_misaligned = alu_result[0];
+        2'b10:   mem_misaligned = |alu_result[1:0];
+        default: mem_misaligned = 1'b0;
+      endcase
+    end
+  end
+
+  // ctrl is all-zero for bubbles, so no valid check is needed here
+  // Instruction-address-misaligned: only for a jump that is ACTUALLY taken
+  // (jal/jalr always, branch only when its condition holds).
+  logic target_misaligned;
+  always_comb begin
+    if (ctrl.is_branch) target_misaligned = branch_taken & branch_target[1];
+    else                target_misaligned = ctrl.is_jump  & jump_target[1];
+  end
+
+  assign trap = ctrl.illegal | ctrl.is_ecall | mem_misaligned | target_misaligned;
 
 endmodule : ex_stage
