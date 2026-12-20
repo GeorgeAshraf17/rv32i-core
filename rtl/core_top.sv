@@ -11,8 +11,8 @@ module core_top import rv32i_pkg::*; #(
     input  logic [(31-PAGE_BITS):0] map_vpn,
     input  logic [(31-PAGE_BITS):0] map_ppn,
     input  logic tlb_flush,
-    
-    output logic page_fault
+
+    output logic page_fault,
     output logic map_full_err,
     output logic map_busy_err
 );
@@ -195,6 +195,16 @@ module core_top import rv32i_pkg::*; #(
     logic        mem_page_fault;
     logic        translation_done;
 
+    // Memory-side "not ready" (cache miss). Tied low until the cache is
+    // integrated: connect it to !cache.resp_ready (qualified by the request).
+    logic        mem_wait;
+    assign mem_wait = 1'b0;
+
+    // Translated request (VA -> PA) offered to the cache / data memory.
+    logic        phys_req_valid, phys_req_we, phys_unsigned;
+    logic [31:0] phys_addr, phys_wdata;
+    logic [1:0]  phys_size;
+
     mem_stage #(
         .PAGE_BITS   (PAGE_BITS),
         .TLB_ENTRIES (TLB_ENTRIES),
@@ -210,10 +220,20 @@ module core_top import rv32i_pkg::*; #(
         .map_valid        (map_valid),
         .map_vpn          (map_vpn),
         .map_ppn          (map_ppn),
+        .tlb_flush        (tlb_flush),
+        .mem_wait         (mem_wait),
         .mem_stall        (mem_stall),
         .page_fault       (mem_page_fault),
         .translation_done (translation_done),
-        .mem_rdata        (mem_rdata)
+        .mem_rdata        (mem_rdata),
+        .phys_req_valid   (phys_req_valid),
+        .phys_req_we      (phys_req_we),
+        .phys_addr        (phys_addr),
+        .phys_wdata       (phys_wdata),
+        .phys_size        (phys_size),
+        .phys_unsigned    (phys_unsigned),
+        .map_full_err     (map_full_err),
+        .map_busy_err     (map_busy_err)
     );
 
     assign page_fault = mem_page_fault;
@@ -225,6 +245,11 @@ module core_top import rv32i_pkg::*; #(
     logic [31:0] memwb_store_addr_q, memwb_store_data_q;
     logic [4:0]  memwb_rd_addr_q;
 
+    // While MEM is stalled the MEM/WB register HOLDS its instruction so it
+    // can still be forwarded to EX. memwb_retired_q marks that it has already
+    // written the register file, so it is written back exactly once.
+    logic memwb_retired_q;
+
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             memwb_valid_q       <= 1'b0;
@@ -235,10 +260,9 @@ module core_top import rv32i_pkg::*; #(
             memwb_rd_addr_q     <= 5'd0;
             memwb_store_addr_q  <= 32'd0;
             memwb_store_data_q  <= 32'd0;
+            memwb_retired_q     <= 1'b0;
         end else if (mem_stall) begin
-            // Retire the older MEM/WB instruction once, then insert a bubble.
-            memwb_valid_q <= 1'b0;
-            memwb_ctrl_q  <= '0;
+            memwb_retired_q <= 1'b1;   // everything else holds
         end else begin
             // A page fault suppresses architectural side effects.
             memwb_valid_q       <= exmem_valid_q && !mem_page_fault;
@@ -250,8 +274,13 @@ module core_top import rv32i_pkg::*; #(
             memwb_rd_addr_q     <= exmem_rd_addr_q;
             memwb_store_addr_q  <= exmem_alu_result_q;
             memwb_store_data_q  <= exmem_store_data_q;
+            memwb_retired_q     <= 1'b0;
         end
     end
+
+    // True only in the one cycle the MEM/WB instruction retires.
+    logic memwb_retire;
+    assign memwb_retire = memwb_valid_q && !memwb_retired_q;
 
     // ================= WB =================
     wb_stage wb_stage_inst (
@@ -264,7 +293,7 @@ module core_top import rv32i_pkg::*; #(
 
     assign wb_rd_addr = memwb_rd_addr_q;
     assign wb_rd_data = memwb_wb_data_q;
-    assign wb_rd_we   = memwb_valid_q && memwb_ctrl_q.reg_write;
+    assign wb_rd_we   = memwb_retire && memwb_ctrl_q.reg_write;
 
     // ================= Hazard Unit =================
     hazard_unit hazard_unit_inst (

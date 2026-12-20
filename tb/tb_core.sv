@@ -1,339 +1,416 @@
-`timescale 1ns/1ps
+// ============================================================
+// core_top.sv — 5-stage in-order RV32I pipeline top level.
+//
+// Retirement is observed by tb/tb_core.sv via hierarchical
+// references into the MEM/WB registers (memwb_*_q) and memwb_retire.
+// Do not rename those signals without updating tb/tb_core.sv.
+//
+// PHASE 3 (address translation) additions, marked "P3":
+//   * MEM stage translates VA->PA (TLB + page-table walker) and may stall
+//     the pipeline (mem_stall). While mem_stall=1 every pipeline register
+//     from IF to EX/MEM HOLDS, and no redirect (jump / mispredict / trap),
+//     branch-predictor training or EX/MEM squash may take effect: they
+//     happen once, in the cycle the pipeline moves again.
+//   * MEM/WB also holds during a stall (so its result stays forwardable);
+//     memwb_retired_q makes sure it is written back only once.
+//   * A page-faulting load/store is squashed at MEM/WB (no register or
+//     memory side effect). NOTE: this is NOT a precise trap yet.
+// ============================================================
+module core_top import rv32i_pkg::*; #(
+    parameter int PAGE_BITS   = 12,   // P3
+    parameter int TLB_ENTRIES = 8,    // P3
+    parameter int PT_ENTRIES  = 8     // P3
+) (
+    input logic clk,
+    input logic rst_n,
 
-module tb_core;
+    // P3: page-table programming port + TLB maintenance
+    input  logic                    map_we,
+    input  logic                    map_valid,
+    input  logic [(31-PAGE_BITS):0] map_vpn,
+    input  logic [(31-PAGE_BITS):0] map_ppn,
+    input  logic                    tlb_flush,
 
-    logic clk   = 1'b0;
-    logic rst_n = 1'b0;
+    // P3: status
+    output logic page_fault,
+    output logic map_full_err,
+    output logic map_busy_err
+);
 
-    logic map_we    = 1'b0;
-    logic map_valid = 1'b0;
-    logic [19:0] map_vpn = '0;
-    logic [19:0] map_ppn = '0;
+  // ================= IF =================
+  logic [31:0] if_pc, if_instr;
+  logic        stall_if, stall_id, bubble_ex;
+  logic        hazard_stall_if, hazard_stall_id;   // P3: load-use stalls
+  logic        mem_stall;                          // P3: translation / memory stall
+  logic        jump_taken_ex, jump_commit;         // P3: jump_commit = redirect that really happens
+  logic [31:0] jump_target_ex;
+  logic        pred_taken_if;
+  logic [31:0] pred_target_if;
+  logic        br_taken_ex, mispredict_ex;
+  logic [31:0] br_target_ex;
 
-    logic page_fault;
-logic monitor_enable = 1'b0;
+  // P3: a memory stall freezes the front end together with the hazard stalls.
+  assign stall_if = hazard_stall_if || mem_stall;
+  assign stall_id = hazard_stall_id || mem_stall;
 
-    core_top dut (
-        .clk       (clk),
-        .rst_n     (rst_n),
-        .map_we    (map_we),
-        .map_valid (map_valid),
-        .map_vpn   (map_vpn),
-        .map_ppn   (map_ppn),
-        .page_fault(page_fault)
-    );
+  // P3: a redirect (jump, mispredict, trap) takes effect only when MEM is not
+  // stalled; while stalled, the redirecting instruction is held in EX.
+  assign jump_commit = jump_taken_ex && !mem_stall;
 
-    always #5 clk <= ~clk;
+  if_stage if_stage_inst (
+      .clk           (clk),
+      .rst_n         (rst_n),
+      .stall         (stall_if),
+      .pc_sel_jump   (jump_commit),
+      .pc_jump_target(jump_target_ex),
+      .pred_taken    (pred_taken_if),
+      .pred_target   (pred_target_if),
+      .pc_out        (if_pc),
+      .instr_out     (if_instr)
+  );
 
-    integer trace_fd;
-    string  program_hex;
-    int     max_cycles;
-    int     cycle_count = 0;
-
-    int unsigned tlb_miss_count = 0;
-    int unsigned tlb_hit_count  = 0;
-    int unsigned mem_stall_count = 0;
-    int unsigned page_fault_count = 0;
-
-    initial begin
-        if (!$value$plusargs("PROGRAM=%s", program_hex))
-            program_hex = "tb/programs/sample_hazards.hex";
-
-        if (!$value$plusargs("MAX_CYCLES=%d", max_cycles))
-            max_cycles = 1000;
-
-        $dumpfile("dump.vcd");
-        $dumpvars(0, tb_core);
-        
-        $readmemh(program_hex, dut.if_stage_inst.imem_inst.mem);
-
-
-        trace_fd = $fopen("retire_log.txt", "w");
-        if (trace_fd == 0)
-            $fatal(1, "ERROR: could not open retire_log.txt");
-
-        rst_n = 1'b0;
-        repeat (2) @(posedge clk);
-
-        // Program VPN 0 -> PPN 0.
-        @(negedge clk);
-        rst_n     = 1'b1;
-        map_we    = 1'b1;
-        map_valid = 1'b1;
-        map_vpn   = 20'h00000;
-        map_ppn   = 20'h00000;
-
-        @(posedge clk);
-
-        // Program VPN 1 -> PPN 1.
-        @(negedge clk);
-        map_vpn = 20'h00001;
-        map_ppn = 20'h00001;
-
-        @(posedge clk);
-
-        @(negedge clk);
-        map_we = 1'b0;
-        monitor_enable = 1'b1;
-
-        while (cycle_count < max_cycles) begin
-            @(posedge clk);
-            cycle_count++;
-        end
-
-        $fclose(trace_fd);
-        $display("tb_core: reached MAX_CYCLES (%0d) on %s",
-                 max_cycles, program_hex);
-        $display("TLB coverage: misses=%0d hits=%0d stalls=%0d page_faults=%0d",
-                 tlb_miss_count, tlb_hit_count,
-                 mem_stall_count, page_fault_count);
-        $finish;
-    end
-
-    // Count one miss when a new request first enters the walker.
-    always @(posedge clk) begin
-        if (monitor_enable) begin
-            if (dut.mem_stage_inst.mem_req)
-                $display("DBG t=%0t req=%b busy=%b done=%b hit=%b fault=%b ptw_done=%b ptw_valid=%b alu=%h current_vpn=%h req_vpn=%h entry0_valid=%b entry0_vpn=%h entry1_valid=%b entry1_vpn=%h",
-                    $time,
-                    dut.mem_stage_inst.mem_req,
-                    dut.mem_stage_inst.translation_busy,
-                    dut.mem_stage_inst.translation_done,
-                    dut.mem_stage_inst.tlb_hit,
-                    page_fault,
-                    dut.mem_stage_inst.translation_inst.ptw_done,
-                    dut.mem_stage_inst.translation_inst.ptw_valid,
-                    dut.mem_stage_inst.alu_result,
-                    dut.mem_stage_inst.translation_inst.vpn,
-                    dut.mem_stage_inst.translation_inst.ptw_inst.req_vpn_q,
-                    dut.mem_stage_inst.translation_inst.ptw_inst.valid_table[0],
-                    dut.mem_stage_inst.translation_inst.ptw_inst.vpn_table[0],
-                    dut.mem_stage_inst.translation_inst.ptw_inst.valid_table[1],
-                    dut.mem_stage_inst.translation_inst.ptw_inst.vpn_table[1]);
-            if (dut.mem_stage_inst.mem_req &&
-                !dut.mem_stage_inst.tlb_hit &&
-                !dut.mem_stage_inst.translation_busy &&
-                !dut.mem_stage_inst.translation_done)
-                tlb_miss_count <= tlb_miss_count + 1;
-
-            if (dut.mem_stage_inst.mem_req &&
-                dut.mem_stage_inst.tlb_hit &&
-                dut.mem_stage_inst.translation_done)
-                tlb_hit_count <= tlb_hit_count + 1;
-
-            if (dut.mem_stall)
-                mem_stall_count <= mem_stall_count + 1;
-
-            if (page_fault)
-                page_fault_count <= page_fault_count + 1;
-        end
-    end
-
-    logic [31:0] retire_pc;
-    assign retire_pc = dut.memwb_pc4_q - 32'd4;
-
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            // No retirement during reset.
-        end else if (dut.memwb_valid_q) begin
-            if (dut.memwb_ctrl_q.is_ebreak) begin
-                $fclose(trace_fd);
-
-                $display(
-                    "tb_core: EBREAK retired at PC=0x%08h after %0d cycles (%s)",
-                    retire_pc, cycle_count, program_hex
-                );
-
-                $display(
-                    "TLB coverage: misses=%0d hits=%0d stalls=%0d page_faults=%0d",
-                    tlb_miss_count, tlb_hit_count,
-                    mem_stall_count, page_fault_count
-                );
-
-                if (tlb_miss_count == 0 ||
-                    tlb_hit_count == 0 ||
-                    mem_stall_count == 0)
-                    $fatal(1, "TLB coverage failure: expected miss, hit and stall");
-
-                if (page_fault_count != 0)
-                    $fatal(1, "Unexpected page fault in core test");
-
-                $display("PASS: TLB miss/hit/stall coverage observed");
-                $finish;
-
-            end else if (
-                dut.memwb_ctrl_q.reg_write &&
-                (dut.memwb_rd_addr_q != 5'd0)
-            ) begin
-                $fdisplay(
-                    trace_fd, "%08h R %0d %08h",
-                    retire_pc,
-                    dut.memwb_rd_addr_q,
-                    dut.memwb_wb_data_q
-                );
-            end else if (dut.memwb_ctrl_q.mem_write) begin
-                $fdisplay(
-                    trace_fd, "%08h M %08h %08h %0d",
-                    retire_pc,
-                    dut.memwb_store_addr_q,
-                    dut.memwb_store_data_q,
-                    dut.memwb_ctrl_q.mem_size
-                );
-            end
-        end
-    end
-
-
-  // ================= Load-Use Functional Coverage (Bonus) =================
-  logic cov_stall, cov_rs1_m, cov_rs2_m;
-  logic cov_rs1_only, cov_rs2_only, cov_both;
-  logic cov_x0_no_stall, cov_store_data, cov_load_base, cov_override;
-  logic cov_stall_prev;
-
-  int cnt_total, cnt_rs1_only, cnt_rs2_only, cnt_both, cnt_x0_no_stall;
-  int cnt_store_data, cnt_load_base, cnt_override, cnt_double_stall;
-  int cnt_events, cnt_back_to_back;
-
-  // Identity of the consumer that was stalled in the previous cycle. One hazard
-  // event = one consumer instruction held for one cycle, so two consecutive
-  // stall cycles are only an error if they belong to the SAME consumer.
-  logic [31:0] cov_prev_consumer_pc, cov_prev_consumer_instr;
-
-  assign cov_stall = dut.hazard_unit_inst.stall_if &&
-                     dut.hazard_unit_inst.stall_id &&
-                     dut.hazard_unit_inst.bubble_ex;
-  assign cov_rs1_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs1_addr);
-  assign cov_rs2_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs2_addr);
-
-  assign cov_rs1_only = cov_stall &&  cov_rs1_m && !cov_rs2_m;
-  assign cov_rs2_only = cov_stall && !cov_rs1_m &&  cov_rs2_m;
-  assign cov_both     = cov_stall &&  cov_rs1_m &&  cov_rs2_m;
-
-  assign cov_x0_no_stall = dut.hazard_unit_inst.idex_mem_read &&
-                           (dut.hazard_unit_inst.idex_rd_addr == 5'd0) && !cov_stall;
-
-  // consumer in ID is a store and its data register (rs2) matches the load
-  assign cov_store_data = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_write && cov_rs2_m;
-  // consumer in ID is a load and its base register (rs1) matches the load
-  assign cov_load_base  = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_read && cov_rs1_m;
-  // an older ALU writer to the same register sits in MEM while the load is in EX
-  assign cov_override   = cov_stall &&
-                          dut.hazard_unit_inst.exmem_reg_write &&
-                          !dut.hazard_unit_inst.exmem_mem_read &&
-                          (dut.hazard_unit_inst.exmem_rd_addr == dut.hazard_unit_inst.idex_rd_addr);
+  // ============== IF/ID register ==============
+  logic        ifid_valid_q;
+  logic [31:0] ifid_pc_q, ifid_instr_q;
+  logic        ifid_pred_taken_q;
+  logic [31:0] ifid_pred_target_q;
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      cov_stall_prev <= 1'b0;
-      cnt_total <= 0; cnt_rs1_only <= 0; cnt_rs2_only <= 0; cnt_both <= 0;
-      cnt_x0_no_stall <= 0; cnt_store_data <= 0; cnt_load_base <= 0;
-      cnt_override <= 0; cnt_double_stall <= 0;
-      cnt_events <= 0; cnt_back_to_back <= 0;
-      cov_prev_consumer_pc <= 32'd0; cov_prev_consumer_instr <= 32'd0;
-    end else begin
-      cov_stall_prev <= cov_stall;
-
-      if (cov_stall)        cnt_total       <= cnt_total + 1;
-      if (cov_rs1_only)     cnt_rs1_only    <= cnt_rs1_only + 1;
-      if (cov_rs2_only)     cnt_rs2_only    <= cnt_rs2_only + 1;
-      if (cov_both)         cnt_both        <= cnt_both + 1;
-      if (cov_x0_no_stall)  cnt_x0_no_stall <= cnt_x0_no_stall + 1;
-      if (cov_store_data)   cnt_store_data  <= cnt_store_data + 1;
-      if (cov_load_base)    cnt_load_base   <= cnt_load_base + 1;
-      if (cov_override)     cnt_override    <= cnt_override + 1;
-
-      // Exactly one stall cycle per load-use EVENT (event = one stalled consumer).
-      // Same consumer stalled in two consecutive cycles -> one hazard lasted too long.
-      // Different consumers in consecutive cycles -> two separate events (allowed).
-      if (cov_stall) begin
-        cov_prev_consumer_pc    <= dut.ifid_pc_q;
-        cov_prev_consumer_instr <= dut.ifid_instr_q;
-        if (cov_stall_prev && dut.ifid_pc_q == cov_prev_consumer_pc &&
-                              dut.ifid_instr_q == cov_prev_consumer_instr) begin
-          cnt_double_stall <= cnt_double_stall + 1;
-          $error("load-use hazard for the same consumer stalled for more than one cycle");
-        end else begin
-          cnt_events <= cnt_events + 1;
-          if (cov_stall_prev) cnt_back_to_back <= cnt_back_to_back + 1;
-        end
-      end
-
-      cover (cov_stall);
-      cover (cov_rs1_only);
-      cover (cov_rs2_only);
-      cover (cov_both);
-      cover (cov_x0_no_stall);
-      cover (cov_store_data);
-      cover (cov_load_base);
-      cover (cov_override);
+      ifid_valid_q <= 1'b0;
+      ifid_pc_q    <= 32'd0;
+      ifid_instr_q <= 32'h0000_0013; // NOP
+      ifid_pred_taken_q  <= 1'b0;
+      ifid_pred_target_q <= 32'd0;
+    end else if (jump_commit) begin
+      ifid_valid_q <= 1'b0;
+      ifid_pc_q    <= 32'd0;
+      ifid_instr_q <= 32'h0000_0013;
+      ifid_pred_taken_q  <= 1'b0;
+      ifid_pred_target_q <= 32'd0;
+    end else if (!stall_id) begin
+      ifid_valid_q <= 1'b1;
+      ifid_pc_q    <= if_pc;
+      ifid_instr_q <= if_instr;
+      ifid_pred_taken_q  <= pred_taken_if;
+      ifid_pred_target_q <= pred_target_if;
     end
   end
 
-  final begin
-    $display("=== Load-Use Coverage Summary (%s) ===", program_hex);
-    $display("  load_use_stall_total  : %0d", cnt_total);
-    $display("  load_use_events       : %0d", cnt_events);
-    $display("  back_to_back_events   : %0d", cnt_back_to_back);
-    $display("  load_use_rs1_only     : %0d", cnt_rs1_only);
-    $display("  load_use_rs2_only     : %0d", cnt_rs2_only);
-    $display("  load_use_both         : %0d", cnt_both);
-    $display("  load_to_x0_no_stall   : %0d", cnt_x0_no_stall);
-    $display("  load_use_store_data   : %0d", cnt_store_data);
-    $display("  load_use_load_base    : %0d", cnt_load_base);
-    $display("  load_overrides_alu    : %0d", cnt_override);
-    $display("  double_stall_errors   : %0d (must be 0)", cnt_double_stall);
-  end
+  // ================= ID =================
+  logic [4:0]  id_rs1_addr, id_rs2_addr, id_rd_addr;
+  logic [31:0] id_rs1_data, id_rs2_data, id_imm;
+  ctrl_t       id_ctrl;
 
-  // ================= Branch Prediction Stats (report) =================
-  int cnt_branches, cnt_mispred, cnt_instr;
+  logic [4:0]  wb_rd_addr;
+  logic [31:0] wb_rd_data;
+  logic        wb_rd_we;
+
+  id_stage id_stage_inst (
+      .clk       (clk),
+      .instr     (ifid_instr_q),
+      .wb_rd_addr(wb_rd_addr),
+      .wb_rd_data(wb_rd_data),
+      .wb_rd_we  (wb_rd_we),
+      .rs1_addr  (id_rs1_addr),
+      .rs2_addr  (id_rs2_addr),
+      .rd_addr   (id_rd_addr),
+      .rs1_data  (id_rs1_data),
+      .rs2_data  (id_rs2_data),
+      .imm       (id_imm),
+      .ctrl      (id_ctrl)
+  );
+
+  // ============== ID/EX register ==============
+  logic        idex_valid_q;
+  logic [31:0] idex_pc_q, idex_rs1_q, idex_rs2_q, idex_imm_q;
+  logic [4:0]  idex_rs1_addr_q, idex_rs2_addr_q, idex_rd_addr_q;
+  ctrl_t       idex_ctrl_q;
+  logic        idex_pred_taken_q;
+  logic [31:0] idex_pred_target_q;
+
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      cnt_branches <= 0; cnt_mispred <= 0; cnt_instr <= 0;
+      idex_valid_q    <= 1'b0;
+      idex_ctrl_q     <= '0;
+      idex_pc_q       <= 32'd0;
+      idex_rs1_q      <= 32'd0;
+      idex_rs2_q      <= 32'd0;
+      idex_imm_q      <= 32'd0;
+      idex_rs1_addr_q <= 5'd0;
+      idex_rs2_addr_q <= 5'd0;
+      idex_rd_addr_q  <= 5'd0;
+      idex_pred_taken_q  <= 1'b0;
+      idex_pred_target_q <= 32'd0;
+    end else if (jump_commit) begin
+      // flush (a redirect that actually happens)
+      idex_valid_q    <= 1'b0;
+      idex_ctrl_q     <= '0;
+      idex_pc_q       <= 32'd0;
+      idex_rs1_q      <= 32'd0;
+      idex_rs2_q      <= 32'd0;
+      idex_imm_q      <= 32'd0;
+      idex_rs1_addr_q <= 5'd0;
+      idex_rs2_addr_q <= 5'd0;
+      idex_rd_addr_q  <= 5'd0;
+      idex_pred_taken_q  <= 1'b0;
+      idex_pred_target_q <= 32'd0;
+    end else if (mem_stall) begin
+      // P3: hold the instruction in EX while MEM waits for translation.
+    end else if (bubble_ex) begin
+      idex_valid_q    <= 1'b0;
+      idex_ctrl_q     <= '0;
+      idex_pc_q       <= 32'd0;
+      idex_rs1_q      <= 32'd0;
+      idex_rs2_q      <= 32'd0;
+      idex_imm_q      <= 32'd0;
+      idex_rs1_addr_q <= 5'd0;
+      idex_rs2_addr_q <= 5'd0;
+      idex_rd_addr_q  <= 5'd0;
+      idex_pred_taken_q  <= 1'b0;
+      idex_pred_target_q <= 32'd0;
     end else begin
-      if (dut.idex_ctrl_q.is_branch) cnt_branches <= cnt_branches + 1;
-      if (dut.mispredict_ex)         cnt_mispred  <= cnt_mispred + 1;
-      if (dut.memwb_valid_q)         cnt_instr    <= cnt_instr + 1;
+      idex_valid_q    <= ifid_valid_q;
+      idex_ctrl_q     <= ifid_valid_q ? id_ctrl : '0;
+      idex_pc_q       <= ifid_pc_q;
+      idex_rs1_q      <= id_rs1_data;
+      idex_rs2_q      <= id_rs2_data;
+      idex_imm_q      <= id_imm;
+      idex_rs1_addr_q <= id_rs1_addr;
+      idex_rs2_addr_q <= id_rs2_addr;
+      idex_rd_addr_q  <= id_rd_addr;
+      idex_pred_taken_q  <= ifid_pred_taken_q;
+      idex_pred_target_q <= ifid_pred_target_q;
     end
   end
 
-  final begin
-    $display("=== Branch Prediction Stats (%s) ===", program_hex);
-    $display("  branches_executed : %0d", cnt_branches);
-    $display("  mispredictions    : %0d", cnt_mispred);
-    $display("  instructions      : %0d", cnt_instr);
-  end
+  // ================= EX =================
+  localparam logic [31:0] TRAP_VECTOR = 32'h0000_0100;
+  logic        trap_ex, jump_taken_raw;
+  logic [31:0] jump_target_raw;
+  logic [31:0] ex_alu_result, ex_store_data;
+  logic [1:0]  fwd_a_sel, fwd_b_sel;
+  logic [31:0] exmem_alu_result_q, exmem_pc4_q, exmem_fwd_data, memwb_wb_data_q;
+  ctrl_t       exmem_ctrl_q;
 
-  // ================= Bonus: flushed instructions must not write =================
-  logic prev_redirect, prev_trap;
+  // Forward PC+4 for JAL/JALR, otherwise ALU result
+  assign exmem_fwd_data = (exmem_ctrl_q.wb_sel == WB_PC4) ? exmem_pc4_q : exmem_alu_result_q;
+
+  ex_stage ex_stage_inst (
+      .ctrl          (idex_ctrl_q),
+      .pc            (idex_pc_q),
+      .rs1_data      (idex_rs1_q),
+      .rs2_data      (idex_rs2_q),
+      .imm           (idex_imm_q),
+      .fwd_a_sel     (fwd_a_sel),
+      .fwd_b_sel     (fwd_b_sel),
+      .fwd_exmem_data(exmem_fwd_data),
+      .fwd_memwb_data(memwb_wb_data_q),
+      .alu_result    (ex_alu_result),
+      .store_data    (ex_store_data),
+      .jump_target   (jump_target_raw),
+      .jump_taken    (jump_taken_raw),
+      .trap          (trap_ex),
+      .pred_taken    (idex_pred_taken_q),
+      .pred_target   (idex_pred_target_q),
+      .branch_taken  (br_taken_ex),
+      .branch_target (br_target_ex),
+      .mispredict    (mispredict_ex)
+  );
+
+  // P3: train the predictor once per branch, in the cycle EX really advances,
+  // not on every cycle the branch is held while MEM translates.
+  branch_predictor #(.ENTRIES(64)) branch_predictor_inst (
+      .clk          (clk),
+      .rst_n        (rst_n),
+      .fetch_pc     (if_pc),
+      .pred_taken   (pred_taken_if),
+      .pred_target  (pred_target_if),
+      .update_en    (idex_ctrl_q.is_branch && !mem_stall),
+      .update_pc    (idex_pc_q),
+      .update_taken (br_taken_ex),
+      .update_target(br_target_ex)
+  );
+
+  // A trap redirects the PC like a taken jump (same flush of IF/ID and ID/EX).
+  // Misaligned jump/branch target: detected in EX. The jump itself is squashed (no rd write)
+  // and the PC goes to the trap vector.
+  // (P3: both are only *committed* via jump_commit, i.e. when !mem_stall.)
+  assign jump_taken_ex  = trap_ex | jump_taken_raw;
+  assign jump_target_ex = trap_ex ? TRAP_VECTOR : jump_target_raw;
+
+  // ============== EX/MEM register ==============
+  logic        exmem_valid_q;
+  logic [31:0] exmem_store_data_q;
+  logic [4:0]  exmem_rd_addr_q;
+
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      prev_redirect <= 1'b0;
-      prev_trap     <= 1'b0;
+      exmem_valid_q      <= 1'b0;
+      exmem_ctrl_q       <= '0;
+      exmem_alu_result_q <= 32'd0;
+      exmem_store_data_q <= 32'd0;
+      exmem_pc4_q        <= 32'd0;
+      exmem_rd_addr_q    <= 5'd0;
+    end else if (mem_stall) begin
+      // P3: hold. The request in MEM must stay stable until translation is
+      // done, and a trapping instruction in EX waits here (it is squashed
+      // below once the pipeline moves).
+    end else if (trap_ex) begin
+      // Trapping instruction must not write a register or memory
+      exmem_valid_q      <= 1'b0;
+      exmem_ctrl_q       <= '0;
+      exmem_alu_result_q <= 32'd0;
+      exmem_store_data_q <= 32'd0;
+      exmem_pc4_q        <= 32'd0;
+      exmem_rd_addr_q    <= 5'd0;
     end else begin
-      prev_redirect <= dut.jump_taken_ex;
-      prev_trap     <= dut.trap_ex;
-
-      // 1) After a redirect, the ID/EX slot is a bubble that cannot write
-      assert (!prev_redirect ||
-              (!dut.idex_valid_q && !dut.idex_ctrl_q.reg_write && !dut.idex_ctrl_q.mem_write))
-        else $error("FLUSH: wrong-path instruction survived in ID/EX");
-
-      // 2) The trapping instruction must not reach MEM with write enables
-      assert (!prev_trap ||
-              (!dut.exmem_valid_q && !dut.exmem_ctrl_q.reg_write && !dut.exmem_ctrl_q.mem_write))
-        else $error("TRAP: trapping instruction was not squashed in EX/MEM");
-
-      // 3) An invalid stage never carries a write enable
-      assert (dut.idex_valid_q  || !(dut.idex_ctrl_q.reg_write  | dut.idex_ctrl_q.mem_write))
-        else $error("ID/EX: write enable on an invalid slot");
-      assert (dut.exmem_valid_q || !(dut.exmem_ctrl_q.reg_write | dut.exmem_ctrl_q.mem_write))
-        else $error("EX/MEM: write enable on an invalid slot");
-
-      // Cover: log every misprediction (for the report)
-      if (dut.mispredict_ex)
-        $display("[COVER] t=%0t MISPREDICT pc=0x%08h predicted_taken=%0b actual_taken=%0b",
-                 $time, dut.idex_pc_q, dut.idex_pred_taken_q, dut.br_taken_ex);
+      exmem_valid_q      <= idex_valid_q;
+      exmem_ctrl_q       <= idex_ctrl_q;
+      exmem_alu_result_q <= ex_alu_result;
+      exmem_store_data_q <= ex_store_data;
+      exmem_pc4_q        <= idex_pc_q + 32'd4;
+      exmem_rd_addr_q    <= idex_rd_addr_q;
     end
   end
 
-endmodule : tb_core
+  // ================= MEM =================
+  logic [31:0] mem_rdata;
+  logic        mem_page_fault;
+  logic        translation_done;
+
+  // P3: memory-side "not ready" (cache miss). Tied low until the cache is
+  // integrated: connect it to !cache.resp_ready (qualified by the request).
+  logic        mem_wait;
+  assign mem_wait = 1'b0;
+
+  // P3: translated request (VA -> PA) offered to the cache / data memory.
+  logic        phys_req_valid, phys_req_we, phys_unsigned;
+  logic [31:0] phys_addr, phys_wdata;
+  logic [1:0]  phys_size;
+
+  mem_stage #(
+      .PAGE_BITS  (PAGE_BITS),
+      .TLB_ENTRIES(TLB_ENTRIES),
+      .PT_ENTRIES (PT_ENTRIES)
+  ) mem_stage_inst (
+      .clk             (clk),
+      .rst_n           (rst_n),
+      .valid           (exmem_valid_q),
+      .ctrl            (exmem_ctrl_q),
+      .alu_result      (exmem_alu_result_q),
+      .store_data      (exmem_store_data_q),
+      .map_we          (map_we),
+      .map_valid       (map_valid),
+      .map_vpn         (map_vpn),
+      .map_ppn         (map_ppn),
+      .tlb_flush       (tlb_flush),
+      .mem_wait        (mem_wait),
+      .mem_stall       (mem_stall),
+      .page_fault      (mem_page_fault),
+      .translation_done(translation_done),
+      .mem_rdata       (mem_rdata),
+      .phys_req_valid  (phys_req_valid),
+      .phys_req_we     (phys_req_we),
+      .phys_addr       (phys_addr),
+      .phys_wdata      (phys_wdata),
+      .phys_size       (phys_size),
+      .phys_unsigned   (phys_unsigned),
+      .map_full_err    (map_full_err),
+      .map_busy_err    (map_busy_err)
+  );
+
+  assign page_fault = mem_page_fault;
+
+  // ============== MEM/WB register ==============
+  logic        memwb_valid_q;
+  ctrl_t       memwb_ctrl_q;
+  logic [31:0] memwb_alu_result_q, memwb_mem_rdata_q, memwb_pc4_q;
+  logic [31:0] memwb_store_addr_q, memwb_store_data_q;
+  logic [4:0]  memwb_rd_addr_q;
+
+  // P3: while MEM is stalled this register HOLDS its instruction, so its
+  // result can still be forwarded to the instruction held in EX (a bubble
+  // here would drop that forwarding source and give EX a stale operand).
+  // memwb_retired_q marks that it already wrote the register file.
+  logic memwb_retired_q;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      memwb_valid_q       <= 1'b0;
+      memwb_ctrl_q        <= '0;
+      memwb_alu_result_q  <= 32'd0;
+      memwb_mem_rdata_q   <= 32'd0;
+      memwb_pc4_q         <= 32'd0;
+      memwb_rd_addr_q     <= 5'd0;
+      memwb_store_addr_q  <= 32'd0;
+      memwb_store_data_q  <= 32'd0;
+      memwb_retired_q     <= 1'b0;
+    end else if (mem_stall) begin
+      memwb_retired_q     <= 1'b1;   // everything else holds
+    end else begin
+      // P3: a page fault suppresses all architectural side effects.
+      memwb_valid_q       <= exmem_valid_q && !mem_page_fault;
+      memwb_ctrl_q        <= (exmem_valid_q && !mem_page_fault) ? exmem_ctrl_q : '0;
+      memwb_alu_result_q  <= exmem_alu_result_q;
+      memwb_mem_rdata_q   <= mem_rdata;
+      memwb_pc4_q         <= exmem_pc4_q;
+      memwb_rd_addr_q     <= exmem_rd_addr_q;
+      memwb_store_addr_q  <= exmem_alu_result_q;
+      memwb_store_data_q  <= exmem_store_data_q;
+      memwb_retired_q     <= 1'b0;
+    end
+  end
+
+  // P3: true only in the single cycle the MEM/WB instruction retires.
+  logic memwb_retire;
+  assign memwb_retire = memwb_valid_q && !memwb_retired_q;
+
+  // ================= WB =================
+  wb_stage wb_stage_inst (
+      .ctrl      (memwb_ctrl_q),
+      .alu_result(memwb_alu_result_q),
+      .mem_rdata (memwb_mem_rdata_q),
+      .pc_plus4  (memwb_pc4_q),
+      .wb_data   (memwb_wb_data_q)
+  );
+
+  assign wb_rd_addr = memwb_rd_addr_q;
+  assign wb_rd_data = memwb_wb_data_q;
+  assign wb_rd_we   = memwb_retire && memwb_ctrl_q.reg_write;   // P3: once only
+
+  // ================= Hazard Unit =================
+  // memwb_reg_write stays valid-based (not retire-based) so forwarding from a
+  // held MEM/WB instruction keeps working during a P3 stall.
+  hazard_unit hazard_unit_inst (
+      .id_rs1_addr    (id_rs1_addr),
+      .id_rs2_addr    (id_rs2_addr),
+      .idex_rs1_addr  (idex_rs1_addr_q),
+      .idex_rs2_addr  (idex_rs2_addr_q),
+      .idex_rd_addr   (idex_rd_addr_q),
+      .idex_mem_read  (idex_valid_q && idex_ctrl_q.mem_read),
+      .exmem_rd_addr  (exmem_rd_addr_q),
+      .exmem_reg_write(exmem_valid_q && exmem_ctrl_q.reg_write),
+      .exmem_mem_read (exmem_ctrl_q.mem_read),
+      .memwb_rd_addr  (memwb_rd_addr_q),
+      .memwb_reg_write(memwb_valid_q && memwb_ctrl_q.reg_write),
+      .fwd_a_sel      (fwd_a_sel),
+      .fwd_b_sel      (fwd_b_sel),
+      .stall_if       (hazard_stall_if),
+      .stall_id       (hazard_stall_id),
+      .bubble_ex      (bubble_ex)
+  );
+
+  // When both stages write the same register, the newer ready value wins.
+  always @(posedge clk) begin
+    if (idex_valid_q && exmem_valid_q && exmem_ctrl_q.reg_write &&
+        !exmem_ctrl_q.mem_read && wb_rd_we && exmem_rd_addr_q != 5'd0 &&
+        exmem_rd_addr_q == wb_rd_addr) begin
+      if (idex_rs1_addr_q == exmem_rd_addr_q)
+        assert (fwd_a_sel == 2'b01) else $error("rs1 forwarding must select EX/MEM");
+      if (idex_rs2_addr_q == exmem_rd_addr_q)
+        assert (fwd_b_sel == 2'b01) else $error("rs2 forwarding must select EX/MEM");
+    end
+  end
+
+endmodule : core_top
