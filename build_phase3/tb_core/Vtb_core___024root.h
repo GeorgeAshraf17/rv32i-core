@@ -23,7 +23,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         CData/*0:0*/ tb_core__DOT__map_valid;
         CData/*0:0*/ tb_core__DOT__map_full_err;
         CData/*0:0*/ tb_core__DOT__map_busy_err;
+        CData/*0:0*/ tb_core__DOT__prev_hazard_stall;
+        CData/*0:0*/ tb_core__DOT__prev_page_fault;
         CData/*0:0*/ tb_core__DOT__dut__DOT__stall_if;
+        CData/*0:0*/ tb_core__DOT__dut__DOT__hazard_stall_if;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stall;
         CData/*0:0*/ tb_core__DOT__dut__DOT__jump_commit;
         CData/*0:0*/ tb_core__DOT__dut__DOT__pred_taken_if;
@@ -52,6 +55,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         CData/*0:0*/ tb_core__DOT__dut__DOT__memwb_retire;
         CData/*0:0*/ tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__memwb_reg_write;
         CData/*0:0*/ tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__exmem_reg_write;
+        CData/*0:0*/ tb_core__DOT__dut__DOT__prev_mem_stall;
         CData/*0:0*/ tb_core__DOT__dut__DOT__ex_stage_inst__DOT__mem_misaligned;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__mem_req;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_busy;
@@ -77,12 +81,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__unsigned_q;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__we_q;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__active;
+    };
+    struct {
         CData/*2:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__state;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__we_q;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__unsigned_q;
         CData/*1:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__size_q;
-    };
-    struct {
         CData/*2:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__set_q;
         CData/*3:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__offset_q;
         CData/*1:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__refill_word;
@@ -90,7 +94,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__hit;
         CData/*0:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__hit_way;
         CData/*2:0*/ tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set;
-        CData/*0:0*/ tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use;
         CData/*1:0*/ __Vfunc_tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__forward_sel__8__Vfuncout;
         CData/*1:0*/ __Vfunc_tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__forward_sel__9__Vfuncout;
         CData/*0:0*/ __Vdly__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__active;
@@ -117,6 +120,11 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         IData/*31:0*/ tb_core__DOT__cycles;
         IData/*31:0*/ tb_core__DOT__faults;
         IData/*31:0*/ tb_core__DOT__log_fd;
+        IData/*31:0*/ tb_core__DOT__cov_load_use;
+        IData/*31:0*/ tb_core__DOT__cov_branch_taken;
+        IData/*31:0*/ tb_core__DOT__cov_branch_not_taken;
+        IData/*31:0*/ tb_core__DOT__cov_ex_trap;
+        IData/*31:0*/ tb_core__DOT__cov_page_fault;
         IData/*31:0*/ tb_core__DOT__dut__DOT__jump_target_ex;
         IData/*31:0*/ tb_core__DOT__dut__DOT__pred_target_if;
         IData/*31:0*/ tb_core__DOT__dut__DOT__br_target_ex;
@@ -139,6 +147,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         IData/*31:0*/ tb_core__DOT__dut__DOT__memwb_wb_data_q;
         IData/*21:0*/ tb_core__DOT__dut__DOT__exmem_ctrl_q;
         IData/*31:0*/ tb_core__DOT__dut__DOT__exmem_store_data_q;
+    };
+    struct {
         IData/*31:0*/ tb_core__DOT__dut__DOT__mem_rdata;
         IData/*21:0*/ tb_core__DOT__dut__DOT__memwb_ctrl_q;
         IData/*31:0*/ tb_core__DOT__dut__DOT__memwb_alu_result_q;
@@ -146,9 +156,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         IData/*31:0*/ tb_core__DOT__dut__DOT__memwb_pc4_q;
         IData/*31:0*/ tb_core__DOT__dut__DOT__memwb_store_addr_q;
         IData/*31:0*/ tb_core__DOT__dut__DOT__memwb_store_data_q;
+        VlWide<7>/*198:0*/ tb_core__DOT__dut__DOT__held_idex_state;
+        VlWide<4>/*123:0*/ tb_core__DOT__dut__DOT__held_exmem_state;
         IData/*31:0*/ tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_q;
-    };
-    struct {
         IData/*31:0*/ tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_d;
         IData/*31:0*/ tb_core__DOT__dut__DOT__if_stage_inst__DOT__imem_inst__DOT__unnamedblk1__DOT__i;
         IData/*31:0*/ tb_core__DOT__dut__DOT__id_stage_inst__DOT__imm_i;
@@ -203,6 +213,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_core___024root final : public VerilatedMo
         VlUnpacked<IData/*19:0*/, 8> tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array;
         VlUnpacked<CData/*0:0*/, 8> tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array;
         VlUnpacked<CData/*2:0*/, 8> tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array;
+    };
+    struct {
         VlUnpacked<IData/*19:0*/, 8> tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table;
         VlUnpacked<IData/*19:0*/, 8> tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table;
         VlUnpacked<CData/*0:0*/, 8> tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table;

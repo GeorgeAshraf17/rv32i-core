@@ -36,6 +36,13 @@ VL_ATTR_COLD void Vtb_core___024root___eval_static__TOP(Vtb_core___024root* vlSe
     vlSelf->tb_core__DOT__expected_faults = 0xffffffffU;
     vlSelf->tb_core__DOT__cycles = 0U;
     vlSelf->tb_core__DOT__faults = 0U;
+    vlSelf->tb_core__DOT__cov_load_use = 0U;
+    vlSelf->tb_core__DOT__cov_branch_taken = 0U;
+    vlSelf->tb_core__DOT__cov_branch_not_taken = 0U;
+    vlSelf->tb_core__DOT__cov_ex_trap = 0U;
+    vlSelf->tb_core__DOT__cov_page_fault = 0U;
+    vlSelf->tb_core__DOT__prev_hazard_stall = 0U;
+    vlSelf->tb_core__DOT__prev_page_fault = 0U;
 }
 
 VL_ATTR_COLD void Vtb_core___024root___eval_initial__TOP(Vtb_core___024root* vlSelf) {
@@ -118,7 +125,7 @@ VL_ATTR_COLD void Vtb_core___024root___eval_settle(Vtb_core___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vtb_core___024root___dump_triggers__stl(vlSelf);
 #endif
-            VL_FATAL_MT("tb/tb_core.sv", 4, "", "Settle region did not converge.");
+            VL_FATAL_MT("tb/tb_core.sv", 5, "", "Settle region did not converge.");
         }
         __VstlIterCount = ((IData)(1U) + __VstlIterCount);
         __VstlContinue = 0U;
@@ -189,10 +196,10 @@ VL_ATTR_COLD void Vtb_core___024root___dump_triggers__act(Vtb_core___024root* vl
         VL_DBG_MSGF("         No triggers active\n");
     }
     if ((1ULL & vlSelf->__VactTriggered.word(0U))) {
-        VL_DBG_MSGF("         'act' region trigger index 0 is active: @(posedge tb_core.clk or negedge tb_core.rst_n)\n");
+        VL_DBG_MSGF("         'act' region trigger index 0 is active: @(posedge tb_core.clk)\n");
     }
     if ((2ULL & vlSelf->__VactTriggered.word(0U))) {
-        VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge tb_core.clk)\n");
+        VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge tb_core.clk or negedge tb_core.rst_n)\n");
     }
     if ((4ULL & vlSelf->__VactTriggered.word(0U))) {
         VL_DBG_MSGF("         'act' region trigger index 2 is active: @(negedge tb_core.clk)\n");
@@ -213,10 +220,10 @@ VL_ATTR_COLD void Vtb_core___024root___dump_triggers__nba(Vtb_core___024root* vl
         VL_DBG_MSGF("         No triggers active\n");
     }
     if ((1ULL & vlSelf->__VnbaTriggered.word(0U))) {
-        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @(posedge tb_core.clk or negedge tb_core.rst_n)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @(posedge tb_core.clk)\n");
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
-        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge tb_core.clk)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge tb_core.clk or negedge tb_core.rst_n)\n");
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
         VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(negedge tb_core.clk)\n");
@@ -256,7 +263,15 @@ VL_ATTR_COLD void Vtb_core___024root___ctor_var_reset(Vtb_core___024root* vlSelf
     vlSelf->tb_core__DOT__cycles = VL_RAND_RESET_I(32);
     vlSelf->tb_core__DOT__faults = VL_RAND_RESET_I(32);
     vlSelf->tb_core__DOT__log_fd = 0;
+    vlSelf->tb_core__DOT__cov_load_use = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT__cov_branch_taken = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT__cov_branch_not_taken = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT__cov_ex_trap = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT__cov_page_fault = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT__prev_hazard_stall = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__prev_page_fault = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__stall_if = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__mem_stall = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__jump_commit = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__jump_target_ex = VL_RAND_RESET_I(32);
@@ -314,6 +329,9 @@ VL_ATTR_COLD void Vtb_core___024root___ctor_var_reset(Vtb_core___024root* vlSelf
     vlSelf->tb_core__DOT__dut__DOT__memwb_retire = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__memwb_reg_write = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__exmem_reg_write = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__dut__DOT__prev_mem_stall = VL_RAND_RESET_I(1);
+    VL_RAND_RESET_W(199, vlSelf->tb_core__DOT__dut__DOT__held_idex_state);
+    VL_RAND_RESET_W(124, vlSelf->tb_core__DOT__dut__DOT__held_exmem_state);
     vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_q = VL_RAND_RESET_I(32);
     vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_d = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 4096; ++__Vi0) {
@@ -456,7 +474,6 @@ VL_ATTR_COLD void Vtb_core___024root___ctor_var_reset(Vtb_core___024root* vlSelf
     vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__s = 0;
     vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__unnamedblk3__DOT__w = 0;
     vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__unnamedblk3__DOT__unnamedblk4__DOT__k = 0;
-    vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use = VL_RAND_RESET_I(1);
     vlSelf->__Vfunc_tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__forward_sel__8__Vfuncout = VL_RAND_RESET_I(2);
     vlSelf->__Vfunc_tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__forward_sel__9__Vfuncout = VL_RAND_RESET_I(2);
     vlSelf->__Vdly__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__active = VL_RAND_RESET_I(1);

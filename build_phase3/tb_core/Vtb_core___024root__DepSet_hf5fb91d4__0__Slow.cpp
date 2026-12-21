@@ -1202,7 +1202,7 @@ VL_ATTR_COLD void Vtb_core___024root___stl_sequent__TOP__0(Vtb_core___024root* v
         = ((IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found) 
            & ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__state_q)) 
               & (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__mem_req)));
-    vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use 
+    vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if 
         = (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
             & (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
                >> 0x14U)) & ((0U != (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)) 
@@ -1428,7 +1428,7 @@ VL_ATTR_COLD void Vtb_core___024root___stl_sequent__TOP__0(Vtb_core___024root* v
                                        >> 0x11U))) 
                          && (0U != (3U & vlSelf->tb_core__DOT__dut__DOT__ex_alu_result)))));
     }
-    vlSelf->tb_core__DOT__dut__DOT__stall_if = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use) 
+    vlSelf->tb_core__DOT__dut__DOT__stall_if = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if) 
                                                 | (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall));
     vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__resp_ack 
         = ((~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)) 

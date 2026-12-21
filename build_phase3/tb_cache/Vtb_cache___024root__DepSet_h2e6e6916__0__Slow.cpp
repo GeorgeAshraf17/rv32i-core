@@ -149,10 +149,10 @@ VL_ATTR_COLD void Vtb_cache___024root___dump_triggers__act(Vtb_cache___024root* 
         VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge tb_cache.clk or negedge tb_cache.rst_n)\n");
     }
     if ((4ULL & vlSelf->__VactTriggered.word(0U))) {
-        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(negedge tb_cache.clk)\n");
+        VL_DBG_MSGF("         'act' region trigger index 2 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
     }
     if ((8ULL & vlSelf->__VactTriggered.word(0U))) {
-        VL_DBG_MSGF("         'act' region trigger index 3 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
+        VL_DBG_MSGF("         'act' region trigger index 3 is active: @(negedge tb_cache.clk)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -173,10 +173,10 @@ VL_ATTR_COLD void Vtb_cache___024root___dump_triggers__nba(Vtb_cache___024root* 
         VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge tb_cache.clk or negedge tb_cache.rst_n)\n");
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
-        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(negedge tb_cache.clk)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
     }
     if ((8ULL & vlSelf->__VnbaTriggered.word(0U))) {
-        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
+        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @(negedge tb_cache.clk)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -251,6 +251,8 @@ VL_ATTR_COLD void Vtb_cache___024root___ctor_var_reset(Vtb_cache___024root* vlSe
         vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__mem[__Vi0] = VL_RAND_RESET_I(8);
     }
     vlSelf->tb_cache__DOT__memory__DOT__dmem_inst__DOT__raw_word = VL_RAND_RESET_I(32);
+    vlSelf->__Vdlyvval__tb_cache__DOT__clk__v0 = VL_RAND_RESET_I(1);
+    vlSelf->__Vdlyvset__tb_cache__DOT__clk__v0 = 0;
     vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__clk__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr___TOP__tb_cache__DOT__rst_n__0 = VL_RAND_RESET_I(1);
 }

@@ -23,9 +23,9 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
     __Vtemp_1[2U] = 0x5052U;
     if (VL_UNLIKELY((! VL_VALUEPLUSARGS_INN(64, VL_CVT_PACK_STR_NW(3, __Vtemp_1), 
                                             vlSelf->tb_core__DOT__program_file)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_core.sv:53: Assertion failed in %Ntb_core: tb_core: missing +PROGRAM=<hex>\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_core.sv:110: Assertion failed in %Ntb_core: tb_core: missing +PROGRAM=<hex>\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_core.sv", 53, "");
+        VL_STOP_MT("tb/tb_core.sv", 110, "");
     }
     __Vtemp_2[0U] = 0x533d2564U;
     __Vtemp_2[1U] = 0x59434c45U;
@@ -49,9 +49,9 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
                                                , std::string{"w"});
     ;
     if (VL_UNLIKELY((0U == vlSelf->tb_core__DOT__log_fd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_core.sv:60: Assertion failed in %Ntb_core: tb_core: cannot open retire_log.txt\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_core.sv:120: Assertion failed in %Ntb_core: tb_core: cannot open retire_log.txt\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_core.sv", 60, "");
+        VL_STOP_MT("tb/tb_core.sv", 120, "");
     }
     VL_READMEM_N(true, 32, 4096, 0, VL_CVT_PACK_STR_NN(vlSelf->tb_core__DOT__program_file)
                  ,  &(vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__imem_inst__DOT__mem)
@@ -60,19 +60,19 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       64);
+                                                       124);
     vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_h3f7a0c1e__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       64);
+                                                       124);
     vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_h3f7a0c1e__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       64);
+                                                       124);
     vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_core__DOT__rst_n = 1U;
     Vtb_core___024root___eval_initial__TOP__Vtiming__0____Vfork_1__0(vlSelf);
@@ -81,7 +81,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
                                                            nullptr, 
                                                            "@(posedge tb_core.clk)", 
                                                            "tb/tb_core.sv", 
-                                                           78);
+                                                           138);
         vlSelf->__Vm_traceActivity[2U] = 1U;
         vlSelf->tb_core__DOT__cycles = ((IData)(1U) 
                                         + vlSelf->tb_core__DOT__cycles);
@@ -110,14 +110,14 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
                                                                            (VL_LTES_III(32, 0U, vlSelf->tb_core__DOT__expected_faults) 
                                                                             & (vlSelf->tb_core__DOT__faults 
                                                                                != vlSelf->tb_core__DOT__expected_faults)))) {
-                    VL_WRITEF("[%0t] %%Fatal: tb_core.sv:98: Assertion failed in %Ntb_core: tb_core: expected %0d page faults, observed %0d\n",
+                    VL_WRITEF("[%0t] %%Fatal: tb_core.sv:164: Assertion failed in %Ntb_core: tb_core: expected %0d page faults, observed %0d\n",
                               64,VL_TIME_UNITED_Q(1000),
                               -9,vlSymsp->name(),32,
                               vlSelf->tb_core__DOT__expected_faults,
                               32,vlSelf->tb_core__DOT__faults);
-                    VL_STOP_MT("tb/tb_core.sv", 98, "");
+                    VL_STOP_MT("tb/tb_core.sv", 164, "");
                 }
-                VL_WRITEF("tb_core: EBREAK retired\nPASS: core run finished in %0d cycles (%0d page faults)\nPERF: retired=%0# cache_access=%0# hits=%0# misses=%0# refills=%0#\nPERF: tlb_hits=%0# tlb_misses=%0# page_walks=%0# mem_stall=%0# translation_stall=%0# CPI=%0f\n",
+                VL_WRITEF("tb_core: EBREAK retired\nPASS: core run finished in %0d cycles (%0d page faults)\nPERF: retired=%0# cache_access=%0# hits=%0# misses=%0# refills=%0#\nFCOV: load_use=%0d branch_taken=%0d branch_not_taken=%0d ex_trap=%0d page_fault=%0d cache_hit=%0# cache_miss=%0# tlb_hit=%0# tlb_miss=%0# page_walk=%0#\nPERF: tlb_hits=%0# tlb_misses=%0# page_walks=%0# mem_stall=%0# translation_stall=%0# CPI=%0f\n",
                           32,vlSelf->tb_core__DOT__cycles,
                           32,vlSelf->tb_core__DOT__faults,
                           32,vlSelf->tb_core__DOT__instret_count,
@@ -125,6 +125,16 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
                           32,vlSelf->tb_core__DOT__perf_cache_hits,
                           32,vlSelf->tb_core__DOT__perf_cache_misses,
                           32,vlSelf->tb_core__DOT__perf_cache_refills,
+                          32,vlSelf->tb_core__DOT__cov_load_use,
+                          32,vlSelf->tb_core__DOT__cov_branch_taken,
+                          32,vlSelf->tb_core__DOT__cov_branch_not_taken,
+                          32,vlSelf->tb_core__DOT__cov_ex_trap,
+                          32,vlSelf->tb_core__DOT__cov_page_fault,
+                          32,vlSelf->tb_core__DOT__perf_cache_hits,
+                          32,vlSelf->tb_core__DOT__perf_cache_misses,
+                          32,vlSelf->tb_core__DOT__perf_tlb_hits,
+                          32,vlSelf->tb_core__DOT__perf_tlb_misses,
+                          32,vlSelf->tb_core__DOT__perf_page_walks,
                           32,vlSelf->tb_core__DOT__perf_tlb_hits,
                           32,vlSelf->tb_core__DOT__perf_tlb_misses,
                           32,vlSelf->tb_core__DOT__perf_page_walks,
@@ -133,18 +143,18 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb
                           64,((0U == vlSelf->tb_core__DOT__instret_count)
                                ? 0.0 : (VL_ITOR_D_I(32, vlSelf->tb_core__DOT__cycle_count) 
                                         / VL_ITOR_D_I(32, vlSelf->tb_core__DOT__instret_count))));
-                VL_FINISH_MT("tb/tb_core.sv", 111, "");
+                VL_FINISH_MT("tb/tb_core.sv", 195, "");
             }
         }
     }
-    VL_FCLOSE_I(vlSelf->tb_core__DOT__log_fd); VL_WRITEF("[%0t] %%Fatal: tb_core.sv:117: Assertion failed in %Ntb_core: tb_core: max cycle count reached (%0d)\n",
+    VL_FCLOSE_I(vlSelf->tb_core__DOT__log_fd); VL_WRITEF("[%0t] %%Fatal: tb_core.sv:201: Assertion failed in %Ntb_core: tb_core: max cycle count reached (%0d)\n",
                                                          64,
                                                          VL_TIME_UNITED_Q(1000),
                                                          -9,
                                                          vlSymsp->name(),
                                                          32,
                                                          vlSelf->tb_core__DOT__max_cycles);
-    VL_STOP_MT("tb/tb_core.sv", 117, "");
+    VL_STOP_MT("tb/tb_core.sv", 201, "");
     vlSelf->__Vm_traceActivity[2U] = 1U;
 }
 
@@ -157,12 +167,12 @@ void Vtb_core___024root___eval_triggers__act(Vtb_core___024root* vlSelf) {
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_triggers__act\n"); );
     // Body
-    vlSelf->__VactTriggered.set(0U, (((IData)(vlSelf->tb_core__DOT__clk) 
+    vlSelf->__VactTriggered.set(0U, ((IData)(vlSelf->tb_core__DOT__clk) 
+                                     & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_core__DOT__clk__0))));
+    vlSelf->__VactTriggered.set(1U, (((IData)(vlSelf->tb_core__DOT__clk) 
                                       & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_core__DOT__clk__0))) 
                                      | ((~ (IData)(vlSelf->tb_core__DOT__rst_n)) 
                                         & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_core__DOT__rst_n__0))));
-    vlSelf->__VactTriggered.set(1U, ((IData)(vlSelf->tb_core__DOT__clk) 
-                                     & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_core__DOT__clk__0))));
     vlSelf->__VactTriggered.set(2U, ((~ (IData)(vlSelf->tb_core__DOT__clk)) 
                                      & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_core__DOT__clk__0)));
     vlSelf->__VactTriggered.set(3U, vlSelf->__VdlySched.awaitingCurrentTime());
@@ -542,8 +552,6 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__unnamedblk3__DOT__unnamedblk4__DOT__k = 4U;
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__s = 8U;
     }
-    vlSelf->tb_core__DOT__dut__DOT__memwb_retired_q 
-        = ((IData)(vlSelf->tb_core__DOT__rst_n) && (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall));
     if (vlSelf->tb_core__DOT__rst_n) {
         if (vlSelf->tb_core__DOT__map_we) {
             if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__inv_idx)) {
@@ -707,6 +715,38 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
                     if ((0xffffffffU == vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
                         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__unnamedblk6__DOT__i = 8U;
                     }
+                    if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
+                        __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
+                            = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__saved_vpn;
+                        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 = 1U;
+                        __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
+                            = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx);
+                    } else {
+                        __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
+                            = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__saved_vpn;
+                        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 = 1U;
+                        __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
+                            = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
+                    }
+                }
+                if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx)) {
+                    __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 
+                        = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_ppn;
+                    __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 = 1U;
+                    __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 
+                        = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx);
+                } else if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
+                    __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v1 
+                        = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_ppn;
+                    __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v1 = 1U;
+                    __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v1 
+                        = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx);
+                } else {
+                    __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 
+                        = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_ppn;
+                    __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 = 1U;
+                    __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 
+                        = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
                 }
             }
         }
@@ -756,6 +796,73 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
             vlSelf->tb_core__DOT__perf_translation_stall_cycles 
                 = ((IData)(1U) + vlSelf->tb_core__DOT__perf_translation_stall_cycles);
         }
+        if ((((~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)) 
+              & (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+                 >> 6U)) & (0U == (3U & vlSelf->tb_core__DOT__dut__DOT__br_target_ex)))) {
+            if ((vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__vld
+                 [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                            >> 2U))] & (vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tag
+                                        [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                                   >> 2U))] 
+                                        == (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                            >> 8U)))) {
+                if (vlSelf->tb_core__DOT__dut__DOT__br_taken_ex) {
+                    if ((3U != vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
+                         [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                    >> 2U))])) {
+                        __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v0 
+                            = (3U & ((IData)(1U) + 
+                                     vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
+                                     [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                                >> 2U))]));
+                        __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v0 = 1U;
+                        __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v0 
+                            = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                        >> 2U));
+                    }
+                    __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0 
+                        = vlSelf->tb_core__DOT__dut__DOT__br_target_ex;
+                    __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0 = 1U;
+                    __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0 
+                        = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                    >> 2U));
+                } else if ((0U != vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
+                            [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                       >> 2U))])) {
+                    __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v1 
+                        = (3U & (vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
+                                 [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                            >> 2U))] 
+                                 - (IData)(1U)));
+                    __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v1 = 1U;
+                    __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v1 
+                        = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                    >> 2U));
+                }
+            } else {
+                __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v2 
+                    = ((IData)(vlSelf->tb_core__DOT__dut__DOT__br_taken_ex)
+                        ? 2U : 1U);
+                __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v2 = 1U;
+                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v2 
+                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                >> 2U));
+                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__vld__v0 
+                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                >> 2U));
+                __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tag__v0 
+                    = (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                       >> 8U);
+                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tag__v0 
+                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                >> 2U));
+                __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v1 
+                    = vlSelf->tb_core__DOT__dut__DOT__br_target_ex;
+                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v1 
+                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
+                                >> 2U));
+            }
+        }
     } else {
         vlSelf->tb_core__DOT__cycle_count = 0U;
         vlSelf->tb_core__DOT__perf_cache_accesses = 0U;
@@ -770,7 +877,199 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         vlSelf->tb_core__DOT__perf_translation_stall_cycles = 0U;
         __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v3 = 1U;
         __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v18 = 1U;
+        __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v3 = 1U;
+        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v3 = 1U;
+        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v2 = 1U;
     }
+    if (vlSelf->tb_core__DOT__rst_n) {
+        if (vlSelf->tb_core__DOT__dut__DOT__prev_mem_stall) {
+            if (vlSymsp->_vm_contextp__->assertOn()) {
+                if ((0U != ((((((((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q)) 
+                                            << 0x20U) 
+                                           | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q)))) 
+                                  ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[0U]) 
+                                 | (((0xfffffffeU & 
+                                      (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs2_addr_q) 
+                                        << 0x1cU) | 
+                                       (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q) 
+                                         << 0x17U) 
+                                        | (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+                                           << 1U)))) 
+                                     | (IData)(((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q)) 
+                                                  << 0x20U) 
+                                                 | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q))) 
+                                                >> 0x20U))) 
+                                    ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[1U])) 
+                                | (((vlSelf->tb_core__DOT__dut__DOT__idex_imm_q 
+                                     << 6U) | (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_addr_q) 
+                                                << 1U) 
+                                               | (1U 
+                                                  & ((1U 
+                                                      & ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs2_addr_q) 
+                                                         >> 4U)) 
+                                                     | ((1U 
+                                                         & ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q) 
+                                                            >> 9U)) 
+                                                        | (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+                                                           >> 0x1fU)))))) 
+                                   ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[2U])) 
+                               | (((vlSelf->tb_core__DOT__dut__DOT__idex_imm_q 
+                                    >> 0x1aU) | (vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q 
+                                                 << 6U)) 
+                                  ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[3U])) 
+                              | (((vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q 
+                                   >> 0x1aU) | ((IData)(
+                                                        (((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                                          << 0x20U) 
+                                                         | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q)))) 
+                                                << 6U)) 
+                                 ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[4U])) 
+                             | ((((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                            << 0x20U) 
+                                           | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q)))) 
+                                  >> 0x1aU) | ((IData)(
+                                                       ((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                                          << 0x20U) 
+                                                         | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q))) 
+                                                        >> 0x20U)) 
+                                               << 6U)) 
+                                ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[5U])) 
+                            | ((((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
+                                 << 6U) | ((IData)(
+                                                   ((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                                      << 0x20U) 
+                                                     | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q))) 
+                                                    >> 0x20U)) 
+                                           >> 0x1aU)) 
+                               ^ vlSelf->tb_core__DOT__dut__DOT__held_idex_state[6U])))) {
+                    if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+                        VL_WRITEF("[%0t] %%Error: core_top.sv:457: Assertion failed in %Ntb_core.dut: ID/EX state changed during memory stall\n",
+                                  64,VL_TIME_UNITED_Q(1000),
+                                  -9,vlSymsp->name());
+                        VL_STOP_MT("rtl/core_top.sv", 457, "");
+                    }
+                }
+            }
+            if (vlSymsp->_vm_contextp__->assertOn()) {
+                if ((0U != ((((((vlSelf->tb_core__DOT__dut__DOT__exmem_pc4_q 
+                                 << 0x1bU) | (((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_rd_addr_q) 
+                                               << 0x16U) 
+                                              | vlSelf->tb_core__DOT__dut__DOT__exmem_ctrl_q)) 
+                               ^ vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[0U]) 
+                              | (((vlSelf->tb_core__DOT__dut__DOT__exmem_pc4_q 
+                                   >> 5U) | ((IData)(
+                                                     (((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                                       << 0x20U) 
+                                                      | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q)))) 
+                                             << 0x1bU)) 
+                                 ^ vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[1U])) 
+                             | ((((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                            << 0x20U) 
+                                           | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q)))) 
+                                  >> 5U) | ((IData)(
+                                                    ((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                                       << 0x20U) 
+                                                      | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q))) 
+                                                     >> 0x20U)) 
+                                            << 0x1bU)) 
+                                ^ vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[2U])) 
+                            | ((((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_valid_q) 
+                                 << 0x1bU) | ((IData)(
+                                                      ((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                                         << 0x20U) 
+                                                        | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q))) 
+                                                       >> 0x20U)) 
+                                              >> 5U)) 
+                               ^ vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[3U])))) {
+                    if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+                        VL_WRITEF("[%0t] %%Error: core_top.sv:461: Assertion failed in %Ntb_core.dut: EX/MEM state changed during memory stall\n",
+                                  64,VL_TIME_UNITED_Q(1000),
+                                  -9,vlSymsp->name());
+                        VL_STOP_MT("rtl/core_top.sv", 461, "");
+                    }
+                }
+            }
+        }
+        if (vlSelf->tb_core__DOT__dut__DOT__mem_stall) {
+            vlSelf->tb_core__DOT__dut__DOT__prev_mem_stall = 1U;
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[0U] 
+                = (IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q)) 
+                            << 0x20U) | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q))));
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[1U] 
+                = ((0xfffffffeU & (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs2_addr_q) 
+                                    << 0x1cU) | (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q) 
+                                                  << 0x17U) 
+                                                 | (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+                                                    << 1U)))) 
+                   | (IData)(((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q)) 
+                                << 0x20U) | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q))) 
+                              >> 0x20U)));
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[2U] 
+                = ((vlSelf->tb_core__DOT__dut__DOT__idex_imm_q 
+                    << 6U) | (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_addr_q) 
+                               << 1U) | (1U & ((1U 
+                                                & ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs2_addr_q) 
+                                                   >> 4U)) 
+                                               | ((1U 
+                                                   & ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q) 
+                                                      >> 9U)) 
+                                                  | (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+                                                     >> 0x1fU))))));
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[3U] 
+                = ((vlSelf->tb_core__DOT__dut__DOT__idex_imm_q 
+                    >> 0x1aU) | (vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q 
+                                 << 6U));
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[4U] 
+                = ((vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q 
+                    >> 0x1aU) | ((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                           << 0x20U) 
+                                          | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q)))) 
+                                 << 6U));
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[5U] 
+                = (((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                              << 0x20U) | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q)))) 
+                    >> 0x1aU) | ((IData)(((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                            << 0x20U) 
+                                           | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q))) 
+                                          >> 0x20U)) 
+                                 << 6U));
+            vlSelf->tb_core__DOT__dut__DOT__held_idex_state[6U] 
+                = (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
+                    << 6U) | ((IData)(((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_pc_q)) 
+                                         << 0x20U) 
+                                        | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q))) 
+                                       >> 0x20U)) >> 0x1aU));
+            vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[0U] 
+                = ((vlSelf->tb_core__DOT__dut__DOT__exmem_pc4_q 
+                    << 0x1bU) | (((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_rd_addr_q) 
+                                  << 0x16U) | vlSelf->tb_core__DOT__dut__DOT__exmem_ctrl_q));
+            vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[1U] 
+                = ((vlSelf->tb_core__DOT__dut__DOT__exmem_pc4_q 
+                    >> 5U) | ((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                        << 0x20U) | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q)))) 
+                              << 0x1bU));
+            vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[2U] 
+                = (((IData)((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                              << 0x20U) | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q)))) 
+                    >> 5U) | ((IData)(((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                         << 0x20U) 
+                                        | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q))) 
+                                       >> 0x20U)) << 0x1bU));
+            vlSelf->tb_core__DOT__dut__DOT__held_exmem_state[3U] 
+                = (((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_valid_q) 
+                    << 0x1bU) | ((IData)(((((QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q)) 
+                                            << 0x20U) 
+                                           | (QData)((IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q))) 
+                                          >> 0x20U)) 
+                                 >> 5U));
+        } else {
+            vlSelf->tb_core__DOT__dut__DOT__prev_mem_stall = 0U;
+        }
+    } else {
+        vlSelf->tb_core__DOT__dut__DOT__prev_mem_stall = 0U;
+    }
+    vlSelf->tb_core__DOT__dut__DOT__memwb_retired_q 
+        = ((IData)(vlSelf->tb_core__DOT__rst_n) && (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall));
     if (__Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v0) {
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array[0U] 
             = __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v0;
@@ -871,77 +1170,6 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array[6U] = 0U;
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array[7U] = 0U;
     }
-    if (vlSelf->tb_core__DOT__rst_n) {
-        if ((((~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)) 
-              & (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
-                 >> 6U)) & (0U == (3U & vlSelf->tb_core__DOT__dut__DOT__br_target_ex)))) {
-            if ((vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__vld
-                 [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                            >> 2U))] & (vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tag
-                                        [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                                   >> 2U))] 
-                                        == (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                            >> 8U)))) {
-                if (vlSelf->tb_core__DOT__dut__DOT__br_taken_ex) {
-                    if ((3U != vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
-                         [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                    >> 2U))])) {
-                        __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v0 
-                            = (3U & ((IData)(1U) + 
-                                     vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
-                                     [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                                >> 2U))]));
-                        __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v0 = 1U;
-                        __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v0 
-                            = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                        >> 2U));
-                    }
-                    __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0 
-                        = vlSelf->tb_core__DOT__dut__DOT__br_target_ex;
-                    __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0 = 1U;
-                    __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0 
-                        = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                    >> 2U));
-                } else if ((0U != vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
-                            [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                       >> 2U))])) {
-                    __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v1 
-                        = (3U & (vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht
-                                 [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                            >> 2U))] 
-                                 - (IData)(1U)));
-                    __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v1 = 1U;
-                    __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v1 
-                        = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                    >> 2U));
-                }
-            } else {
-                __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v2 
-                    = ((IData)(vlSelf->tb_core__DOT__dut__DOT__br_taken_ex)
-                        ? 2U : 1U);
-                __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v2 = 1U;
-                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v2 
-                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                >> 2U));
-                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__vld__v0 
-                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                >> 2U));
-                __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tag__v0 
-                    = (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                       >> 8U);
-                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tag__v0 
-                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                >> 2U));
-                __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v1 
-                    = vlSelf->tb_core__DOT__dut__DOT__br_target_ex;
-                __Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v1 
-                    = (0x3fU & (vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                                >> 2U));
-            }
-        }
-    } else {
-        __Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__bht__v3 = 1U;
-    }
     if (__Vdlyvset__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0) {
         vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt[__Vdlyvdim0__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0] 
             = __Vdlyvval__tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__tgt__v0;
@@ -987,33 +1215,6 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
             __Vilp = ((IData)(1U) + __Vilp);
         }
     }
-    if (vlSelf->tb_core__DOT__rst_n) {
-        if ((1U & (~ (IData)(vlSelf->tb_core__DOT__map_we)))) {
-            if (vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_refill_en) {
-                if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx)) {
-                    __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 
-                        = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_ppn;
-                    __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 = 1U;
-                    __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 
-                        = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx);
-                } else if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
-                    __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v1 
-                        = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_ppn;
-                    __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v1 = 1U;
-                    __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v1 
-                        = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx);
-                } else {
-                    __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 
-                        = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_ppn;
-                    __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 = 1U;
-                    __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 
-                        = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
-                }
-            }
-        }
-    } else {
-        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v3 = 1U;
-    }
     if (__Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0) {
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array[__Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0] 
             = __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0;
@@ -1036,29 +1237,6 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array[6U] = 0U;
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array[7U] = 0U;
     }
-    if (vlSelf->tb_core__DOT__rst_n) {
-        if ((1U & (~ (IData)(vlSelf->tb_core__DOT__map_we)))) {
-            if (vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_refill_en) {
-                if ((0xffffffffU == vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx)) {
-                    if ((0xffffffffU != vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
-                        __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
-                            = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__saved_vpn;
-                        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 = 1U;
-                        __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
-                            = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx);
-                    } else {
-                        __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
-                            = vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__saved_vpn;
-                        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 = 1U;
-                        __Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
-                            = (7U & vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
-                    }
-                }
-            }
-        }
-    } else {
-        __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v2 = 1U;
-    }
     if (__Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0) {
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array[__Vdlyvdim0__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0] 
             = __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0;
@@ -1078,54 +1256,6 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array[7U] = 0U;
     }
     if (vlSelf->tb_core__DOT__rst_n) {
-        if (vlSelf->tb_core__DOT__dut__DOT__jump_commit) {
-            vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q = 0U;
-            vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q = 0U;
-            vlSelf->tb_core__DOT__dut__DOT__idex_imm_q = 0U;
-            vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q = 0U;
-            vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q = 0U;
-        } else if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
-            if (vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use) {
-                vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q = 0U;
-                vlSelf->tb_core__DOT__dut__DOT__idex_imm_q = 0U;
-                vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q = 0U;
-                vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q = 0U;
-            } else {
-                vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q 
-                    = vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q;
-                vlSelf->tb_core__DOT__dut__DOT__idex_imm_q 
-                    = vlSelf->tb_core__DOT__dut__DOT__id_imm;
-                vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q 
-                    = ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr))
-                        ? 0U : (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
-                                 & ((IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q) 
-                                    == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr)))
-                                 ? vlSelf->tb_core__DOT__dut__DOT__memwb_wb_data_q
-                                 : ((0x1eU >= (0x1fU 
-                                               & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
-                                                  - (IData)(1U))))
-                                     ? vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs
-                                    [(0x1fU & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
-                                               - (IData)(1U)))]
-                                     : 0U)));
-                vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q 
-                    = ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr))
-                        ? 0U : (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
-                                 & ((IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q) 
-                                    == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr)))
-                                 ? vlSelf->tb_core__DOT__dut__DOT__memwb_wb_data_q
-                                 : ((0x1eU >= (0x1fU 
-                                               & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
-                                                  - (IData)(1U))))
-                                     ? vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs
-                                    [(0x1fU & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
-                                               - (IData)(1U)))]
-                                     : 0U)));
-            }
-            vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q 
-                = ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use))) 
-                   && (IData)(vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q));
-        }
         if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
             vlSelf->tb_core__DOT__dut__DOT__memwb_store_data_q 
                 = vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q;
@@ -1509,17 +1639,12 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
             }
         }
     } else {
-        vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q = 0U;
-        vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__memwb_store_data_q = 0U;
-        vlSelf->tb_core__DOT__dut__DOT__idex_imm_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__memwb_mem_rdata_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__memwb_store_addr_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__memwb_alu_result_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__memwb_pc4_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__memwb_valid_q = 0U;
-        vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q = 0U;
-        vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q = 0U;
         __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__data__v3 = 1U;
         __Vdly__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__state = 0U;
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__g_cached__DOT__dcache_inst__DOT__addr_q = 0U;
@@ -1856,13 +1981,52 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
             __Vdly__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__state_q = 0U;
         }
         if (vlSelf->tb_core__DOT__dut__DOT__jump_commit) {
-            vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q = 0U;
-            vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q = 0U;
-        } else if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__stall_if)))) {
-            vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q 
-                = vlSelf->tb_core__DOT__dut__DOT__pred_target_if;
-            vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q 
-                = vlSelf->tb_core__DOT__dut__DOT__pred_taken_if;
+            vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q = 0U;
+            vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q = 0U;
+            vlSelf->tb_core__DOT__dut__DOT__idex_imm_q = 0U;
+            vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q = 0U;
+            vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q = 0U;
+        } else if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
+            if (vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if) {
+                vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q = 0U;
+                vlSelf->tb_core__DOT__dut__DOT__idex_imm_q = 0U;
+                vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q = 0U;
+                vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q = 0U;
+            } else {
+                vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q 
+                    = vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q;
+                vlSelf->tb_core__DOT__dut__DOT__idex_imm_q 
+                    = vlSelf->tb_core__DOT__dut__DOT__id_imm;
+                vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q 
+                    = ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr))
+                        ? 0U : (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
+                                 & ((IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q) 
+                                    == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr)))
+                                 ? vlSelf->tb_core__DOT__dut__DOT__memwb_wb_data_q
+                                 : ((0x1eU >= (0x1fU 
+                                               & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
+                                                  - (IData)(1U))))
+                                     ? vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs
+                                    [(0x1fU & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
+                                               - (IData)(1U)))]
+                                     : 0U)));
+                vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q 
+                    = ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr))
+                        ? 0U : (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
+                                 & ((IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q) 
+                                    == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr)))
+                                 ? vlSelf->tb_core__DOT__dut__DOT__memwb_wb_data_q
+                                 : ((0x1eU >= (0x1fU 
+                                               & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
+                                                  - (IData)(1U))))
+                                     ? vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs
+                                    [(0x1fU & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
+                                               - (IData)(1U)))]
+                                     : 0U)));
+            }
+            vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q 
+                = ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if))) 
+                   && (IData)(vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q));
         }
     } else {
         vlSelf->tb_core__DOT__dut__DOT__memwb_ctrl_q = 0U;
@@ -1870,8 +2034,11 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         __Vdly__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__state_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__saved_vpn = 0U;
         vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__saved_offset = 0U;
-        vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q = 0U;
-        vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q = 0U;
+        vlSelf->tb_core__DOT__dut__DOT__idex_pred_target_q = 0U;
+        vlSelf->tb_core__DOT__dut__DOT__idex_pred_taken_q = 0U;
+        vlSelf->tb_core__DOT__dut__DOT__idex_imm_q = 0U;
+        vlSelf->tb_core__DOT__dut__DOT__idex_rs2_q = 0U;
+        vlSelf->tb_core__DOT__dut__DOT__idex_rs1_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__exmem_pc4_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__exmem_store_data_q = 0U;
     }
@@ -1957,15 +2124,21 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
             vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_inst__DOT__state_q = 1U;
         }
         if (vlSelf->tb_core__DOT__dut__DOT__jump_commit) {
+            vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q = 0U;
+            vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q = 0U;
             vlSelf->tb_core__DOT__dut__DOT__idex_pc_q = 0U;
             vlSelf->tb_core__DOT__dut__DOT__ifid_pc_q = 0U;
         } else {
             if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
                 vlSelf->tb_core__DOT__dut__DOT__idex_pc_q 
-                    = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use)
+                    = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if)
                         ? 0U : vlSelf->tb_core__DOT__dut__DOT__ifid_pc_q);
             }
             if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__stall_if)))) {
+                vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q 
+                    = vlSelf->tb_core__DOT__dut__DOT__pred_target_if;
+                vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q 
+                    = vlSelf->tb_core__DOT__dut__DOT__pred_taken_if;
                 vlSelf->tb_core__DOT__dut__DOT__ifid_pc_q 
                     = vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_q;
             }
@@ -1985,6 +2158,8 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__0(Vtb_core___024root* 
         vlSelf->tb_core__DOT__map_full_err = 0U;
         vlSelf->tb_core__DOT__map_busy_err = 0U;
         __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v1 = 1U;
+        vlSelf->tb_core__DOT__dut__DOT__ifid_pred_target_q = 0U;
+        vlSelf->tb_core__DOT__dut__DOT__ifid_pred_taken_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__idex_pc_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__exmem_alu_result_q = 0U;
         vlSelf->tb_core__DOT__dut__DOT__ifid_pc_q = 0U;
@@ -2308,10 +2483,82 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__1(Vtb_core___024root* 
     CData/*7:0*/ __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__dmem_inst__DOT__mem__v6;
     __Vdlyvval__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__dmem_inst__DOT__mem__v6 = 0;
     // Body
+    if (((IData)(vlSelf->tb_core__DOT__rst_n) & (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_page_fault))) {
+        if (vlSymsp->_vm_contextp__->assertOn()) {
+            if (VL_LIKELY(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT____Vcellinp__g_cached__DOT__dcache_inst__req_valid)) {
+                if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+                    VL_WRITEF("[%0t] %%Error: core_top.sv:482: Assertion failed in %Ntb_core.dut: page fault must suppress physical memory requests\n",
+                              64,VL_TIME_UNITED_Q(1000),
+                              -9,vlSymsp->name());
+                    VL_STOP_MT("rtl/core_top.sv", 482, "");
+                }
+            }
+        }
+    }
     __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__dmem_inst__DOT__mem__v0 = 0U;
     __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__dmem_inst__DOT__mem__v1 = 0U;
     __Vdlyvset__tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__dmem_inst__DOT__mem__v3 = 0U;
     __Vdlyvset__tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs__v0 = 0U;
+    if (vlSelf->tb_core__DOT__rst_n) {
+        if ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr))) {
+            if (vlSymsp->_vm_contextp__->assertOn()) {
+                if (VL_LIKELY((0U != ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr))
+                                       ? 0U : (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
+                                                & ((IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q) 
+                                                   == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr)))
+                                                ? vlSelf->tb_core__DOT__dut__DOT__memwb_wb_data_q
+                                                : (
+                                                   (0x1eU 
+                                                    >= 
+                                                    (0x1fU 
+                                                     & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
+                                                        - (IData)(1U))))
+                                                    ? 
+                                                   vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs
+                                                   [
+                                                   (0x1fU 
+                                                    & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
+                                                       - (IData)(1U)))]
+                                                    : 0U)))))) {
+                    if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+                        VL_WRITEF("[%0t] %%Error: core_top.sv:490: Assertion failed in %Ntb_core.dut: x0 read on rs1 must return zero\n",
+                                  64,VL_TIME_UNITED_Q(1000),
+                                  -9,vlSymsp->name());
+                        VL_STOP_MT("rtl/core_top.sv", 490, "");
+                    }
+                }
+            }
+        }
+        if ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr))) {
+            if (vlSymsp->_vm_contextp__->assertOn()) {
+                if (VL_LIKELY((0U != ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr))
+                                       ? 0U : (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
+                                                & ((IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q) 
+                                                   == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr)))
+                                                ? vlSelf->tb_core__DOT__dut__DOT__memwb_wb_data_q
+                                                : (
+                                                   (0x1eU 
+                                                    >= 
+                                                    (0x1fU 
+                                                     & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
+                                                        - (IData)(1U))))
+                                                    ? 
+                                                   vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs
+                                                   [
+                                                   (0x1fU 
+                                                    & ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
+                                                       - (IData)(1U)))]
+                                                    : 0U)))))) {
+                    if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
+                        VL_WRITEF("[%0t] %%Error: core_top.sv:494: Assertion failed in %Ntb_core.dut: x0 read on rs2 must return zero\n",
+                                  64,VL_TIME_UNITED_Q(1000),
+                                  -9,vlSymsp->name());
+                        VL_STOP_MT("rtl/core_top.sv", 494, "");
+                    }
+                }
+            }
+        }
+    }
     if (((((((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
              & (IData)(vlSelf->tb_core__DOT__dut__DOT__exmem_valid_q)) 
             & (0x200000U == (0x300000U & vlSelf->tb_core__DOT__dut__DOT__exmem_ctrl_q))) 
@@ -2345,6 +2592,27 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__1(Vtb_core___024root* 
                 }
             }
         }
+    }
+    if (vlSelf->tb_core__DOT__rst_n) {
+        if (((IData)(vlSelf->tb_core__DOT__dut__DOT__trap_ex) 
+             & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
+            vlSelf->tb_core__DOT__cov_ex_trap = ((IData)(1U) 
+                                                 + vlSelf->tb_core__DOT__cov_ex_trap);
+        }
+        if (((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if) 
+             & (~ (IData)(vlSelf->tb_core__DOT__prev_hazard_stall)))) {
+            vlSelf->tb_core__DOT__cov_load_use = ((IData)(1U) 
+                                                  + vlSelf->tb_core__DOT__cov_load_use);
+        }
+        if (((IData)(vlSelf->tb_core__DOT__dut__DOT__mem_page_fault) 
+             & (~ (IData)(vlSelf->tb_core__DOT__prev_page_fault)))) {
+            vlSelf->tb_core__DOT__cov_page_fault = 
+                ((IData)(1U) + vlSelf->tb_core__DOT__cov_page_fault);
+        }
+    } else {
+        vlSelf->tb_core__DOT__cov_ex_trap = 0U;
+        vlSelf->tb_core__DOT__cov_load_use = 0U;
+        vlSelf->tb_core__DOT__cov_page_fault = 0U;
     }
     if (((IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__active) 
          & ((IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__we_q) 
@@ -2398,6 +2666,22 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__1(Vtb_core___024root* 
                 = (0x3fffU & ((IData)(3U) + vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__backing_memory__DOT__addr_q));
         }
     }
+    if (vlSelf->tb_core__DOT__rst_n) {
+        if ((1U & ((vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+                    >> 6U) & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall))))) {
+            if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__br_taken_ex)))) {
+                vlSelf->tb_core__DOT__cov_branch_not_taken 
+                    = ((IData)(1U) + vlSelf->tb_core__DOT__cov_branch_not_taken);
+            }
+            if (vlSelf->tb_core__DOT__dut__DOT__br_taken_ex) {
+                vlSelf->tb_core__DOT__cov_branch_taken 
+                    = ((IData)(1U) + vlSelf->tb_core__DOT__cov_branch_taken);
+            }
+        }
+    } else {
+        vlSelf->tb_core__DOT__cov_branch_not_taken = 0U;
+        vlSelf->tb_core__DOT__cov_branch_taken = 0U;
+    }
     if (((IData)(vlSelf->tb_core__DOT__dut__DOT__wb_rd_we) 
          & (0U != (IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_rd_addr_q)))) {
         vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT____Vlvbound_h41f78afe__0 
@@ -2436,6 +2720,10 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__1(Vtb_core___024root* 
         vlSelf->tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs[__Vdlyvdim0__tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs__v0] 
             = __Vdlyvval__tb_core__DOT__dut__DOT__id_stage_inst__DOT__regfile_inst__DOT__regs__v0;
     }
+    vlSelf->tb_core__DOT__prev_hazard_stall = ((IData)(vlSelf->tb_core__DOT__rst_n) 
+                                               && (IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if));
+    vlSelf->tb_core__DOT__prev_page_fault = ((IData)(vlSelf->tb_core__DOT__rst_n) 
+                                             && (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_page_fault));
 }
 
 VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__2(Vtb_core___024root* vlSelf) {
@@ -2466,7 +2754,7 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__2(Vtb_core___024root* 
             vlSelf->tb_core__DOT__dut__DOT__idex_rs2_addr_q = 0U;
             vlSelf->tb_core__DOT__dut__DOT__idex_rs1_addr_q = 0U;
         } else if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
-            if (vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use) {
+            if (vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if) {
                 vlSelf->tb_core__DOT__dut__DOT__idex_rs2_addr_q = 0U;
                 vlSelf->tb_core__DOT__dut__DOT__idex_rs1_addr_q = 0U;
             } else {
@@ -2568,10 +2856,10 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__2(Vtb_core___024root* 
             vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q = 0U;
         } else if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
             vlSelf->tb_core__DOT__dut__DOT__idex_valid_q 
-                = ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use))) 
+                = ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if))) 
                    && (IData)(vlSelf->tb_core__DOT__dut__DOT__ifid_valid_q));
             vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
-                = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use)
+                = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if)
                     ? 0U : ((IData)(vlSelf->tb_core__DOT__dut__DOT__ifid_valid_q)
                              ? vlSelf->tb_core__DOT__dut__DOT__id_ctrl
                              : 0U));
@@ -2710,7 +2998,7 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__2(Vtb_core___024root* 
             }
             if ((1U & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)))) {
                 vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q 
-                    = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use)
+                    = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if)
                         ? 0U : (0x1fU & (vlSelf->tb_core__DOT__dut__DOT__ifid_instr_q 
                                          >> 7U)));
             }
@@ -3459,7 +3747,7 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__2(Vtb_core___024root* 
                                                    (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)) 
                                                    & ((IData)(vlSelf->tb_core__DOT__dut__DOT__jump_taken_raw) 
                                                       | (IData)(vlSelf->tb_core__DOT__dut__DOT__trap_ex)));
-    vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use 
+    vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if 
         = (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
             & (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
                >> 0x14U)) & ((0U != (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)) 
@@ -3479,7 +3767,7 @@ VL_INLINE_OPT void Vtb_core___024root___nba_sequent__TOP__2(Vtb_core___024root* 
                                                    & (vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_q 
                                                       >> 2U))] 
                                                  >> 1U));
-    vlSelf->tb_core__DOT__dut__DOT__stall_if = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_unit_inst__DOT__load_use) 
+    vlSelf->tb_core__DOT__dut__DOT__stall_if = ((IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if) 
                                                 | (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall));
     vlSelf->tb_core__DOT__dut__DOT__pred_target_if 
         = ((IData)(vlSelf->tb_core__DOT__dut__DOT__pred_taken_if)

@@ -41,6 +41,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_cache___024root final : public VerilatedM
     CData/*0:0*/ tb_cache__DOT__memory__DOT__unsigned_q;
     CData/*0:0*/ tb_cache__DOT__memory__DOT__we_q;
     CData/*0:0*/ tb_cache__DOT__memory__DOT__active;
+    CData/*0:0*/ __Vdlyvval__tb_cache__DOT__clk__v0;
+    CData/*0:0*/ __Vdlyvset__tb_cache__DOT__clk__v0;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __Vtrigprevexpr___TOP__tb_cache__DOT__clk__0;
     CData/*0:0*/ __Vtrigprevexpr___TOP__tb_cache__DOT__rst_n__0;
