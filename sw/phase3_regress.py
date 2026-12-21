@@ -80,35 +80,104 @@ def main():
             print(out[-3000:])
         record(tb, good)
 
-    # 3. core-level programs
+    # 3. core-level programs + functional coverage
     ok, core = build("tb_core", CORE + ["tb/tb_core.sv"], ["--trace"])
+    coverage_runs = []
+
+    def run_core_program(name, stem, expected_faults=0):
+        prog = f"tb/programs/{stem}"
+        subprocess.run(
+            [PY, "sw/asm.py", prog + ".s", "-o", prog + ".hex"],
+            check=True, capture_output=True
+        )
+        r = run([
+            core, f"+PROGRAM={prog}.hex", "+MAX_CYCLES=500",
+            f"+EXPECT_FAULTS={expected_faults}"
+        ])
+        out = r.stdout + r.stderr
+        sim_ok = r.returncode == 0 and "PASS: core run finished" in out
+
+        import re
+        match = re.search(r"FCOV:\s*(.*)", out)
+        counters = {}
+        if match:
+            for item in match.group(1).split():
+                if "=" in item:
+                    key, value = item.split("=", 1)
+                    counters[key] = int(value)
+
+        good = sim_ok and bool(counters)
+        if not good:
+            print(out[-2000:])
+        record(f"core coverage run: {name}", good)
+        if good:
+            coverage_runs.append(counters)
+        return good, prog
+
     if not ok:
         record("tb_core build", False)
     else:
-        # 3a. translation stalls + forwarding vs golden model
-        prog = "tb/programs/phase3_translation"
-        subprocess.run([PY, "sw/asm.py", prog + ".s", "-o", prog + ".hex"],
-                       check=True, capture_output=True)
-        r = run([core, f"+PROGRAM={prog}.hex", "+MAX_CYCLES=500", "+TLB_COV"])
-        sim_ok = r.returncode == 0 and "PASS: core run finished" in r.stdout
-        run([PY, "sw/golden_model.py", prog + ".hex", "--out", "golden_log.txt"])
-        same = open("golden_log.txt").read() == open("retire_log.txt").read()
-        if not (sim_ok and same):
-            print(r.stdout[-1500:])
-        record("core: phase3_translation.s == golden model (stall/resume/forwarding)",
-               sim_ok and same)
+        # Translation regression + golden-model comparison.
+        good, prog = run_core_program(
+            "phase3_translation", "phase3_translation"
+        )
+        if good:
+            subprocess.run(
+                [PY, "sw/golden_model.py", prog + ".hex", "--out", "golden_log.txt"],
+                check=True, capture_output=True
+            )
+            same = open("golden_log.txt").read() == open("retire_log.txt").read()
+            record(
+                "core: phase3_translation.s == golden model",
+                same
+            )
+            if not same:
+                print("Translation retirement trace differs from golden model.")
 
-        # 3b. page faults: no side effects, exactly 2 faults
-        prog = "tb/programs/phase3_page_fault"
-        subprocess.run([PY, "sw/asm.py", prog + ".s", "-o", prog + ".hex"],
-                       check=True, capture_output=True)
-        r = run([core, f"+PROGRAM={prog}.hex", "+MAX_CYCLES=500", "+EXPECT_FAULTS=2"])
-        sim_ok = r.returncode == 0 and "PASS: core run finished" in r.stdout
-        same = open(prog + "_expected.hex").read() == open("retire_log.txt").read()
-        if not (sim_ok and same):
-            print(r.stdout[-1500:])
-        record("core: phase3_page_fault.s (faulting ld/st have no side effects)",
-               sim_ok and same)
+        # Page-fault regression + expected retirement trace.
+        good, prog = run_core_program(
+            "phase3_page_fault", "phase3_page_fault", expected_faults=2
+        )
+        if good:
+            same = (
+                open(prog + "_expected.hex").read()
+                == open("retire_log.txt").read()
+            )
+            record(
+                "core: phase3_page_fault.s (faulting accesses have no side effects)",
+                same
+            )
+            if not same:
+                print("Page-fault retirement trace differs from expected trace.")
+
+        # Dedicated functional-coverage programs.
+        run_core_program("load-use hazards", "phase1_loaduse_chain")
+        run_core_program("taken and not-taken branches", "phase2_branch_all")
+        run_core_program("ECALL exception", "phase2_trap_ecall")
+        run_core_program("illegal-instruction exception", "phase2_trap_illegal")
+
+        # Aggregate counters across all successful core programs.
+        totals = {}
+        for counters in coverage_runs:
+            for key, value in counters.items():
+                totals[key] = totals.get(key, 0) + value
+
+        required_bins = [
+            "load_use", "branch_taken", "branch_not_taken", "ex_trap",
+            "page_fault", "cache_hit", "cache_miss", "tlb_hit",
+            "tlb_miss", "page_walk"
+        ]
+        missing = [key for key in required_bins if totals.get(key, 0) <= 0]
+
+        print("FUNCTIONAL COVERAGE TOTALS:")
+        for key in required_bins:
+            print(f"  {key}: {totals.get(key, 0)}")
+
+        record(
+            "functional coverage: all required bins hit",
+            not missing,
+            "missing: " + ", ".join(missing) if missing else "all bins hit"
+        )
 
     failed = [n for n, ok in results if not ok]
     print("=" * 60)

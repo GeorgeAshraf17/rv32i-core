@@ -20,6 +20,15 @@ module tb_core;
     integer faults = 0;
     integer log_fd;
 
+    // Bonus: functional coverage counters.
+    integer cov_load_use = 0;
+    integer cov_branch_taken = 0;
+    integer cov_branch_not_taken = 0;
+    integer cov_ex_trap = 0;
+    integer cov_page_fault = 0;
+    logic prev_hazard_stall = 0;
+    logic prev_page_fault = 0;
+
     core_top dut (
         .clk(clk), .rst_n(rst_n),
         .map_we(map_we), .map_valid(map_valid),
@@ -38,6 +47,39 @@ module tb_core;
     );
 
     always #5 clk = ~clk;
+
+    // Sample functional events once per cycle.
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            cov_load_use = 0;
+            cov_branch_taken = 0;
+            cov_branch_not_taken = 0;
+            cov_ex_trap = 0;
+            cov_page_fault = 0;
+            prev_hazard_stall = 0;
+            prev_page_fault = 0;
+        end else begin
+            if (dut.hazard_stall_if && !prev_hazard_stall)
+                cov_load_use = cov_load_use + 1;
+            prev_hazard_stall = dut.hazard_stall_if;
+
+            if (dut.idex_valid_q && dut.idex_ctrl_q.is_branch &&
+                !dut.mem_stall) begin
+                if (dut.br_taken_ex)
+                    cov_branch_taken = cov_branch_taken + 1;
+                else
+                    cov_branch_not_taken = cov_branch_not_taken + 1;
+            end
+
+            if (dut.idex_valid_q && dut.trap_ex && !dut.mem_stall)
+                cov_ex_trap = cov_ex_trap + 1;
+
+            if (page_fault && !prev_page_fault)
+                cov_page_fault = cov_page_fault + 1;
+            prev_page_fault = page_fault;
+        end
+    end
+
 
     task automatic map_page(input logic [19:0] vpn, input logic [19:0] ppn);
         begin
@@ -103,6 +145,11 @@ module tb_core;
                     $display("PERF: retired=%0d cache_access=%0d hits=%0d misses=%0d refills=%0d",
                              instret_count, perf_cache_accesses, perf_cache_hits,
                              perf_cache_misses, perf_cache_refills);
+                    $display("FCOV: load_use=%0d branch_taken=%0d branch_not_taken=%0d ex_trap=%0d page_fault=%0d cache_hit=%0d cache_miss=%0d tlb_hit=%0d tlb_miss=%0d page_walk=%0d",
+                             cov_load_use, cov_branch_taken, cov_branch_not_taken,
+                             cov_ex_trap, cov_page_fault, perf_cache_hits,
+                             perf_cache_misses, perf_tlb_hits, perf_tlb_misses,
+                             perf_page_walks);
                     $display("PERF: tlb_hits=%0d tlb_misses=%0d page_walks=%0d mem_stall=%0d translation_stall=%0d CPI=%0f",
                              perf_tlb_hits, perf_tlb_misses, perf_page_walks,
                              perf_mem_stall_cycles, perf_translation_stall_cycles,

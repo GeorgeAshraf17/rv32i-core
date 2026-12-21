@@ -437,6 +437,64 @@ module core_top import rv32i_pkg::*; #(
     end
   end
 
+  // Pipeline state must remain stable across a memory-stall cycle.
+  localparam int IDEX_STATE_W = 1 + 32*4 + 5*3 + $bits(ctrl_t) + 1 + 32;
+  localparam int EXMEM_STATE_W = 1 + 32*3 + 5 + $bits(ctrl_t);
+
+  logic prev_mem_stall;
+  logic [IDEX_STATE_W-1:0] held_idex_state;
+  logic [EXMEM_STATE_W-1:0] held_exmem_state;
+
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      prev_mem_stall <= 1'b0;
+    end else begin
+      if (prev_mem_stall) begin
+        assert ({idex_valid_q, idex_pc_q, idex_rs1_q, idex_rs2_q,
+                 idex_imm_q, idex_rs1_addr_q, idex_rs2_addr_q,
+                 idex_rd_addr_q, idex_ctrl_q, idex_pred_taken_q,
+                 idex_pred_target_q} === held_idex_state)
+          else $error("ID/EX state changed during memory stall");
+
+        assert ({exmem_valid_q, exmem_alu_result_q, exmem_store_data_q,
+                 exmem_pc4_q, exmem_rd_addr_q, exmem_ctrl_q} === held_exmem_state)
+          else $error("EX/MEM state changed during memory stall");
+      end
+
+      prev_mem_stall <= mem_stall;
+
+      if (mem_stall) begin
+        held_idex_state <= {idex_valid_q, idex_pc_q, idex_rs1_q, idex_rs2_q,
+                            idex_imm_q, idex_rs1_addr_q, idex_rs2_addr_q,
+                            idex_rd_addr_q, idex_ctrl_q, idex_pred_taken_q,
+                            idex_pred_target_q};
+        held_exmem_state <= {exmem_valid_q, exmem_alu_result_q,
+                             exmem_store_data_q, exmem_pc4_q,
+                             exmem_rd_addr_q, exmem_ctrl_q};
+      end
+    end
+  end
+
+  // A faulting virtual-memory access must never reach physical memory.
+  always @(posedge clk) begin
+    if (rst_n && mem_page_fault)
+      assert (!phys_req_valid)
+        else $error("page fault must suppress physical memory requests");
+  end
+
+  // RISC-V invariant: reads from x0 must always return zero.
+  always @(posedge clk) begin
+    if (rst_n) begin
+      if (id_rs1_addr == 5'd0)
+        assert (id_rs1_data == 32'd0)
+          else $error("x0 read on rs1 must return zero");
+
+      if (id_rs2_addr == 5'd0)
+        assert (id_rs2_data == 32'd0)
+          else $error("x0 read on rs2 must return zero");
+    end
+  end
+
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       cycle_count <= 0;

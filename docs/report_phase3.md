@@ -54,10 +54,44 @@ CPI is `cycle_count / instret_count`. Cache hit rate is `hits / accesses`; TLB h
 
 ## Verification added
 
-- `tb/tb_cache.sv`: backing-memory refill, hit behavior, write-through, write-allocate, byte-lane update, and event-counter smoke test.
+- `tb/tb_cache.sv`: backing-memory refill, hit behavior, write-through, write-allocate, byte-lane update, LRU eviction/replacement, and event-counter checks.
 - `tb/tb_mem_stage.sv`: translation plus memory-stage tests, including delayed memory response and single-commit store checks. Its memory hierarchy reference now points through `backing_memory.dmem_inst`.
 - `sw/phase3_regress.py`: runs lint, translation/TLB/page-walker/MEM/cache unit benches, then the two core-level Phase 3 programs against the golden model / expected trace.
 - `tb/tb_core.sv`: simulation harness loads `+PROGRAM`, programs the four test page mappings, writes the retirement trace, counts page faults, and prints performance counters.
+
+## Bonus — Assertions and functional coverage
+
+### Pipeline assertions
+
+Assertions are enabled in the Verilator regression using `--assert`.
+The checks cover these pipeline invariants:
+
+1. EX/MEM forwarding takes priority when the forwarding conditions are met.
+2. Reads from register `x0` always return zero.
+3. A page-faulting memory access never issues a physical-memory request.
+4. ID/EX and EX/MEM pipeline state remain stable across memory-stall cycles.
+
+### Functional coverage
+
+The core testbench includes functional coverage counters for:
+
+- Load-use hazards.
+- Taken and not-taken branches.
+- Execution-stage exceptions.
+- Page faults.
+- Cache hits and misses.
+- TLB hits and misses.
+- Page-table walks.
+
+The regression runs dedicated programs for load-use hazards, branch outcomes,
+ECALL, illegal instructions, and page faults. It aggregates the coverage bins
+and fails if any required bin remains zero.
+
+### Regression result
+
+The final Phase 3 regression passed all 15 checks, including lint, unit tests,
+core-level golden-model/expected-trace comparisons, and functional-coverage
+checks. Every required functional-coverage bin was hit.
 
 Run from the repository root:
 
@@ -72,25 +106,35 @@ Run only the cache unit test:
 make cache-test
 ```
 
-## Results to record after running Verilator
+## Measured performance results
 
-Do not fill these values from estimates. Copy the actual output from the regression and the `PERF:` lines printed by the core testbench.
+The following values were collected from the Verilator core-level simulations.
 
-| Metric | Measured value |
-|---|---:|
-| Cache accesses | |
-| Cache hits | |
-| Cache misses | |
-| Cache refills | |
-| Cache hit rate | |
-| TLB hits | |
-| TLB misses | |
-| Page walks | |
-| Memory stall cycles | |
-| Translation stall cycles | |
-| Cycles | |
-| Retired instructions | |
-| CPI | |
+| Metric | Translation test | Page-fault test |
+|---|---:|---:|
+| Total cycles | 83 | 48 |
+| Retired instructions | 19 | 6 |
+| CPI | 4.3158 | 7.8333 |
+| Cache accesses | 9 | 2 |
+| Cache hits | 6 | 1 |
+| Cache misses | 3 | 1 |
+| Cache hit rate | 66.67% | 50.00% |
+| Cache refills | 3 | 1 |
+| TLB hits | 6 | 1 |
+| TLB misses | 3 | 3 |
+| TLB hit rate | 66.67% | 25.00% |
+| Page walks | 3 | 3 |
+| Memory stall cycles | 56 | 35 |
+| Translation stall cycles | 15 | 23 |
+| Page faults | 0 | 2 |
+
+Hit-rate and CPI calculations:
+
+- Cache hit rate = cache hits / cache accesses.
+- TLB hit rate = TLB hits / (TLB hits + TLB misses).
+- CPI = total cycles / retired instructions.
+
+The page-fault test includes two translation faults. Its TLB hit rate includes all four translation attempts, including the two faulting accesses.
 
 ## Scope note
 

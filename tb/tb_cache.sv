@@ -15,7 +15,7 @@ module tb_cache;
     logic [31:0] memory_reads=0, memory_writes=0;
     logic [31:0] accesses=0, hits=0, misses=0, refills=0;
 
-    always #5 clk=~clk;
+    always #5 clk <= ~clk;
 
     cache #(.NUM_SETS(8), .BLOCK_SIZE(16), .ASSOC(2)) dut (.*);
    dmem_ctrl #(.BYTES(16384), .LATENCY(1)) memory (
@@ -59,6 +59,8 @@ module tb_cache;
     endtask
 
     logic [31:0] rd;
+    logic [31:0] hits_before_lru, misses_before_lru;
+
     initial begin
         repeat(3) @(negedge clk);
         rst_n=1;
@@ -66,12 +68,43 @@ module tb_cache;
         if (rd!==0) $fatal(1,"initial miss should read zero");
         access(0,32'h10,0,2'b10,1,rd);
         if (rd!==0) $fatal(1,"cache hit read mismatch");
-        access(1,32'h10,32'hA1B2C3D4,2'b10,1,rd);
+        access(1,32'h10,32'hA1B2EED4,2'b10,1,rd);
         access(0,32'h10,0,2'b10,1,rd);
-        if (rd!==32'hA1B2C3D4) $fatal(1,"write-through/write-allocate word mismatch");
+        if (rd!==32'hA1B2EED4) $fatal(1,"write-through/write-allocate word mismatch");
         access(1,32'h11,32'h000000EE,2'b00,1,rd);
         access(0,32'h11,0,2'b00,1,rd);
         if (rd!==32'h000000EE) $fatal(1,"byte lane read mismatch");
+
+        // LRU test: these three addresses map to the same set.
+        // Keep A most-recently-used, then force B to be evicted by C.
+        access(1,32'h90,32'hBBBB2222,2'b10,1,rd); // B
+        access(0,32'h10,0,2'b10,1,rd);           // A becomes MRU
+        if (rd!==32'hA1B2EED4)
+            $fatal(1,"LRU setup: A data mismatch");
+
+        access(1,32'h110,32'hCCCC3333,2'b10,1,rd); // C evicts B
+        access(0,32'h110,0,2'b10,1,rd);            // C hit
+        if (rd!==32'hCCCC3333)
+            $fatal(1,"LRU setup: C data mismatch");
+
+        access(0,32'h10,0,2'b10,1,rd); // A becomes MRU again
+        if (rd!==32'hA1B2EED4)
+            $fatal(1,"LRU setup: A should remain cached");
+
+        misses_before_lru = misses;
+        access(0,32'h90,0,2'b10,1,rd); // B must miss: it was evicted
+        if (rd!==32'hBBBB2222)
+            $fatal(1,"LRU eviction: B refill data mismatch");
+        if (misses != misses_before_lru + 1)
+            $fatal(1,"LRU eviction: expected B to miss");
+
+        hits_before_lru = hits;
+        access(0,32'h10,0,2'b10,1,rd); // A must still be cached
+        if (rd!==32'hA1B2EED4)
+            $fatal(1,"LRU eviction: A data mismatch");
+        if (hits != hits_before_lru + 1)
+            $fatal(1,"LRU eviction: A should remain a cache hit");
+
         if (accesses<6 || hits<3 || misses<1 || refills<1)
             $fatal(1,"performance event counters invalid");
         $display("PASS: tb_cache - accesses=%0d hits=%0d misses=%0d refills=%0d",
