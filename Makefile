@@ -68,7 +68,7 @@ assemble:
 phase0:
 	$(MAKE) test PROGRAM=tb/programs/phase0_basic.s
 
-phase1:
+phase1: build
 	bash sw/phase1_regress.sh
 
 phase2:

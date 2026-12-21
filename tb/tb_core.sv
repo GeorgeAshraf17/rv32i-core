@@ -3,7 +3,7 @@
 // Core-level simulation harness. The processor implementation lives only in
 // rtl/core_top.sv; this file is the testbench top selected by Verilator.
 module tb_core;
-    logic clk = 0;
+    logic clk;
     logic rst_n = 0;
     logic map_we = 0, map_valid = 0, tlb_flush = 0;
     logic [19:0] map_vpn = 0, map_ppn = 0;
@@ -22,14 +22,14 @@ module tb_core;
     integer log_fd;
 
     // Functional coverage counters.
-    integer cov_load_use = 0;
-    integer cov_branch_taken = 0;
-    integer cov_branch_not_taken = 0;
-    integer cov_ex_trap = 0;
-    integer cov_page_fault = 0;
+    integer cov_load_use;
+    integer cov_branch_taken;
+    integer cov_branch_not_taken;
+    integer cov_ex_trap;
+    integer cov_page_fault;
 
-    logic prev_hazard_stall = 0;
-    logic prev_page_fault = 0;
+    logic prev_hazard_stall;
+    logic prev_page_fault;
 
     core_top dut (
         .clk(clk), .rst_n(rst_n),
@@ -48,7 +48,10 @@ module tb_core;
         .cycle_count(cycle_count), .instret_count(instret_count)
     );
 
-    always #5 clk = ~clk;
+    initial begin
+        clk = 1'b0;
+        forever #5 clk = ~clk;
+    end
 
     // Sample functional events once per cycle.
     
@@ -199,5 +202,102 @@ module tb_core;
 
         $fclose(log_fd);
         $fatal(1, "tb_core: max cycle count reached (%0d)", max_cycles);
+    end
+
+    // ================= Phase 1 Load-Use Functional Coverage =================
+    logic cov_stall, cov_rs1_m, cov_rs2_m;
+    logic cov_rs1_only, cov_rs2_only, cov_both;
+    logic cov_x0_no_stall, cov_store_data, cov_load_base, cov_override;
+    logic cov_stall_prev;
+
+    int cnt_total, cnt_rs1_only, cnt_rs2_only, cnt_both, cnt_x0_no_stall;
+    int cnt_store_data, cnt_load_base, cnt_override, cnt_double_stall;
+    int cnt_events, cnt_back_to_back;
+
+    // Identity of the consumer stalled in the previous active cycle.
+    // Same consumer stalled in two consecutive active cycles -> double-stall error.
+    logic [31:0] cov_prev_consumer_pc, cov_prev_consumer_instr;
+
+    // Count load-use stalls only when the pipeline is not frozen by mem_stall
+    // or flushed by a redirect/trap.
+    assign cov_stall = !dut.mem_stall && !dut.jump_commit &&
+                       dut.hazard_unit_inst.stall_if &&
+                       dut.hazard_unit_inst.stall_id &&
+                       dut.hazard_unit_inst.bubble_ex;
+    assign cov_rs1_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs1_addr);
+    assign cov_rs2_m = (dut.hazard_unit_inst.idex_rd_addr == dut.hazard_unit_inst.id_rs2_addr);
+
+    assign cov_rs1_only = cov_stall &&  cov_rs1_m && !cov_rs2_m;
+    assign cov_rs2_only = cov_stall && !cov_rs1_m &&  cov_rs2_m;
+    assign cov_both     = cov_stall &&  cov_rs1_m &&  cov_rs2_m;
+
+    assign cov_x0_no_stall = !dut.mem_stall && !dut.jump_commit &&
+                             dut.hazard_unit_inst.idex_mem_read &&
+                             (dut.hazard_unit_inst.idex_rd_addr == 5'd0) && !cov_stall;
+
+    assign cov_store_data = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_write && cov_rs2_m;
+    assign cov_load_base  = cov_stall && dut.ifid_valid_q && dut.id_ctrl.mem_read  && cov_rs1_m;
+    assign cov_override   = cov_stall &&
+                            dut.hazard_unit_inst.exmem_reg_write &&
+                            !dut.hazard_unit_inst.exmem_mem_read &&
+                            (dut.hazard_unit_inst.exmem_rd_addr == dut.hazard_unit_inst.idex_rd_addr);
+
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            cov_stall_prev <= 1'b0;
+            cnt_total <= 0; cnt_rs1_only <= 0; cnt_rs2_only <= 0; cnt_both <= 0;
+            cnt_x0_no_stall <= 0; cnt_store_data <= 0; cnt_load_base <= 0;
+            cnt_override <= 0; cnt_double_stall <= 0;
+            cnt_events <= 0; cnt_back_to_back <= 0;
+            cov_prev_consumer_pc <= 32'd0; cov_prev_consumer_instr <= 32'd0;
+        end else if (!dut.mem_stall) begin
+            cov_stall_prev <= cov_stall;
+
+            if (cov_stall)        cnt_total       <= cnt_total + 1;
+            if (cov_rs1_only)     cnt_rs1_only    <= cnt_rs1_only + 1;
+            if (cov_rs2_only)     cnt_rs2_only    <= cnt_rs2_only + 1;
+            if (cov_both)         cnt_both        <= cnt_both + 1;
+            if (cov_x0_no_stall)  cnt_x0_no_stall <= cnt_x0_no_stall + 1;
+            if (cov_store_data)   cnt_store_data  <= cnt_store_data + 1;
+            if (cov_load_base)    cnt_load_base   <= cnt_load_base + 1;
+            if (cov_override)     cnt_override    <= cnt_override + 1;
+
+            if (cov_stall) begin
+                cov_prev_consumer_pc    <= dut.ifid_pc_q;
+                cov_prev_consumer_instr <= dut.ifid_instr_q;
+                if (cov_stall_prev && dut.ifid_pc_q == cov_prev_consumer_pc &&
+                                      dut.ifid_instr_q == cov_prev_consumer_instr) begin
+                    cnt_double_stall <= cnt_double_stall + 1;
+                    $error("load-use hazard for the same consumer stalled for more than one cycle");
+                end else begin
+                    cnt_events <= cnt_events + 1;
+                    if (cov_stall_prev) cnt_back_to_back <= cnt_back_to_back + 1;
+                end
+            end
+
+            cover (cov_stall);
+            cover (cov_rs1_only);
+            cover (cov_rs2_only);
+            cover (cov_both);
+            cover (cov_x0_no_stall);
+            cover (cov_store_data);
+            cover (cov_load_base);
+            cover (cov_override);
+        end
+    end
+
+    final begin
+        $display("=== Load-Use Coverage Summary (%s) ===", program_file);
+        $display("  load_use_stall_total  : %0d", cnt_total);
+        $display("  load_use_events       : %0d", cnt_events);
+        $display("  back_to_back_events   : %0d", cnt_back_to_back);
+        $display("  load_use_rs1_only     : %0d", cnt_rs1_only);
+        $display("  load_use_rs2_only     : %0d", cnt_rs2_only);
+        $display("  load_use_both         : %0d", cnt_both);
+        $display("  load_to_x0_no_stall   : %0d", cnt_x0_no_stall);
+        $display("  load_use_store_data   : %0d", cnt_store_data);
+        $display("  load_use_load_base    : %0d", cnt_load_base);
+        $display("  load_overrides_alu    : %0d", cnt_override);
+        $display("  double_stall_errors   : %0d (must be 0)", cnt_double_stall);
     end
 endmodule

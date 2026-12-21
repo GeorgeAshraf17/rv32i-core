@@ -28,25 +28,27 @@ Note: Verilator gives aliased signals the same VCD id, so ids map to name lists.
 import sys
 
 SIGNALS = {
-    "clk":      "tb_core.clk",
-    "stall_if": "tb_core.dut.hazard_unit_inst.stall_if",
-    "stall_id": "tb_core.dut.hazard_unit_inst.stall_id",
-    "bubble":   "tb_core.dut.hazard_unit_inst.bubble_ex",
-    "id_rs1":   "tb_core.dut.hazard_unit_inst.id_rs1_addr",
-    "id_rs2":   "tb_core.dut.hazard_unit_inst.id_rs2_addr",
-    "pc":       "tb_core.dut.if_stage_inst.pc_q",
-    "ifid_v":   "tb_core.dut.ifid_valid_q",
-    "ifid_pc":  "tb_core.dut.ifid_pc_q",
-    "ifid_ins": "tb_core.dut.ifid_instr_q",
-    "idex_v":   "tb_core.dut.idex_valid_q",
-    "idex_pc":  "tb_core.dut.idex_pc_q",
-    "idex_rd":  "tb_core.dut.idex_rd_addr_q",
-    "idex_ctl": "tb_core.dut.idex_ctrl_q",
-    "exmem_v":  "tb_core.dut.exmem_valid_q",
-    "exmem_rd": "tb_core.dut.exmem_rd_addr_q",
+    "clk":       "tb_core.clk",
+    "rst_n":     "tb_core.rst_n",
+    "mem_stall": "tb_core.dut.mem_stall",
+    "stall_if":  "tb_core.dut.hazard_unit_inst.stall_if",
+    "stall_id":  "tb_core.dut.hazard_unit_inst.stall_id",
+    "bubble":    "tb_core.dut.hazard_unit_inst.bubble_ex",
+    "id_rs1":    "tb_core.dut.hazard_unit_inst.id_rs1_addr",
+    "id_rs2":    "tb_core.dut.hazard_unit_inst.id_rs2_addr",
+    "pc":        "tb_core.dut.if_stage_inst.pc_q",
+    "ifid_v":    "tb_core.dut.ifid_valid_q",
+    "ifid_pc":   "tb_core.dut.ifid_pc_q",
+    "ifid_ins":  "tb_core.dut.ifid_instr_q",
+    "idex_v":    "tb_core.dut.idex_valid_q",
+    "idex_pc":   "tb_core.dut.idex_pc_q",
+    "idex_rd":   "tb_core.dut.idex_rd_addr_q",
+    "idex_ctl":  "tb_core.dut.idex_ctrl_q",
+    "exmem_v":   "tb_core.dut.exmem_valid_q",
+    "exmem_rd":  "tb_core.dut.exmem_rd_addr_q",
     "exmem_ctl": "tb_core.dut.exmem_ctrl_q",
-    "memwb_v":  "tb_core.dut.memwb_valid_q",
-    "memwb_rd": "tb_core.dut.memwb_rd_addr_q",
+    "memwb_v":   "tb_core.dut.memwb_valid_q",
+    "memwb_rd":  "tb_core.dut.memwb_rd_addr_q",
     "memwb_ctl": "tb_core.dut.memwb_ctrl_q",
     "memwb_pc4": "tb_core.dut.memwb_pc4_q",
 }
@@ -144,11 +146,13 @@ def main():
     n = len(samples)
     for i, s in enumerate(samples):
         c = i + 1
-        if not known(s, "stall_if", "stall_id", "bubble", "idex_v", "idex_ctl",
-                     "idex_rd", "id_rs1", "id_rs2"):
+        if not known(s, "rst_n", "mem_stall", "stall_if", "stall_id", "bubble",
+                     "idex_v", "idex_ctl", "idex_rd", "id_rs1", "id_rs2"):
+            continue
+        if s["rst_n"] != 1:
             continue
 
-        # ---- A) per-cycle checks -------------------------------------------
+        # ---- A) per-cycle checks (including during mem_stall) --------------
         if not (s["stall_if"] == s["stall_id"] == s["bubble"]):
             err(c, f"stall_if/stall_id/bubble_ex disagree "
                    f"({s['stall_if']},{s['stall_id']},{s['bubble']})")
@@ -161,17 +165,33 @@ def main():
 
         if s["stall_if"] != 1:
             continue
+
+        # If MEM is stalling, mem_stall takes priority over bubble_ex:
+        # verify the pipeline holds cleanly; the load-use stall will fire
+        # once mem_stall clears.
+        if s["mem_stall"] == 1:
+            if i + 1 < n:
+                n1 = samples[i + 1]
+                hold_keys = ("pc", "ifid_v", "ifid_pc", "ifid_ins",
+                             "idex_v", "idex_pc", "idex_rd", "idex_ctl",
+                             "exmem_v", "exmem_rd", "exmem_ctl")
+                if known(s, *hold_keys) and known(n1, *hold_keys):
+                    for k in hold_keys:
+                        if n1[k] != s[k]:
+                            err(c, f"pipeline did not hold during mem_stall: {k} changed "
+                                   f"{s[k]:#x} -> {n1[k]:#x}")
+            continue
+
         stall_cycles.append(c)
 
-        # ---- B) checks around a stall --------------------------------------
-        if i + 2 >= n:
-            err(c, "stall too close to the end of the VCD to check c+1 / c+2")
+        # ---- B) checks around an active load-use stall ---------------------
+        if i + 1 >= n:
+            err(c, "stall too close to the end of the VCD to check c+1")
             continue
-        n1, n2 = samples[i + 1], samples[i + 2]
+        n1 = samples[i + 1]
         need = ("pc", "ifid_v", "ifid_pc", "ifid_ins", "idex_pc", "exmem_v", "exmem_rd",
-                "exmem_ctl", "memwb_v", "memwb_rd", "memwb_ctl", "memwb_pc4")
-        if not (known(s, *need) and known(n1, *need, "idex_v", "idex_ctl")
-                and known(n2, *need, "idex_v")):
+                "exmem_ctl", "memwb_v", "memwb_rd", "memwb_ctl", "memwb_pc4", "mem_stall")
+        if not (known(s, *need) and known(n1, *need, "idex_v", "idex_ctl")):
             err(c, "unknown (x) values around stall")
             continue
 
@@ -185,14 +205,35 @@ def main():
         if not (n1["exmem_v"] == 1 and n1["exmem_ctl"] == s["idex_ctl"]
                 and n1["exmem_rd"] == s["idex_rd"]):
             err(c, "load did not advance EX -> MEM")
+
+        # Follow the load through any mem_stall cycles while it is in MEM.
+        j = i + 1
+        while j < n and samples[j]["mem_stall"] == 1:
+            if j + 1 >= n:
+                break
+            cur, nxt = samples[j], samples[j + 1]
+            for k in ("ifid_pc", "ifid_ins", "ifid_v", "idex_v", "idex_ctl",
+                      "exmem_v", "exmem_rd", "exmem_ctl"):
+                if nxt[k] != cur[k]:
+                    err(j + 1, f"load-use state did not hold during MEM stall: {k}")
+            j += 1
+
+        if j + 1 >= n:
+            err(c, "stall too close to the end of the VCD to check MEM -> WB")
+            continue
+        n2 = samples[j + 1]
+        if not known(n2, *need, "idex_v"):
+            err(c, "unknown (x) values after MEM completion")
+            continue
+
         if not (n2["memwb_v"] == 1 and n2["memwb_ctl"] == s["idex_ctl"]
                 and n2["memwb_rd"] == s["idex_rd"]
                 and n2["memwb_pc4"] == s["idex_pc"] + 4):
             err(c, "load did not advance MEM -> WB")
         if not (n2["idex_v"] == 1 and n2["idex_pc"] == s["ifid_pc"]):
-            err(c, "consumer was not released into EX one cycle after the bubble")
+            err(c, "consumer was not released into EX after the bubble")
         if n2["exmem_v"] != 0:
-            err(c, "bubble did not reach MEM two cycles after the stall")
+            err(c, "bubble did not reach MEM after the load left MEM")
 
     # ---- events: one stalled consumer = one event ---------------------------
     events, back_to_back = 0, 0
