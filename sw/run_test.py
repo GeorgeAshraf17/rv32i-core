@@ -103,6 +103,13 @@ def main():
             file=sys.stderr,
         )
         sys.exit(1)
+    # ---------------------------------------------------------
+    # Remove stale logs from previous simulations.
+    # ---------------------------------------------------------
+
+    for log_file in ("retire_log.txt", "golden_log.txt"):
+        if os.path.exists(log_file):
+            os.remove(log_file)
 
     # ---------------------------------------------------------
     # Run RTL simulation

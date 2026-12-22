@@ -371,100 +371,171 @@ Select the required project branch:
 git checkout phase0-verification
 ```
 
-## Running Tests
+## Running the Project and Generating Waveforms
 
-### 1. Build the Processor
+Follow these commands from the project root directory.
 
-```bash
-make build
-```
-
-### 2. Run an Assembly Test
-
-Run the default hazard test:
-
-```bash
-make test
-```
-
-Or select a specific assembly program:
-
-```bash
-make test PROGRAM=tb/programs/phase0_basic.s
-```
-
-The test runner:
-
-1. Assembles the RV32I program.
-2. Executes the program using Verilator.
-3. Generates a golden reference trace.
-4. Compares the processor retirement trace against the reference.
-5. Reports PASS or FAIL.
-
-
-### 3. Run Phase 1 Verification
-
-```bash
-make phase1
-```
-
-This runs the Phase 1 regression suite, verifying:
-
-- EX/MEM and MEM/WB data forwarding.
-- Forwarding priority handling.
-- Load-use hazard detection.
-- One-cycle pipeline stalling and bubble insertion.
-- Register zero (`x0`) protection.
-- Directed hazard and data-dependency tests.
-
-The regression checks the processor's hazard-handling behavior and reports PASS or FAIL for the required tests.
-
-### 4. Run Phase 2 Regression
-
-```bash
-bash sw/phase2_regress.sh
-```
-
-This builds the processor and executes the Phase 2 branch, hazard, predictor, and exception tests.
-
-### 5. Run Phase 3 Regression
-
-```bash
-make phase3
-```
-
-This executes the complete Phase 3 regression suite, including RTL lint, unit tests, core-level tests, and functional coverage checks.
-
-### 6. Run RTL Coverage
-
-```bash
-make coverage
-```
-
-This enables Verilator coverage collection and generates an annotated coverage report.
-
-### 7. Run Cache Unit Test
-
-```bash
-make cache-test
-```
-
-### 8. Clean Generated Files
+### 1. Clean Previous Build Files
 
 ```bash
 make clean
 ```
 
-
-## Waveform Inspection
-
-The testbench generates a VCD waveform file named `dump.vcd`.
-
-Open it using GTKWave:
+### 2. Build the Processor
 
 ```bash
-gtkwave dump.vcd
+make build
 ```
+
+### 3. Run All Phase Regression Tests
+
+```bash
+make regress
+```
+
+This runs the regression tests for all project phases.
+
+### 4. Generate Phase 0 and Phase 1 Waveforms
+
+Set the simulator path:
+
+```bash
+SIM=obj_dir/Vtb_core
+```
+
+Generate the Phase 0 waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase0_basic.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase0.vcd
+```
+
+Generate the Phase 1 waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase1_loaduse.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase1.vcd
+```
+
+### 5. Generate Phase 2 Waveforms
+
+Generate the branch prediction waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase2_branch.vcd
+```
+
+Generate the forwarding and branch-hazard waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_branch_hazard.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase2_forwarding.vcd
+```
+
+Generate the wrong-path flushing waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_wrongpath.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase2_wrongpath.vcd
+```
+
+Generate the exception-handling waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 1000 --trap-vector 0x100
+cp dump.vcd waves/phase2_exception.vcd
+```
+
+### 6. Generate Phase 3 Core-Level Waveforms
+
+Set the Phase 3 simulator path:
+
+```bash
+SIM=build_phase3/tb_core/Vtb_core
+```
+
+Generate the address translation waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase3_translation.s --sim "$SIM" --max-cycles 500
+cp dump.vcd waves/phase3_translation.vcd
+```
+
+Generate the page fault waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase3_page_fault.s --sim "$SIM" --max-cycles 500 --expect-faults 2 --skip-golden
+cp dump.vcd waves/phase3_page_fault.vcd
+```
+
+Generate the load-use hazard waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase1_loaduse_chain.s --sim "$SIM" --max-cycles 500
+cp dump.vcd waves/phase3_loaduse.vcd
+```
+
+Generate the branch prediction waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 500
+cp dump.vcd waves/phase3_branches.vcd
+```
+
+Generate the ECALL exception waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_trap_ecall.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
+cp dump.vcd waves/phase3_ecall.vcd
+```
+
+Generate the illegal-instruction exception waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
+cp dump.vcd waves/phase3_illegal.vcd
+```
+
+### 7. Check the Generated Waveforms
+
+List all generated waveform files:
+
+```bash
+ls -lh waves/
+```
+
+Check the total waveform storage size:
+
+```bash
+du -sh waves/
+```
+
+### 8. Open Waveforms Using GTKWave
+
+Open an individual waveform:
+
+```bash
+gtkwave waves/phase0.vcd
+```
+
+For example:
+
+```bash
+gtkwave waves/phase2_branch.vcd
+gtkwave waves/phase3_cache.vcd
+gtkwave waves/phase3_translation.vcd
+```
+
+---
+
+**Notes:**
+
+- Waveform files (`.vcd`) are generated locally for debugging and verification. They are not committed to the Git repository.
+- The `waves/` directory is already present in the project.
+- Run the regression tests before generating the core-level waveforms.
+- The page-fault waveform command uses `--skip-golden` because it is intended for waveform inspection. The Phase 3 regression remains the authoritative verification.
+- Avoid running `make clean` after generating waveforms if you want to keep the build outputs and local simulation artifacts.
 
 Useful signals to inspect include:
 
