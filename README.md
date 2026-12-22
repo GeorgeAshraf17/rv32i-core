@@ -1,129 +1,586 @@
-# RV32I Pipelined Processor Group Project
 
-**Team Size:** 4–6 students · **ISA:** RV32I · **Toolchain:** SystemVerilog + Verilator 5.0+ + Python 3  
-**Final Deadline:** Tuesday, December 22, 2026 *(No late submissions accepted)*
+# 5-Stage Pipelined RV32I Processor
 
-This repository is the starter skeleton for building a 5-stage pipelined **RV32I** processor in SystemVerilog. It includes a working datapath skeleton (`rtl/`), module stubs for all phases, a standalone RV32I assembler (`sw/asm.py`), an expanded reference simulator (`sw/golden_model.py`), and a Verilator testbench harness (`tb/tb_core.sv`).
+A 32-bit RISC-V processor implementing a five-stage in-order pipeline, developed using SystemVerilog and verified with Verilator.
 
----
-
-## 1. Project Phases & Outline
-
-The phases below are provided purely as a structured outline to guide your implementation and verification before the final submission.
-
-| Phase | Core Scope & Objectives | Key Starter Files |
-| :--- | :--- | :--- |
-| **Phase 0: Baseline Datapath Check** | Write your own simple **hazard-free** RV32I assembly program (spacing dependencies by 3+ instructions/`nop`s, covering ALU ops, `lui`, `sw`, `lw`, and `ebreak`) to verify the unmodified 5-stage pipeline passes against `sw/golden_model.py` and inspect its waveform in `dump.vcd`. | `tb/programs/phase0_basic.s`, `sw/asm.py` |
-| **Phase 1: Pipeline Hazards** | Implement full forwarding (`EX/MEM` & `MEM/WB` → `EX`) with priority, `x0` protection, and 1-cycle load-use stalling. Write at least 5 directed `.s` hazard tests. | `rtl/hazard_unit.sv`, `rtl/core_top.sv` |
-| **Phase 2: Exceptions & Branch Prediction** | Add RV32I branches (`BEQ/BNE/BLT/BGE/BLTU/BGEU`), precise exceptions (`ECALL`, illegal instruction, misaligned load/store) with pipeline flush & handler redirect, and upgrade static not-taken prediction to a **2-bit saturating-counter BHT + BTB**. Measure static vs. dynamic CPI and misprediction rate. | `rtl/branch_predictor.sv`, `rtl/id_stage.sv`, `rtl/ex_stage.sv`, `rtl/core_top.sv` |
-| **Phase 3: Memory Hierarchy** | Insert a direct-mapped or 2-way set-associative **cache** and a 4–8 entry **TLB** (with single-level page table walk) in front of memory. Measure cache/TLB hit rates and CPI impact on locality traces. | `rtl/cache.sv`, `rtl/tlb.sv`, `rtl/if_stage.sv`, `rtl/mem_stage.sv` |
-| **Bonus: Assertions & Coverage *(Optional)*** | Add Verilator-compatible assertions (`assert`) for at least 4 pipeline invariants (e.g., no double-retirement, no forwarding from squashed slots, bounded exception redirect) and functional coverage points (`cover` / `--coverage`) across hazards, branches, exceptions, and cache/TLB events. | `rtl/core_top.sv`, `tb/tb_core.sv` |
+The project extends a baseline RV32I datapath with pipeline hazard handling, dynamic branch prediction, exception handling, data caching, and virtual-to-physical address translation.
 
 ---
 
-## 2. Repository Layout
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Implemented Features](#implemented-features)
+- [Memory Hierarchy](#memory-hierarchy)
+- [Performance Monitoring](#performance-monitoring)
+- [Verification and Testing](#verification-and-testing)
+- [Repository Structure](#repository-structure)
+- [Requirements](#requirements)
+- [Getting Started](#getting-started)
+- [Running Tests](#running-tests)
+- [Waveform Inspection](#waveform-inspection)
+- [Documentation](#documentation)
+- [Team Contributions](#team-contributions)
+- [Acknowledgment](#acknowledgment)
+
+---
+
+## Overview
+
+This project implements a five-stage pipelined RV32I processor as part of the EECG341 Advanced Processor Architecture course at Cairo University.
+
+The processor follows the classic five-stage pipeline:
+
+1. **IF – Instruction Fetch:** Fetches instructions and performs branch prediction.
+2. **ID – Instruction Decode:** Decodes instructions, generates control signals, and reads registers.
+3. **EX – Execute:** Performs ALU operations, evaluates branches, and handles forwarding.
+4. **MEM – Memory Access:** Handles memory operations, address translation, and cache accesses.
+5. **WB – Write Back:** Writes execution and memory results back to the register file.
+
+The implementation focuses on improving pipeline performance while maintaining correct architectural execution through hazard detection, forwarding, pipeline flushing, and memory-stall handling.
+
+## Architecture
+
+### Processor Pipeline
+
+The processor uses an in-order five-stage architecture with pipeline registers between consecutive stages.
 
 ```text
-rv32i-core/
+                 ┌───────────────────────────────┐
+                 │       Branch Predictor        │
+                 │         BHT + BTB             │
+                 └───────────────┬───────────────┘
+                                 │
+                                 ▼
+┌────────┐   ┌────────┐   ┌────────┐   ┌────────┐   ┌────────┐
+│   IF   │──▶│   ID   │──▶│   EX   │──▶│  MEM   │──▶│   WB   │
+│ Fetch  │   │ Decode │   │ Execute│   │ Memory │   │Writeback│
+└────────┘   └────────┘   └────────┘   └────────┘   └────────┘
+                  ▲          │           │
+                  │          │           │
+                  └──────────┘           ▼
+               Forwarding          ┌──────────────┐
+               & Hazard            │ Address      │
+               Detection           │ Translation  │
+                                   │ TLB + PTW    │
+                                   └──────┬───────┘
+                                          │
+                                          ▼
+                                   ┌──────────────┐
+                                   │  Data Cache  │
+                                   └──────┬───────┘
+                                          │
+                                          ▼
+                                   ┌──────────────┐
+                                   │ Main Memory  │
+                                   └──────────────┘
+```
+
+### Pipeline Control
+
+The processor includes:
+
+- EX/MEM and MEM/WB data forwarding.
+- Forwarding priority handling.
+- Register zero (`x0`) protection.
+- One-cycle load-use hazard detection and stalling.
+- Pipeline flushing on control-flow redirects.
+- Dynamic branch prediction.
+- Pipeline freezing during memory and translation stalls.
+- Prevention of duplicate instruction retirement during stalls.
+
+## Implemented Features
+
+### Phase 0 – Baseline Processor
+
+- Five-stage RV32I datapath.
+- Instruction fetch, decode, execution, memory, and writeback.
+- Register file with 32 general-purpose registers.
+- ALU operations and immediate generation.
+- Instruction and data memory.
+- Golden-model-based execution verification.
+
+### Phase 1 – Pipeline Hazards
+
+- Data forwarding from EX/MEM and MEM/WB.
+- Forwarding priority resolution.
+- Load-use hazard detection.
+- One-cycle pipeline stall and bubble insertion.
+- Register zero protection.
+- Directed assembly tests for data dependencies.
+
+### Phase 2 – Branch Prediction and Exceptions
+
+- RV32I conditional branch support.
+- Dynamic branch prediction using a 2-bit saturating-counter predictor.
+- Branch Target Buffer (BTB).
+- Branch misprediction detection and recovery.
+- Exception detection and pipeline flushing.
+- ECALL and illegal-instruction handling.
+- Misaligned control-flow and memory-access handling.
+- Static versus dynamic branch prediction performance evaluation.
+
+### Phase 3 – Memory Hierarchy
+
+#### Data Cache
+
+- 2-way set-associative cache.
+- 8 cache sets.
+- 16-byte cache blocks.
+- LRU replacement policy.
+- Write-through policy.
+- Write-allocate policy.
+- Configurable backing-memory latency.
+
+#### Address Translation
+
+- 8-entry Translation Lookaside Buffer (TLB).
+- Virtual-to-physical address translation.
+- Single-level page table.
+- Hardware page-table walker.
+- TLB refill and invalidation.
+- TLB flush support.
+- Page-fault detection.
+- Pipeline stalling during translation and memory operations.
+
+> **Note:** The current page-fault implementation suppresses the faulting memory instruction's architectural side effects. A complete precise architectural page-fault handler remains a limitation to address if required by the final specification.
+
+## Memory Hierarchy
+
+The memory access path is organized as follows:
+
+```text
+        Virtual Address
+               │
+               ▼
+        ┌─────────────┐
+        │     TLB     │
+        └──────┬──────┘
+               │
+          TLB Hit?
+           /     \
+         Yes      No
+          │        │
+          │        ▼
+          │  ┌──────────────┐
+          │  │ Page Table   │
+          │  │ Walker       │
+          │  └──────┬───────┘
+          │         │
+          │    TLB Refill
+          │         │
+          └────┬────┘
+               │
+               ▼
+        Physical Address
+               │
+               ▼
+        ┌─────────────┐
+        │ Data Cache  │
+        └──────┬──────┘
+               │
+          Cache Hit?
+           /     \
+         Yes      No
+          │        │
+          │        ▼
+          │  ┌─────────────┐
+          │  │ Main Memory │
+          │  └──────┬──────┘
+          │         │
+          │     Cache Refill
+          │         │
+          └────┬────┘
+               │
+               ▼
+          MEM Response
+```
+
+Address translation takes place before the physical-address cache lookup. A memory request waits until the required translation and memory response are available.
+
+## Performance Monitoring
+
+The processor includes performance counters for monitoring memory hierarchy behavior.
+
+| Counter | Description |
+|---|---|
+| `cycle_count` | Total processor cycles |
+| `instret_count` | Retired instructions |
+| `perf_cache_accesses` | Cache accesses |
+| `perf_cache_hits` | Cache hits |
+| `perf_cache_misses` | Cache misses |
+| `perf_cache_refills` | Cache refills |
+| `perf_tlb_hits` | TLB hits |
+| `perf_tlb_misses` | TLB misses |
+| `perf_page_walks` | Page-table walks |
+| `perf_mem_stall_cycles` | Memory-related stall cycles |
+| `perf_translation_stall_cycles` | Translation-related stall cycles |
+
+These counters can be used to evaluate cache and TLB behavior and analyze their impact on processor performance.
+
+## Verification and Testing
+
+The project uses a combination of directed testbenches, assembly programs, assertions, and a software golden reference model.
+
+### Verification Strategy
+
+- **RTL Simulation:** Verilator.
+- **Reference Verification:** Python-based RV32I golden model.
+- **Assembly Programs:** Custom RV32I assembler.
+- **Waveform Analysis:** GTKWave.
+- **Assertions:** SystemVerilog assertions and checks.
+- **Functional Coverage:** Custom event counters and coverage aggregation.
+
+### Phase 3 Regression
+
+The Phase 3 regression script performs:
+
+1. RTL linting using Verilator.
+2. TLB unit testing.
+3. Page-table walker unit testing.
+4. Address translation unit testing.
+5. Memory-stage unit testing.
+6. Cache unit testing.
+7. Core-level translation regression.
+8. Page-fault regression.
+9. Load-use, branch, and exception coverage tests.
+10. Functional coverage-bin validation.
+
+The regression exits with a nonzero status if any required test fails.
+
+### Functional Coverage
+
+The regression tracks the following events:
+
+- Load-use hazards.
+- Taken and not-taken branches.
+- Exceptions.
+- Page faults.
+- Cache hits and misses.
+- TLB hits and misses.
+- Page-table walks.
+
+---
+
+## Repository Structure
+
+```text
+RV32I-Pipelined-Processor/
+│
 ├── rtl/
-│   ├── rv32i_pkg.sv          # Shared enums and ctrl_t struct
-│   ├── regfile.sv            # 32x32 register file (with WB-to-ID bypass)
-│   ├── alu.sv                # 32-bit RV32I ALU
-│   ├── imem.sv, dmem.sv      # Ideal instruction and data memories
-│   ├── if_stage.sv           # Fetch stage
-│   ├── id_stage.sv           # Decode + ImmGen stage
-│   ├── ex_stage.sv           # Execute + forwarding muxes
-│   ├── mem_stage.sv          # Memory stage
-│   ├── wb_stage.sv           # Writeback stage
-│   ├── hazard_unit.sv        # [Phase 1 STUB]
-│   ├── branch_predictor.sv   # [Phase 2 STUB]
-│   ├── cache.sv              # [Phase 3 STUB]
-│   ├── tlb.sv                # [Phase 3 STUB]
-│   └── core_top.sv           # Top-level 5-stage pipeline
+│   ├── rv32i_pkg.sv
+│   ├── regfile.sv
+│   ├── alu.sv
+│   ├── imem.sv
+│   ├── dmem.sv
+│   ├── dmem_ctrl.sv
+│   ├── if_stage.sv
+│   ├── id_stage.sv
+│   ├── ex_stage.sv
+│   ├── mem_stage.sv
+│   ├── wb_stage.sv
+│   ├── hazard_unit.sv
+│   ├── branch_predictor.sv
+│   ├── cache.sv
+│   ├── tlb.sv
+│   ├── page_table_walker.sv
+│   ├── address_translation.sv
+│   └── core_top.sv
+│
 ├── tb/
-│   ├── tb_core.sv            # Verilator testbench (dumps dump.vcd & retire_log.txt)
+│   ├── tb_core.sv
+│   ├── tb_bpred.sv
+│   ├── tb_cache.sv
+│   ├── tb_tlb.sv
+│   ├── tb_page_table_walker.sv
+│   ├── tb_address_translation.sv
+│   ├── tb_mem_stage.sv
 │   └── programs/
-│       ├── phase0_basic.s    # [Phase 0 STUB] Write your own hazard-free smoke test
-│       ├── sample_hazards.s  # Phase 1 hazard test (FAILS until hazard_unit is done)
-│       └── sample_branch.s   # Phase 2 loop/branch test (requires Phase 2 RTL)
+│       ├── phase0_basic.s
+│       ├── sample_hazards.s
+│       ├── sample_branch.s
+│       ├── phase1_*.s
+│       ├── phase2_*.s
+│       └── phase3_*.s
+│
 ├── sw/
-│   ├── asm.py                # Standalone RV32I assembler (.s -> .hex)
-│   ├── golden_model.py       # Reference RV32I simulator (Phases 0–3)
-│   └── run_test.py           # Cross-platform assemble + simulate + diff runner
+│   ├── asm.py
+│   ├── golden_model.py
+│   ├── run_test.py
+│   ├── phase2_regress.sh
+│   ├── phase3_regress.sh
+│   └── phase3_regress.py
+│
 ├── docs/
-│   └── report_template.md    # Final report template (cover page, testbenches, AI usage)
-└── Makefile                  # Verilator 5 build & test targets
+│   ├── report_template.md
+│   └── report_phase3.md
+│
+├── Makefile
+└── README.md
+```
+
+## Requirements
+
+The following tools are required:
+
+| Tool | Purpose |
+|---|---|
+| Verilator 5.0+ | RTL compilation and simulation |
+| GCC / G++ | C++ compilation for Verilator |
+| Python 3 | Assembler, golden model, and regression scripts |
+| GNU Make | Build automation |
+| GTKWave | Waveform inspection |
+| Git | Version control |
+
+### Ubuntu / WSL Installation
+
+```bash
+sudo apt update
+
+sudo apt install -y \
+    verilator \
+    build-essential \
+    make \
+    git \
+    python3 \
+    gtkwave
+```
+
+Verify the installations:
+
+```bash
+verilator --version
+python3 --version
+make --version
+```
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Kareem-Zakaria51/RV32I-Pipelined-Processor.git
+
+cd RV32I-Pipelined-Processor
+```
+
+Select the required project branch:
+
+```bash
+git checkout phase0-verification
+```
+
+## Running the Project and Generating Waveforms
+
+Follow these commands from the project root directory.
+
+### 1. Clean Previous Build Files
+
+```bash
+make clean
+```
+
+### 2. Build the Processor
+
+```bash
+make build
+```
+
+### 3. Run All Phase Regression Tests
+
+```bash
+make regress
+```
+
+This runs the regression tests for all project phases.
+
+### 4. Generate Phase 0 and Phase 1 Waveforms
+
+Set the simulator path:
+
+```bash
+SIM=obj_dir/Vtb_core
+```
+
+Generate the Phase 0 waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase0_basic.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase0.vcd
+```
+
+Generate the Phase 1 waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase1_loaduse.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase1.vcd
+```
+
+### 5. Generate Phase 2 Waveforms
+
+Generate the branch prediction waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase2_branch.vcd
+```
+
+Generate the forwarding and branch-hazard waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_branch_hazard.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase2_forwarding.vcd
+```
+
+Generate the wrong-path flushing waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_wrongpath.s --sim "$SIM" --max-cycles 1000
+cp dump.vcd waves/phase2_wrongpath.vcd
+```
+
+Generate the exception-handling waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 1000 --trap-vector 0x100
+cp dump.vcd waves/phase2_exception.vcd
+```
+
+### 6. Generate Phase 3 Core-Level Waveforms
+
+Set the Phase 3 simulator path:
+
+```bash
+SIM=build_phase3/tb_core/Vtb_core
+```
+
+Generate the address translation waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase3_translation.s --sim "$SIM" --max-cycles 500
+cp dump.vcd waves/phase3_translation.vcd
+```
+
+Generate the page fault waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase3_page_fault.s --sim "$SIM" --max-cycles 500 --expect-faults 2 --skip-golden
+cp dump.vcd waves/phase3_page_fault.vcd
+```
+
+Generate the load-use hazard waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase1_loaduse_chain.s --sim "$SIM" --max-cycles 500
+cp dump.vcd waves/phase3_loaduse.vcd
+```
+
+Generate the branch prediction waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 500
+cp dump.vcd waves/phase3_branches.vcd
+```
+
+Generate the ECALL exception waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_trap_ecall.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
+cp dump.vcd waves/phase3_ecall.vcd
+```
+
+Generate the illegal-instruction exception waveform:
+
+```bash
+python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
+cp dump.vcd waves/phase3_illegal.vcd
+```
+
+### 7. Check the Generated Waveforms
+
+List all generated waveform files:
+
+```bash
+ls -lh waves/
+```
+
+Check the total waveform storage size:
+
+```bash
+du -sh waves/
+```
+
+### 8. Open Waveforms Using GTKWave
+
+Open an individual waveform:
+
+```bash
+gtkwave waves/phase0.vcd
+```
+
+For example:
+
+```bash
+gtkwave waves/phase2_branch.vcd
+gtkwave waves/phase3_cache.vcd
+gtkwave waves/phase3_translation.vcd
 ```
 
 ---
 
-## 3. Environment Setup
+**Notes:**
 
-Use the same **Verilator 5.0+** environment verified during the Full Adder warm-up, plus **Python 3**:
+- Waveform files (`.vcd`) are generated locally for debugging and verification. They are not committed to the Git repository.
+- The `waves/` directory is already present in the project.
+- Run the regression tests before generating the core-level waveforms.
+- The page-fault waveform command uses `--skip-golden` because it is intended for waveform inspection. The Phase 3 regression remains the authoritative verification.
+- Avoid running `make clean` after generating waveforms if you want to keep the build outputs and local simulation artifacts.
 
-* **Recommended (WSL Ubuntu 24.04 / Native Linux):**
-  ```bash
-  sudo apt update
-  sudo apt install -y verilator build-essential make git python3 gtkwave
-  ```
-* **Windows without WSL (MSYS2 UCRT64 terminal):**
-  ```bash
-  pacman -S --needed --noconfirm mingw-w64-ucrt-x86_64-verilator mingw-w64-ucrt-x86_64-gcc make git mingw-w64-ucrt-x86_64-python
-  ```
-* **macOS:**
-  ```bash
-  brew install verilator make git python
-  ```
+Useful signals to inspect include:
 
----
+- Pipeline registers and valid signals.
+- Forwarding selection signals.
+- Load-use stall and bubble signals.
+- Branch prediction and misprediction signals.
+- Exception and redirect signals.
+- Memory-stage stalls.
+- TLB lookup and page-table walker states.
+- Cache request and response signals.
+- Instruction retirement.
 
-## 4. Writing & Running Tests
+Waveform inspection is an important part of verifying correct pipeline operation.
 
-### Step 1: Complete Phase 0 (Your Own Hazard-Free Smoke Test)
-Open `tb/programs/phase0_basic.s` and write a simple RV32I program with **no data hazards, no branches, and no exceptions** (keep at least 3 independent instructions or `nop`s between any register write and a subsequent read, and end with `ebreak`). Then run:
-```bash
-make test PROGRAM=tb/programs/phase0_basic.s
-```
-Your program should compile cleanly and print **`PASS`** on the unmodified starter RTL, confirming you understand the datapath, assembler, and golden-model verification flow.
+## Documentation
 
-### Step 2: Run the Phase 1 Hazard Test
-Next, run the default test target (`tb/programs/sample_hazards.s`):
-```bash
-make test
-```
-With the unmodified `hazard_unit.sv` stub, `sample_hazards.s` will **FAIL** the trace diff because `x3`, `x4`, `x5`, and `x6` suffer from unresolved RAW and load-use hazards. Once you implement `rtl/hazard_unit.sv`, `make test` should print **`PASS`**.
+Additional implementation and verification information is available in the `docs/` directory.
 
-### Step 3: Run Any Custom Assembly Program
-Write a `.s` file in `tb/programs/` ending with `ebreak`, then run:
-```bash
-make test PROGRAM=tb/programs/my_test.s
-```
-`sw/run_test.py` automatically assembles `.s` → `.hex`, runs your Verilator RTL simulation, runs `sw/golden_model.py`, and diffs `retire_log.txt` against `golden_log.txt`.
+- `report_template.md`: Final project report structure.
+- `report_phase3.md`: Phase 3 implementation and verification documentation.
 
-### Inspect Waveforms (Required for Your Demo)
-Every run generates `dump.vcd` in the repository root:
-```bash
-gtkwave dump.vcd
-```
-*(Or click `dump.vcd` inside VS Code using the **WaveTrace** extension.)*
+The final report should include implementation details, test results, performance measurements, waveform screenshots, team contributions, and explicit AI usage documentation.
+
+## Team Contributions
+
+The processor was developed collaboratively, with responsibilities distributed across pipeline implementation, branch prediction, memory hierarchy, and verification.
+
+| Team Member | Main Responsibility |
+|---|---|
+| [@Kareem-Zakaria51](https://github.com/Kareem-Zakaria51) | Phase 3 memory hierarchy, cache integration, and performance monitoring |
+| [@GeorgeAshraf17](https://github.com/GeorgeAshraf17) | Phase 1 forwarding and load-use hazard detection, integration |
+| [@omarkhaled-ok06](https://github.com/omarkhaled-ok06) | Phase 1 hazard verification and regression tests |
+| [@Hazem-Abdelwahab](https://github.com/Hazem-Abdelwahab) | Phase 2 branch prediction, exceptions, and pipeline control |
+| [@rafatshokry1-dotcom](https://github.com/rafatshokry1-dotcom) | Phase 2 branch prediction, exceptions, and pipeline control |
+| [@Moanter19](https://github.com/Moanter19) | Phase 3 TLB, page-table walker, and address translation |
 
 ---
 
-## 5. Final Submission Guidelines
+## Acknowledgment
 
-* **Submission Platform:** Google Classroom
-* **Submission Rule:** **One submission per group** (only one team member submits on behalf of the group; all group members' names and student IDs must be clearly listed on the **cover page** of the PDF report).
-* **Deadline:** **Tuesday, December 22, 2026** — **No late submissions will be accepted.**
+Developed as a collaborative academic project for **EECG341 – Advanced Processor Architecture**, Cairo University, Faculty of Engineering.
 
-Each group must submit the following three items on Google Classroom:
-
-1. **One ZIP Folder Containing All Project Files (`Group<N>_rv32i.zip`):**
-   * Run `make clean` before zipping.
-   * Include all modified `rtl/`, `tb/` (including `phase0_basic.s` and all custom testbenches and `.s`/`.hex` test cases), `sw/`, and `Makefile`.
-2. **Final PDF Report (based on `docs/report_template.md`):**
-   * **Cover Page:** Group number, all team members' full names, student IDs, and individual contributions (plus the demo video link for reference).
-   * **Verification Documentation:** Detailed coverage of **all testbenches and test cases** built to verify Phases 0–3 (and Bonus if attempted), including CPI comparisons (Phase 2), cache/TLB hit-rate measurements (Phase 3), and waveform screenshots.
-   * **Explicit AI Usage Section in Every Phase:** Document the AI tools and prompts used, what was generated, and how your team verified, corrected, or rejected the output against Verilator waveforms and the RV32I specification.
-3. **Link to the Demo Video (~15 minutes):**
-   * Record a clear ~15-minute demo video (e.g., uploaded to Google Drive / YouTube unlisted with view access enabled) running your testbenches in Verilator and walking through `dump.vcd` waveforms verifying baseline execution, hazards, branch prediction & precise exceptions, and cache/TLB behavior.
-   * **Mandatory Participation:** **All group members must present and participate in the demo video**, clearly demonstrating their own individual contribution to the design and verification.
+**ISA:** RISC-V RV32I  
+**Architecture:** Five-stage in-order pipeline  
+**HDL:** SystemVerilog  
+**Simulation:** Verilator  
+**Waveform Analysis:** GTKWave
