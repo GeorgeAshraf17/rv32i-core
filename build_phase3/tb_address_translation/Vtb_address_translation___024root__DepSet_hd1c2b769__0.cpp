@@ -13,10 +13,6 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
     // Init
     IData/*31:0*/ tb_address_translation__DOT____Vrepeat0;
     tb_address_translation__DOT____Vrepeat0 = 0;
-    IData/*31:0*/ tb_address_translation__DOT__unnamedblk1__DOT__n;
-    tb_address_translation__DOT__unnamedblk1__DOT__n = 0;
-    IData/*31:0*/ tb_address_translation__DOT__unnamedblk4__DOT__n;
-    tb_address_translation__DOT__unnamedblk4__DOT__n = 0;
     IData/*19:0*/ __Vtask_tb_address_translation__DOT__map_page__6__v;
     __Vtask_tb_address_translation__DOT__map_page__6__v = 0;
     IData/*19:0*/ __Vtask_tb_address_translation__DOT__map_page__6__p;
@@ -1675,30 +1671,35 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       108);
+                                                       113);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       108);
+                                                       113);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       108);
+                                                       113);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       110);
+                                                       115);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__6__p = 0x456U;
     __Vtask_tb_address_translation__DOT__map_page__6__v = 0x123U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__6__v;
@@ -1707,7 +1708,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__7__p = 0xabcU;
@@ -1716,7 +1718,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__7__v;
@@ -1725,7 +1728,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__8__p = 1U;
@@ -1734,7 +1738,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__8__v;
@@ -1743,7 +1748,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__request__9__tag = 
@@ -1766,7 +1772,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__9__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__9__first_pa 
@@ -1909,7 +1916,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel1;
                 }
@@ -1949,7 +1957,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel1: ;
     }
@@ -1973,7 +1982,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__21__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__21__first_pa 
@@ -2116,7 +2126,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel2;
                 }
@@ -2156,7 +2167,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel2: ;
     }
@@ -2180,7 +2192,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__33__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__33__first_pa 
@@ -2323,7 +2336,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel3;
                 }
@@ -2363,7 +2377,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel3: ;
     }
@@ -2387,7 +2402,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__45__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__45__first_pa 
@@ -2530,7 +2546,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel4;
                 }
@@ -2570,7 +2587,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel4: ;
     }
@@ -2594,7 +2612,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__57__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__57__first_pa 
@@ -2737,7 +2756,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel5;
                 }
@@ -2777,7 +2797,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel5: ;
     }
@@ -2801,7 +2822,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__69__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__69__first_pa 
@@ -2944,7 +2966,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel6;
                 }
@@ -2984,7 +3007,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel6: ;
     }
@@ -3008,7 +3032,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__81__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__81__first_pa 
@@ -3151,7 +3176,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel7;
                 }
@@ -3191,7 +3217,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel7: ;
     }
@@ -3215,7 +3242,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__93__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__93__first_pa 
@@ -3358,7 +3386,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel8;
                 }
@@ -3398,7 +3427,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel8: ;
     }
@@ -3422,7 +3452,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__105__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__105__first_pa 
@@ -3565,7 +3596,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel9;
                 }
@@ -3605,7 +3637,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel9: ;
     }
@@ -3617,7 +3650,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -3627,7 +3661,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__118__v;
@@ -3636,14 +3671,16 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       131);
+                                                       136);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__request__119__tag = 
         std::string{"T6 after mapping"};
     __Vtask_tb_address_translation__DOT__request__119__ack_delay = 0U;
@@ -3664,7 +3701,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__119__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__119__first_pa 
@@ -3807,7 +3845,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel10;
                 }
@@ -3847,7 +3886,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel10: ;
     }
@@ -3871,7 +3911,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__131__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__131__first_pa 
@@ -4014,7 +4055,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel11;
                 }
@@ -4054,7 +4096,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel11: ;
     }
@@ -4078,7 +4121,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__143__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__143__first_pa 
@@ -4221,7 +4265,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel12;
                 }
@@ -4261,7 +4306,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel12: ;
     }
@@ -4285,7 +4331,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__155__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__155__first_pa 
@@ -4428,7 +4475,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel13;
                 }
@@ -4468,7 +4516,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel13: ;
     }
@@ -4492,7 +4541,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__167__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__167__first_pa 
@@ -4635,7 +4685,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel14;
                 }
@@ -4675,7 +4726,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel14: ;
     }
@@ -4699,7 +4751,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__179__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__179__first_pa 
@@ -4842,7 +4895,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel15;
                 }
@@ -4882,7 +4936,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel15: ;
     }
@@ -4894,7 +4949,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -4906,7 +4962,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -4915,25 +4972,29 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__194__p = 0x456U;
     __Vtask_tb_address_translation__DOT__map_page__194__v = 0x123U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__194__v;
@@ -4942,7 +5003,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__195__p = 0xabcU;
@@ -4951,7 +5013,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__195__v;
@@ -4960,7 +5023,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__196__p = 1U;
@@ -4969,7 +5033,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__196__v;
@@ -4978,14 +5043,16 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       244);
+                                                       249);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__request__197__tag = 
         std::string{"T8 miss, ack delayed 4"};
     __Vtask_tb_address_translation__DOT__request__197__ack_delay = 4U;
@@ -5006,7 +5073,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__197__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__197__first_pa 
@@ -5149,7 +5217,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel16;
                 }
@@ -5189,7 +5258,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel16: ;
     }
@@ -5213,7 +5283,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__209__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__209__first_pa 
@@ -5356,7 +5427,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel17;
                 }
@@ -5396,7 +5468,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel17: ;
     }
@@ -5420,7 +5493,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__221__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__221__first_pa 
@@ -5563,7 +5637,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel18;
                 }
@@ -5603,7 +5678,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel18: ;
     }
@@ -5615,7 +5691,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -5627,7 +5704,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -5636,25 +5714,29 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__236__p = 0x456U;
     __Vtask_tb_address_translation__DOT__map_page__236__v = 0x123U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__236__v;
@@ -5663,7 +5745,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__237__p = 0xabcU;
@@ -5672,7 +5755,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__237__v;
@@ -5681,7 +5765,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__238__p = 1U;
@@ -5690,7 +5775,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__238__v;
@@ -5699,15 +5785,17 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       244);
-    tb_address_translation__DOT__unnamedblk1__DOT__n = 0U;
+                                                       249);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
+    vlSelf->tb_address_translation__DOT__unnamedblk1__DOT__n = 0U;
     vlSelf->tb_address_translation__DOT__vaddr = 0x789defU;
     vlSelf->tb_address_translation__DOT__req_valid = 1U;
     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
@@ -5715,21 +5803,24 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       154);
+                                                       159);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__vaddr = 0x123111U;
     while (((~ (IData)(vlSelf->tb_address_translation__DOT__done)) 
-            & VL_GTS_III(32, 0x28U, tb_address_translation__DOT__unnamedblk1__DOT__n))) {
+            & VL_GTS_III(32, 0x28U, vlSelf->tb_address_translation__DOT__unnamedblk1__DOT__n))) {
         co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           156);
-        tb_address_translation__DOT__unnamedblk1__DOT__n 
-            = ((IData)(1U) + tb_address_translation__DOT__unnamedblk1__DOT__n);
+                                                           161);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        vlSelf->tb_address_translation__DOT__unnamedblk1__DOT__n 
+            = ((IData)(1U) + vlSelf->tb_address_translation__DOT__unnamedblk1__DOT__n);
     }
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_address_translation.sv", 
-                                       157);
+                                       162);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__check__239__msg = 
         std::string{"T9 saved VPN/offset used (not live vaddr)"};
     __Vtask_tb_address_translation__DOT__check__239__cond 
@@ -5747,7 +5838,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       160);
+                                                       165);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
     __Vtask_tb_address_translation__DOT__idle__240__n = 2U;
     vlSelf->tb_address_translation__DOT__req_valid = 0U;
@@ -5757,7 +5849,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -5769,7 +5862,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -5778,25 +5872,29 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__243__p = 0x456U;
     __Vtask_tb_address_translation__DOT__map_page__243__v = 0x123U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__243__v;
@@ -5805,7 +5903,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__244__p = 0xabcU;
@@ -5814,7 +5913,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__244__v;
@@ -5823,7 +5923,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__245__p = 1U;
@@ -5832,7 +5933,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__245__v;
@@ -5841,26 +5943,30 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       244);
+                                                       249);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__vaddr = 0x123abcU;
     vlSelf->tb_address_translation__DOT__req_valid = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       167);
+                                                       172);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       167);
+                                                       172);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__req_valid = 0U;
     vlSelf->tb_address_translation__DOT__aborting = 1U;
     __Vtask_tb_address_translation__DOT__idle__246__n = 0xeU;
@@ -5871,7 +5977,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -5907,7 +6014,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__248__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__248__first_pa 
@@ -6050,7 +6158,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel19;
                 }
@@ -6090,7 +6199,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel19: ;
     }
@@ -6102,7 +6212,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -6114,7 +6225,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -6123,25 +6235,29 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__263__p = 0x456U;
     __Vtask_tb_address_translation__DOT__map_page__263__v = 0x123U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__263__v;
@@ -6150,7 +6266,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__264__p = 0xabcU;
@@ -6159,7 +6276,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__264__v;
@@ -6168,7 +6286,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__265__p = 1U;
@@ -6177,7 +6296,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__265__v;
@@ -6186,21 +6306,24 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       244);
+                                                       249);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__266__p = 0x200U;
     __Vtask_tb_address_translation__DOT__map_page__266__v = 0x100U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__266__v;
@@ -6209,16 +6332,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk2__DOT__i = 1U;
     __Vtask_tb_address_translation__DOT__map_page__266__p = 0x201U;
     __Vtask_tb_address_translation__DOT__map_page__266__v = 0x101U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__266__v;
@@ -6227,16 +6353,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk2__DOT__i = 2U;
     __Vtask_tb_address_translation__DOT__map_page__266__p = 0x202U;
     __Vtask_tb_address_translation__DOT__map_page__266__v = 0x102U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__266__v;
@@ -6245,16 +6374,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk2__DOT__i = 3U;
     __Vtask_tb_address_translation__DOT__map_page__266__p = 0x203U;
     __Vtask_tb_address_translation__DOT__map_page__266__v = 0x103U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__266__v;
@@ -6263,16 +6395,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk2__DOT__i = 4U;
     __Vtask_tb_address_translation__DOT__map_page__266__p = 0x204U;
     __Vtask_tb_address_translation__DOT__map_page__266__v = 0x104U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__266__v;
@@ -6281,9 +6416,11 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk2__DOT__i = 5U;
     __Vtask_tb_address_translation__DOT__request__267__tag = 
         std::string{"T11 fill"};
     __Vtask_tb_address_translation__DOT__request__267__ack_delay = 0U;
@@ -6304,7 +6441,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__267__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__267__first_pa 
@@ -6447,7 +6585,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel20;
                 }
@@ -6487,10 +6626,12 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel20: ;
     }
+    vlSelf->tb_address_translation__DOT__unnamedblk3__DOT__i = 1U;
     __Vtask_tb_address_translation__DOT__request__267__tag = 
         std::string{"T11 fill"};
     __Vtask_tb_address_translation__DOT__request__267__ack_delay = 0U;
@@ -6511,7 +6652,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__267__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__267__first_pa 
@@ -6654,7 +6796,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel21;
                 }
@@ -6694,10 +6837,12 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel21: ;
     }
+    vlSelf->tb_address_translation__DOT__unnamedblk3__DOT__i = 2U;
     __Vtask_tb_address_translation__DOT__request__267__tag = 
         std::string{"T11 fill"};
     __Vtask_tb_address_translation__DOT__request__267__ack_delay = 0U;
@@ -6718,7 +6863,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__267__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__267__first_pa 
@@ -6861,7 +7007,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel22;
                 }
@@ -6901,10 +7048,12 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel22: ;
     }
+    vlSelf->tb_address_translation__DOT__unnamedblk3__DOT__i = 3U;
     __Vtask_tb_address_translation__DOT__request__267__tag = 
         std::string{"T11 fill"};
     __Vtask_tb_address_translation__DOT__request__267__ack_delay = 0U;
@@ -6925,7 +7074,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__267__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__267__first_pa 
@@ -7068,7 +7218,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel23;
                 }
@@ -7108,10 +7259,12 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel23: ;
     }
+    vlSelf->tb_address_translation__DOT__unnamedblk3__DOT__i = 4U;
     __Vtask_tb_address_translation__DOT__request__267__tag = 
         std::string{"T11 fill"};
     __Vtask_tb_address_translation__DOT__request__267__ack_delay = 0U;
@@ -7132,7 +7285,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__267__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__267__first_pa 
@@ -7275,7 +7429,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel24;
                 }
@@ -7315,10 +7470,12 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel24: ;
     }
+    vlSelf->tb_address_translation__DOT__unnamedblk3__DOT__i = 5U;
     __Vtask_tb_address_translation__DOT__request__279__tag = 
         std::string{"T11 page1 still cached"};
     __Vtask_tb_address_translation__DOT__request__279__ack_delay = 0U;
@@ -7339,7 +7496,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__279__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__279__first_pa 
@@ -7482,7 +7640,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel25;
                 }
@@ -7522,7 +7681,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel25: ;
     }
@@ -7546,7 +7706,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__291__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__291__first_pa 
@@ -7689,7 +7850,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel26;
                 }
@@ -7729,7 +7891,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel26: ;
     }
@@ -7741,7 +7904,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -7765,7 +7929,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__304__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__304__first_pa 
@@ -7908,7 +8073,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel27;
                 }
@@ -7948,7 +8114,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel27: ;
     }
@@ -7958,7 +8125,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__316__v;
@@ -7967,7 +8135,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__request__317__tag = 
@@ -7990,7 +8159,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__317__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__317__first_pa 
@@ -8133,7 +8303,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel28;
                 }
@@ -8173,7 +8344,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel28: ;
     }
@@ -8182,7 +8354,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       52);
+                                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__unmap_page__329__v;
@@ -8190,7 +8363,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       54);
+                                                       59);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     __Vtask_tb_address_translation__DOT__request__330__tag = 
         std::string{"T12 unmap -> page fault, not stale hit"};
@@ -8212,7 +8386,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__330__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__330__first_pa 
@@ -8355,7 +8530,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel29;
                 }
@@ -8395,7 +8571,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel29: ;
     }
@@ -8419,7 +8596,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__342__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__342__first_pa 
@@ -8562,7 +8740,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel30;
                 }
@@ -8602,7 +8781,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel30: ;
     }
@@ -8610,13 +8790,15 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       192);
+                                                       197);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__tlb_flush = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       192);
+                                                       197);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__tlb_flush = 0U;
     __Vtask_tb_address_translation__DOT__request__354__tag = 
         std::string{"T12 tlb_flush -> walk again"};
@@ -8638,7 +8820,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__354__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__354__first_pa 
@@ -8781,7 +8964,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel31;
                 }
@@ -8821,7 +9005,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel31: ;
     }
@@ -8833,7 +9018,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -8845,7 +9031,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -8854,25 +9041,29 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       240);
+                                                       245);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__map_page__369__p = 0x456U;
     __Vtask_tb_address_translation__DOT__map_page__369__v = 0x123U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__369__v;
@@ -8881,7 +9072,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__370__p = 0xabcU;
@@ -8890,7 +9082,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__370__v;
@@ -8899,7 +9092,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     __Vtask_tb_address_translation__DOT__map_page__371__p = 1U;
@@ -8908,7 +9102,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__371__v;
@@ -8917,21 +9112,24 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       244);
+                                                       249);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__vaddr = 0x789000U;
     vlSelf->tb_address_translation__DOT__req_valid = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       199);
+                                                       204);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = 0x789U;
@@ -8940,7 +9138,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       201);
+                                                       206);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     __Vtask_tb_address_translation__DOT__check__372__msg = 
         std::string{"T13 map_busy_err pulses"};
@@ -8952,20 +9151,22 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
         VL_WRITEF("FAIL: %@ (t=%0t)\n",-1,&(__Vtask_tb_address_translation__DOT__check__372__msg),
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
-    tb_address_translation__DOT__unnamedblk4__DOT__n = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk4__DOT__n = 0U;
     while (((~ (IData)(vlSelf->tb_address_translation__DOT__done)) 
-            & VL_GTS_III(32, 0x28U, tb_address_translation__DOT__unnamedblk4__DOT__n))) {
+            & VL_GTS_III(32, 0x28U, vlSelf->tb_address_translation__DOT__unnamedblk4__DOT__n))) {
         co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           206);
-        tb_address_translation__DOT__unnamedblk4__DOT__n 
-            = ((IData)(1U) + tb_address_translation__DOT__unnamedblk4__DOT__n);
+                                                           211);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        vlSelf->tb_address_translation__DOT__unnamedblk4__DOT__n 
+            = ((IData)(1U) + vlSelf->tb_address_translation__DOT__unnamedblk4__DOT__n);
     }
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_address_translation.sv", 
-                                       207);
+                                       212);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__check__373__msg = 
         std::string{"T13 walk keeps original mapping"};
     __Vtask_tb_address_translation__DOT__check__373__cond 
@@ -8982,7 +9183,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       209);
+                                                       214);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
     __Vtask_tb_address_translation__DOT__idle__374__n = 2U;
     vlSelf->tb_address_translation__DOT__req_valid = 0U;
@@ -8992,7 +9194,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -9002,7 +9205,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9011,16 +9215,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 1U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa01U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x901U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9029,16 +9236,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 2U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa02U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x902U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9047,16 +9257,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 3U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa03U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x903U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9065,16 +9278,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 4U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa04U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x904U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9083,16 +9299,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 5U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa05U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x905U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9101,16 +9320,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 6U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa06U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x906U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9119,16 +9341,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 7U;
     __Vtask_tb_address_translation__DOT__map_page__375__p = 0xa07U;
     __Vtask_tb_address_translation__DOT__map_page__375__v = 0x907U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__375__v;
@@ -9137,16 +9362,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
+    vlSelf->tb_address_translation__DOT__unnamedblk5__DOT__i = 8U;
     __Vtask_tb_address_translation__DOT__map_page__376__p = 1U;
     __Vtask_tb_address_translation__DOT__map_page__376__v = 0xbeeefU;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       46);
+                                                       51);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = __Vtask_tb_address_translation__DOT__map_page__376__v;
@@ -9155,14 +9383,16 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       48);
+                                                       53);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     vlSelf->tb_address_translation__DOT__map_valid = 0U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       218);
+                                                       223);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__check__377__msg = 
         std::string{"T14 pt_full"};
     __Vtask_tb_address_translation__DOT__check__377__cond 
@@ -9177,7 +9407,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       221);
+                                                       226);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 1U;
     vlSelf->tb_address_translation__DOT__map_valid = 1U;
     vlSelf->tb_address_translation__DOT__map_vpn = 0xcafe0U;
@@ -9186,7 +9417,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       222);
+                                                       227);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__map_we = 0U;
     __Vtask_tb_address_translation__DOT__check__378__msg = 
         std::string{"T14 map_full_err visible at top level"};
@@ -9218,7 +9450,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__379__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__379__first_pa 
@@ -9361,7 +9594,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel32;
                 }
@@ -9401,7 +9635,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel32: ;
     }
@@ -9413,7 +9648,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                            nullptr, 
                                                            "@(negedge tb_address_translation.clk)", 
                                                            "tb/tb_address_translation.sv", 
-                                                           60);
+                                                           65);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         tb_address_translation__DOT____Vrepeat0 = (tb_address_translation__DOT____Vrepeat0 
                                                    - (IData)(1U));
     }
@@ -9422,13 +9658,15 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       228);
+                                                       233);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_address_translation__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_hc53216e3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_address_translation.clk)", 
                                                        "tb/tb_address_translation.sv", 
-                                                       228);
+                                                       233);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_address_translation__DOT__check__392__msg = 
         std::string{"T15 reset"};
     __Vtask_tb_address_translation__DOT__check__392__cond 
@@ -9461,7 +9699,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_address_translation.sv", 
-                                               73);
+                                               78);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (vlSelf->tb_address_translation__DOT__done) {
                 if ((0U == __Vtask_tb_address_translation__DOT__request__393__dcnt)) {
                     __Vtask_tb_address_translation__DOT__request__393__first_pa 
@@ -9604,7 +9843,8 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                        nullptr, 
                                                                        "@(negedge tb_address_translation.clk)", 
                                                                        "tb/tb_address_translation.sv", 
-                                                                       93);
+                                                                       98);
+                    vlSelf->__Vm_traceActivity[2U] = 1U;
                     vlSelf->tb_address_translation__DOT__resp_ack = 0U;
                     goto __Vlabel33;
                 }
@@ -9644,17 +9884,19 @@ VL_INLINE_OPT VlCoroutine Vtb_address_translation___024root___eval_initial__TOP_
                                                                nullptr, 
                                                                "@(negedge tb_address_translation.clk)", 
                                                                "tb/tb_address_translation.sv", 
-                                                               103);
+                                                               108);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
         }
         __Vlabel33: ;
     }
     if (VL_LIKELY((0U == vlSelf->tb_address_translation__DOT__errors))) {
         VL_WRITEF("PASS: tb_address_translation - all address translation tests passed\n");
     } else {
-        VL_WRITEF("[%0t] %%Fatal: tb_address_translation.sv:233: Assertion failed in %Ntb_address_translation: FAIL: tb_address_translation - %0d error(s)\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_address_translation.sv:238: Assertion failed in %Ntb_address_translation: FAIL: tb_address_translation - %0d error(s)\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,vlSelf->tb_address_translation__DOT__errors);
-        VL_STOP_MT("tb/tb_address_translation.sv", 233, "");
+        VL_STOP_MT("tb/tb_address_translation.sv", 238, "");
     }
-    VL_FINISH_MT("tb/tb_address_translation.sv", 234, "");
+    VL_FINISH_MT("tb/tb_address_translation.sv", 239, "");
+    vlSelf->__Vm_traceActivity[2U] = 1U;
 }

@@ -4,6 +4,11 @@
 // TLB has 4 entries and the page table 8, so TLB replacement is reachable.
 module tb_address_translation;
 
+    initial begin
+    $dumpfile("waves/phase3_address_translation.vcd");
+    $dumpvars(0, tb_address_translation);
+    end
+    
     localparam int PAGE_BITS = 12;
 
     logic clk = 0, rst_n = 0;

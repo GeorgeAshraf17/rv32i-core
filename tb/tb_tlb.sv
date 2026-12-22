@@ -3,6 +3,11 @@
 // Directed + randomized (reference-model) tests for rtl/tlb.sv
 module tb_tlb;
 
+    initial begin
+    $dumpfile("waves/phase3_tlb.vcd");
+    $dumpvars(0, tb_tlb);
+    end
+    
     localparam int ENTRIES   = 8;
     localparam int PAGE_BITS = 12;
 

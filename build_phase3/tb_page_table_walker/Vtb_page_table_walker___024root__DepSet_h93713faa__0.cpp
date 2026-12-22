@@ -5,6 +5,7 @@
 #include "Vtb_page_table_walker__pch.h"
 #include "Vtb_page_table_walker___024root.h"
 
+VL_ATTR_COLD void Vtb_page_table_walker___024root___eval_initial__TOP(Vtb_page_table_walker___024root* vlSelf);
 VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__0(Vtb_page_table_walker___024root* vlSelf);
 VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__1(Vtb_page_table_walker___024root* vlSelf);
 VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__2(Vtb_page_table_walker___024root* vlSelf);
@@ -14,6 +15,8 @@ void Vtb_page_table_walker___024root___eval_initial(Vtb_page_table_walker___024r
     Vtb_page_table_walker__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_page_table_walker___024root___eval_initial\n"); );
     // Body
+    Vtb_page_table_walker___024root___eval_initial__TOP(vlSelf);
+    vlSelf->__Vm_traceActivity[1U] = 1U;
     Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__0(vlSelf);
     Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__1(vlSelf);
     Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__2(vlSelf);
@@ -32,7 +35,7 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
         co_await vlSelf->__VdlySched.delay(0x1388ULL, 
                                            nullptr, 
                                            "tb/tb_page_table_walker.sv", 
-                                           20);
+                                           25);
         vlSelf->__Vdlyvval__tb_page_table_walker__DOT__clk__v0 
             = (1U & (~ (IData)(vlSelf->tb_page_table_walker__DOT__clk)));
         vlSelf->__Vdlyvset__tb_page_table_walker__DOT__clk__v0 = 1U;
@@ -155,6 +158,9 @@ VL_INLINE_OPT void Vtb_page_table_walker___024root___nba_sequent__TOP__0(Vtb_pag
     __Vdlyvset__tb_page_table_walker__DOT__dut__DOT__valid_table__v1 = 0U;
     __Vdlyvset__tb_page_table_walker__DOT__dut__DOT__vpn_table__v0 = 0U;
     __Vdlyvset__tb_page_table_walker__DOT__dut__DOT__vpn_table__v1 = 0U;
+    if ((1U & (~ (IData)(vlSelf->tb_page_table_walker__DOT__rst_n)))) {
+        vlSelf->tb_page_table_walker__DOT__dut__DOT__unnamedblk2__DOT__i = 8U;
+    }
     if (vlSelf->tb_page_table_walker__DOT__rst_n) {
         vlSelf->tb_page_table_walker__DOT__done = 0U;
         vlSelf->tb_page_table_walker__DOT__map_full_err = 0U;
@@ -373,6 +379,7 @@ void Vtb_page_table_walker___024root___eval_nba(Vtb_page_table_walker___024root*
     // Body
     if ((1ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_page_table_walker___024root___nba_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[3U] = 1U;
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_page_table_walker___024root___nba_sequent__TOP__1(vlSelf);

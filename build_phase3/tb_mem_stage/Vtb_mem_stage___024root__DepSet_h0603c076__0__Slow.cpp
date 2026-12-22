@@ -6,6 +6,31 @@
 #include "Vtb_mem_stage__Syms.h"
 #include "Vtb_mem_stage___024root.h"
 
+VL_ATTR_COLD void Vtb_mem_stage___024root___eval_initial__TOP(Vtb_mem_stage___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_mem_stage__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_mem_stage___024root___eval_initial__TOP\n"); );
+    // Init
+    VlWide<7>/*223:0*/ __Vtemp_1;
+    // Body
+    __Vtemp_1[0U] = 0x2e766364U;
+    __Vtemp_1[1U] = 0x74616765U;
+    __Vtemp_1[2U] = 0x656d5f73U;
+    __Vtemp_1[3U] = 0x65335f6dU;
+    __Vtemp_1[4U] = 0x70686173U;
+    __Vtemp_1[5U] = 0x7665732fU;
+    __Vtemp_1[6U] = 0x7761U;
+    vlSymsp->_vm_contextp__->dumpfile(VL_CVT_PACK_STR_NW(7, __Vtemp_1));
+    vlSymsp->_traceDumpOpen();
+    vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__unnamedblk1__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x4000U, vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__unnamedblk1__DOT__i)) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__mem[(0x3fffU 
+                                                                                & vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__unnamedblk1__DOT__i)] = 0U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__unnamedblk1__DOT__i 
+            = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__unnamedblk1__DOT__i);
+    }
+}
+
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vtb_mem_stage___024root___dump_triggers__stl(Vtb_mem_stage___024root* vlSelf);
 #endif  // VL_DEBUG
@@ -27,15 +52,6 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
     if (false && vlSelf) {}  // Prevent unused
     Vtb_mem_stage__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_mem_stage___024root___stl_sequent__TOP__0\n"); );
-    // Init
-    CData/*0:0*/ tb_mem_stage__DOT__dut__DOT__tlb_hit;
-    tb_mem_stage__DOT__dut__DOT__tlb_hit = 0;
-    IData/*19:0*/ tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn;
-    tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn = 0;
-    CData/*0:0*/ tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found;
-    tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 0;
-    IData/*24:0*/ tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag;
-    tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag = 0;
     // Body
     if ((1U & (~ VL_ONEHOT0_I((((1U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__size_q)) 
                                 << 1U) | (0U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__size_q))))))) {
@@ -164,11 +180,41 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
             vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx = 6U;
         }
     }
+    vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 1U;
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [0U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [1U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [2U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [3U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [4U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [5U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [6U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
     if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
                [7U]))) {
         if ((0xffffffffU == vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx)) {
             vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx = 7U;
         }
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
     }
     vlSelf->tb_mem_stage__DOT__dut__DOT__backing_req_we = 0U;
     vlSelf->tb_mem_stage__DOT__phys_req_we = (1U & 
@@ -468,77 +514,77 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
             = vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__addr_q;
         vlSelf->tb_mem_stage__DOT__dut__DOT__backing_req_valid = 1U;
     }
-    tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 0U;
-    tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn = 0U;
+    vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 0U;
+    vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn = 0U;
     if ((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
          [0U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                  [0U] == (vlSelf->tb_mem_stage__DOT__alu_result 
                           >> 0xcU)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [0U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [1U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [1U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [1U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [2U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [2U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [2U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [3U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [3U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [3U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [4U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [4U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [4U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [5U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [5U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [5U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [6U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [6U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [6U];
     }
     if (((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array
           [7U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array
                   [7U] == (vlSelf->tb_mem_stage__DOT__alu_result 
-                           >> 0xcU))) & (~ (IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
-        tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+                           >> 0xcU))) & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array
             [7U];
     }
@@ -549,21 +595,24 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
         = ((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__backing_req_valid) 
            & ((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__active) 
               & (0U == vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__count)));
-    tb_mem_stage__DOT__dut__DOT__tlb_hit = ((IData)(tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found) 
-                                            & ((0U 
-                                                == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
-                                               & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req)));
+    vlSelf->tb_mem_stage__DOT__dut__DOT__tlb_hit = 
+        ((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found) 
+         & ((0U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
+            & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req)));
     vlSelf->tb_mem_stage__DOT__dut__DOT__walk_start 
         = (((0U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
             & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req)) 
-           & (~ (IData)(tb_mem_stage__DOT__dut__DOT__tlb_hit)));
+           & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__tlb_hit)));
+    vlSelf->tb_mem_stage__DOT__dut__DOT__translation_busy 
+        = ((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__walk_start) 
+           | (1U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)));
     vlSelf->tb_mem_stage__DOT__dut__DOT__physical_addr = 0U;
     if ((((0U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
           & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req)) 
-         & (IData)(tb_mem_stage__DOT__dut__DOT__tlb_hit))) {
+         & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__tlb_hit))) {
         vlSelf->tb_mem_stage__DOT__dut__DOT__physical_addr 
-            = ((IData)(tb_mem_stage__DOT__dut__DOT__tlb_hit)
-                ? ((tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
+            = ((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__tlb_hit)
+                ? ((vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__lookup_ppn 
                     << 0xcU) | (0xfffU & vlSelf->tb_mem_stage__DOT__alu_result))
                 : 0U);
     } else if ((((2U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
@@ -577,7 +626,7 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
                                                    (((0U 
                                                       == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
                                                      & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req)) 
-                                                    & (IData)(tb_mem_stage__DOT__dut__DOT__tlb_hit)) 
+                                                    & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__tlb_hit)) 
                                                    | ((2U 
                                                        == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 
                                                       & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req)));
@@ -609,16 +658,18 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
          & (IData)(vlSelf->tb_mem_stage__DOT__translation_done));
     if (((0U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state)) 
          & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT____Vcellinp__g_cached__DOT__dcache_inst__req_valid))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__cache_access = 1U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set 
             = (7U & (vlSelf->tb_mem_stage__DOT__dut__DOT__physical_addr 
                      >> 4U));
-        tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag 
+        vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag 
             = (0x1ffffffU & (vlSelf->tb_mem_stage__DOT__dut__DOT__physical_addr 
                              >> 7U));
     } else {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__cache_access = 0U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set 
             = (7U & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__set_q));
-        tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag 
+        vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag 
             = (0x1ffffffU & vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__tag_q);
     }
     vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit = 0U;
@@ -627,7 +678,7 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
          [vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set]
          [0U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__tags
                  [vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set]
-                 [0U] == tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag))) {
+                 [0U] == vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag))) {
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit = 1U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit_way = 0U;
     }
@@ -635,7 +686,7 @@ VL_ATTR_COLD void Vtb_mem_stage___024root___stl_sequent__TOP__0(Vtb_mem_stage___
          [vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set]
          [1U] & (vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__tags
                  [vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_set]
-                 [1U] == tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag))) {
+                 [1U] == vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lookup_tag))) {
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit = 1U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit_way = 1U;
     }

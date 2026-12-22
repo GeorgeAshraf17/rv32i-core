@@ -11,10 +11,6 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
     Vtb_tlb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_tlb___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
-    IData/*31:0*/ tb_tlb__DOT__unnamedblk13__DOT__n;
-    tb_tlb__DOT__unnamedblk13__DOT__n = 0;
-    IData/*31:0*/ tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k;
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k = 0;
     IData/*19:0*/ __Vtask_tb_tlb__DOT__expect_miss__0__v;
     __Vtask_tb_tlb__DOT__expect_miss__0__v = 0;
     std::string __Vtask_tb_tlb__DOT__expect_miss__0__tag;
@@ -884,12 +880,14 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       86);
+                                                       91);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_h592ab741__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       86);
+                                                       91);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__rst_n = 1U;
     __Vtask_tb_tlb__DOT__expect_miss__0__tag = std::string{"T1 empty TLB"};
     __Vtask_tb_tlb__DOT__expect_miss__0__v = 0x12345U;
@@ -898,7 +896,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__1__msg = VL_CVT_PACK_STR_NN(
                                                             VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__0__tag, 
                                                                            std::string{": expected miss"}));
@@ -920,6 +919,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk2__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__expect_miss__0__tag = std::string{"T1 empty TLB"};
     __Vtask_tb_tlb__DOT__expect_miss__0__v = 0x12346U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -927,7 +927,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__1__msg = VL_CVT_PACK_STR_NN(
                                                             VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__0__tag, 
                                                                            std::string{": expected miss"}));
@@ -949,6 +950,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk2__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__expect_miss__0__tag = std::string{"T1 empty TLB"};
     __Vtask_tb_tlb__DOT__expect_miss__0__v = 0x12347U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -956,7 +958,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__1__msg = VL_CVT_PACK_STR_NN(
                                                             VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__0__tag, 
                                                                            std::string{": expected miss"}));
@@ -978,6 +981,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk2__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__expect_miss__0__tag = std::string{"T1 empty TLB"};
     __Vtask_tb_tlb__DOT__expect_miss__0__v = 0x12348U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -985,7 +989,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__1__msg = VL_CVT_PACK_STR_NN(
                                                             VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__0__tag, 
                                                                            std::string{": expected miss"}));
@@ -1007,6 +1012,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk2__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__3__p = 0xabcdeU;
     __Vtask_tb_tlb__DOT__refill__3__v = 0x12345U;
     __Vtask_tb_tlb__DOT__cycle__4__fl = 0U;
@@ -1019,7 +1025,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__4__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__4__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__4__rp;
@@ -1030,7 +1037,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -1042,7 +1050,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__6__msg = VL_CVT_PACK_STR_NN(
                                                             VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__5__tag, 
                                                                            std::string{": expected hit"}));
@@ -1074,7 +1083,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__9__msg = VL_CVT_PACK_STR_NN(
                                                             VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__8__tag, 
                                                                            std::string{": expected miss"}));
@@ -1100,7 +1110,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
     vlSelf->tb_tlb__DOT__vaddr = 0x12345000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       95);
+                                       100);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__11__msg = std::string{"T2 lookup_valid=0 must not hit"};
     __Vtask_tb_tlb__DOT__check__11__cond = (1U & (~ (IData)(vlSelf->tb_tlb__DOT__tlb_hit)));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__11__cond))))) {
@@ -1119,7 +1130,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__13__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__13__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__13__rp;
@@ -1130,7 +1142,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -1146,7 +1159,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1157,10 +1171,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x901U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x101U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1173,7 +1189,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1184,10 +1201,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x902U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x102U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1200,7 +1219,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1211,10 +1231,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x903U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x103U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1227,7 +1249,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1238,10 +1261,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x904U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x104U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1254,7 +1279,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1265,10 +1291,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x905U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x105U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1281,7 +1309,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1292,10 +1321,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x906U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x106U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1308,7 +1339,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1319,10 +1351,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__refill__14__p = 0x907U;
     __Vtask_tb_tlb__DOT__refill__14__v = 0x107U;
     __Vtask_tb_tlb__DOT__cycle__15__fl = 0U;
@@ -1335,7 +1369,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__15__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__15__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__15__rp;
@@ -1346,10 +1381,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk3__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x900U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x100U;
@@ -1358,7 +1395,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1383,6 +1421,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x901U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x101U;
@@ -1391,7 +1430,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1416,6 +1456,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x902U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x102U;
@@ -1424,7 +1465,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1449,6 +1491,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x903U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x103U;
@@ -1457,7 +1500,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1482,6 +1526,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x904U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x104U;
@@ -1490,7 +1535,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1515,6 +1561,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x905U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x105U;
@@ -1523,7 +1570,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1548,6 +1596,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x906U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x106U;
@@ -1556,7 +1605,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1581,6 +1631,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__expect_hit__16__tag = std::string{"T3 all entries"};
     __Vtask_tb_tlb__DOT__expect_hit__16__p = 0x907U;
     __Vtask_tb_tlb__DOT__expect_hit__16__v = 0x107U;
@@ -1589,7 +1640,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__17__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__16__tag, 
                                                                             std::string{": expected hit"}));
@@ -1614,6 +1666,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk4__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__expect_miss__19__tag = std::string{"T3 VPN just outside"};
     __Vtask_tb_tlb__DOT__expect_miss__19__v = 0x108U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -1621,7 +1674,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__20__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__19__tag, 
                                                                             std::string{": expected miss"}));
@@ -1653,7 +1707,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__23__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__23__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__23__rp;
@@ -1664,7 +1719,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -1680,7 +1736,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__25__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__25__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__25__rp;
@@ -1691,7 +1748,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -1707,7 +1765,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__27__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__27__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__27__rp;
@@ -1718,7 +1777,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -1734,7 +1794,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__29__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__29__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__29__rp;
@@ -1745,7 +1806,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -1757,7 +1819,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__31__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__30__tag, 
                                                                             std::string{": expected hit"}));
@@ -1794,7 +1857,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1805,10 +1869,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__refill__33__p = 0x302U;
     __Vtask_tb_tlb__DOT__refill__33__v = 0x202U;
     __Vtask_tb_tlb__DOT__cycle__34__fl = 0U;
@@ -1821,7 +1887,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1832,10 +1899,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__refill__33__p = 0x303U;
     __Vtask_tb_tlb__DOT__refill__33__v = 0x203U;
     __Vtask_tb_tlb__DOT__cycle__34__fl = 0U;
@@ -1848,7 +1917,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1859,10 +1929,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__33__p = 0x304U;
     __Vtask_tb_tlb__DOT__refill__33__v = 0x204U;
     __Vtask_tb_tlb__DOT__cycle__34__fl = 0U;
@@ -1875,7 +1947,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1886,10 +1959,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__refill__33__p = 0x305U;
     __Vtask_tb_tlb__DOT__refill__33__v = 0x205U;
     __Vtask_tb_tlb__DOT__cycle__34__fl = 0U;
@@ -1902,7 +1977,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1913,10 +1989,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__refill__33__p = 0x306U;
     __Vtask_tb_tlb__DOT__refill__33__v = 0x206U;
     __Vtask_tb_tlb__DOT__cycle__34__fl = 0U;
@@ -1929,7 +2007,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1940,10 +2019,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__refill__33__p = 0x307U;
     __Vtask_tb_tlb__DOT__refill__33__v = 0x207U;
     __Vtask_tb_tlb__DOT__cycle__34__fl = 0U;
@@ -1956,7 +2037,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__34__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__34__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__34__rp;
@@ -1967,10 +2049,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk5__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 3U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x200U;
@@ -1979,7 +2063,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2004,6 +2089,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x301U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x201U;
@@ -2012,7 +2098,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2037,6 +2124,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x302U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x202U;
@@ -2045,7 +2133,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2070,6 +2159,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x303U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x203U;
@@ -2078,7 +2168,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2103,6 +2194,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x304U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x204U;
@@ -2111,7 +2203,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2136,6 +2229,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x305U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x205U;
@@ -2144,7 +2238,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2169,6 +2264,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x306U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x206U;
@@ -2177,7 +2273,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2202,6 +2299,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__expect_hit__35__tag = std::string{"T4 no duplicate used a slot"};
     __Vtask_tb_tlb__DOT__expect_hit__35__p = 0x307U;
     __Vtask_tb_tlb__DOT__expect_hit__35__v = 0x207U;
@@ -2210,7 +2308,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__36__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__35__tag, 
                                                                             std::string{": expected hit"}));
@@ -2235,6 +2334,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk6__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__refill__38__p = 0x308U;
     __Vtask_tb_tlb__DOT__refill__38__v = 0x208U;
     __Vtask_tb_tlb__DOT__cycle__39__fl = 0U;
@@ -2247,7 +2347,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__39__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__39__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__39__rp;
@@ -2258,7 +2359,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2269,7 +2371,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__41__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__40__tag, 
                                                                             std::string{": expected miss"}));
@@ -2299,7 +2402,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__44__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__43__tag, 
                                                                             std::string{": expected hit"}));
@@ -2336,7 +2440,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__47__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__47__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__47__rp;
@@ -2347,7 +2452,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2363,7 +2469,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__49__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__49__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__49__rp;
@@ -2374,7 +2481,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2385,7 +2493,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__51__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__50__tag, 
                                                                             std::string{": expected miss"}));
@@ -2414,7 +2523,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__54__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__53__tag, 
                                                                             std::string{": expected miss"}));
@@ -2444,7 +2554,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__57__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__56__tag, 
                                                                             std::string{": expected hit"}));
@@ -2477,7 +2588,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__60__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__59__tag, 
                                                                             std::string{": expected hit"}));
@@ -2513,7 +2625,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__63__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__63__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__63__rp;
@@ -2524,7 +2637,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2535,7 +2649,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__65__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__64__tag, 
                                                                             std::string{": expected miss"}));
@@ -2565,7 +2680,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__68__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__67__tag, 
                                                                             std::string{": expected hit"}));
@@ -2598,7 +2714,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__71__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__70__tag, 
                                                                             std::string{": expected hit"}));
@@ -2634,7 +2751,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__74__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__74__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__74__rp;
@@ -2645,7 +2763,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2657,7 +2776,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__76__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__75__tag, 
                                                                             std::string{": expected hit"}));
@@ -2692,7 +2812,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__79__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__79__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__79__rp;
@@ -2703,7 +2824,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2719,7 +2841,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2730,10 +2853,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x502U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x402U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2746,7 +2871,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2757,10 +2883,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x503U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x403U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2773,7 +2901,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2784,10 +2913,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x504U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x404U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2800,7 +2931,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2811,10 +2943,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x505U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x405U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2827,7 +2961,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2838,10 +2973,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x506U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x406U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2854,7 +2991,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2865,10 +3003,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x507U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x407U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2881,7 +3021,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2892,10 +3033,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__refill__80__p = 0x508U;
     __Vtask_tb_tlb__DOT__refill__80__v = 0x408U;
     __Vtask_tb_tlb__DOT__cycle__81__fl = 0U;
@@ -2908,7 +3051,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__81__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__81__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__81__rp;
@@ -2919,10 +3063,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk7__DOT__i = 9U;
     __Vtask_tb_tlb__DOT__invalidate__82__v = 0x404U;
     __Vtask_tb_tlb__DOT__cycle__83__fl = 0U;
     __Vtask_tb_tlb__DOT__cycle__83__ivpn = __Vtask_tb_tlb__DOT__invalidate__82__v;
@@ -2934,7 +3080,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__83__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__83__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__83__rp;
@@ -2945,7 +3092,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2961,7 +3109,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__85__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__85__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__85__rp;
@@ -2972,7 +3121,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -2984,7 +3134,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3009,6 +3160,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__expect_hit__86__tag = std::string{"T7 nothing evicted"};
     __Vtask_tb_tlb__DOT__expect_hit__86__p = 0x502U;
     __Vtask_tb_tlb__DOT__expect_hit__86__v = 0x402U;
@@ -3017,7 +3169,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3042,6 +3195,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__expect_hit__86__tag = std::string{"T7 nothing evicted"};
     __Vtask_tb_tlb__DOT__expect_hit__86__p = 0x503U;
     __Vtask_tb_tlb__DOT__expect_hit__86__v = 0x403U;
@@ -3050,7 +3204,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3075,6 +3230,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 4U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__expect_hit__86__tag = std::string{"T7 nothing evicted"};
     __Vtask_tb_tlb__DOT__expect_hit__86__p = 0x505U;
     __Vtask_tb_tlb__DOT__expect_hit__86__v = 0x405U;
@@ -3083,7 +3240,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3108,6 +3266,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__expect_hit__86__tag = std::string{"T7 nothing evicted"};
     __Vtask_tb_tlb__DOT__expect_hit__86__p = 0x506U;
     __Vtask_tb_tlb__DOT__expect_hit__86__v = 0x406U;
@@ -3116,7 +3275,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3141,6 +3301,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__expect_hit__86__tag = std::string{"T7 nothing evicted"};
     __Vtask_tb_tlb__DOT__expect_hit__86__p = 0x507U;
     __Vtask_tb_tlb__DOT__expect_hit__86__v = 0x407U;
@@ -3149,7 +3310,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3174,6 +3336,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__expect_hit__86__tag = std::string{"T7 nothing evicted"};
     __Vtask_tb_tlb__DOT__expect_hit__86__p = 0x508U;
     __Vtask_tb_tlb__DOT__expect_hit__86__v = 0x408U;
@@ -3182,7 +3345,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__87__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__86__tag, 
                                                                             std::string{": expected hit"}));
@@ -3207,6 +3371,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk8__DOT__i = 9U;
     __Vtask_tb_tlb__DOT__expect_hit__89__tag = std::string{"T7 new"};
     __Vtask_tb_tlb__DOT__expect_hit__89__p = 0x509U;
     __Vtask_tb_tlb__DOT__expect_hit__89__v = 0x409U;
@@ -3215,7 +3380,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__90__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__89__tag, 
                                                                             std::string{": expected hit"}));
@@ -3252,7 +3418,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__93__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__93__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__93__rp;
@@ -3263,7 +3430,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -3274,7 +3442,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__95__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__94__tag, 
                                                                             std::string{": expected miss"}));
@@ -3304,7 +3473,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__98__msg = VL_CVT_PACK_STR_NN(
                                                              VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__97__tag, 
                                                                             std::string{": expected hit"}));
@@ -3341,7 +3511,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__101__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__101__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__101__rp;
@@ -3352,7 +3523,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -3363,7 +3535,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__103__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__102__tag, 
                                                                              std::string{": expected miss"}));
@@ -3395,7 +3568,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__106__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__106__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__106__rp;
@@ -3406,7 +3580,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -3417,7 +3592,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3439,6 +3615,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x402U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3446,7 +3623,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3468,6 +3646,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x403U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3475,7 +3654,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3497,6 +3677,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x404U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3504,7 +3685,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3526,6 +3708,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x405U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3533,7 +3716,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3555,6 +3739,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x406U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3562,7 +3747,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3584,6 +3770,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x407U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3591,7 +3778,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3613,6 +3801,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__expect_miss__107__tag = std::string{"T8 after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__107__v = 0x408U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3620,7 +3809,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__108__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__107__tag, 
                                                                              std::string{": expected miss"}));
@@ -3642,6 +3832,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk9__DOT__i = 9U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x700U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x600U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3654,7 +3845,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3665,10 +3857,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x701U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x601U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3681,7 +3875,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3692,10 +3887,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x702U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x602U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3708,7 +3905,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3719,10 +3917,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x703U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x603U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3735,7 +3935,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3746,10 +3947,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x704U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x604U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3762,7 +3965,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3773,10 +3977,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x705U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x605U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3789,7 +3995,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3800,10 +4007,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x706U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x606U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3816,7 +4025,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3827,10 +4037,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x707U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x607U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3843,7 +4055,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3854,10 +4067,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__refill__110__p = 0x708U;
     __Vtask_tb_tlb__DOT__refill__110__v = 0x608U;
     __Vtask_tb_tlb__DOT__cycle__111__fl = 0U;
@@ -3870,7 +4085,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__111__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__111__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__111__rp;
@@ -3881,10 +4097,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk10__DOT__i = 9U;
     __Vtask_tb_tlb__DOT__expect_miss__112__tag = std::string{"T8 FIFO restarted after flush"};
     __Vtask_tb_tlb__DOT__expect_miss__112__v = 0x600U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -3892,7 +4110,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__113__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__112__tag, 
                                                                              std::string{": expected miss"}));
@@ -3922,7 +4141,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__116__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__115__tag, 
                                                                              std::string{": expected hit"}));
@@ -3957,7 +4177,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__119__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__119__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__119__rp;
@@ -3968,7 +4189,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -3984,7 +4206,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__121__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__121__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__121__rp;
@@ -3995,7 +4218,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -4009,7 +4233,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__122__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__122__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__122__rp;
@@ -4020,7 +4245,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -4031,7 +4257,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__124__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__123__tag, 
                                                                              std::string{": expected miss"}));
@@ -4063,7 +4290,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__126__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__126__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__126__rp;
@@ -4074,7 +4302,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -4085,7 +4314,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__128__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__127__tag, 
                                                                              std::string{": expected miss"}));
@@ -4117,7 +4347,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__130__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__130__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__130__rp;
@@ -4128,7 +4359,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -4139,7 +4371,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__132__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__131__tag, 
                                                                              std::string{": expected miss"}));
@@ -4173,7 +4406,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__135__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__135__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__135__rp;
@@ -4184,7 +4418,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -4192,7 +4427,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       167);
+                                                       172);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__inv_en = 1U;
     vlSelf->tb_tlb__DOT__inv_vpn = 0x810U;
     __Vtask_tb_tlb__DOT__expect_hit__136__tag = std::string{"T10 invalidate is not combinational"};
@@ -4203,7 +4439,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__137__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__136__tag, 
                                                                              std::string{": expected hit"}));
@@ -4232,7 +4469,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       170);
+                                                       175);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     __Vtask_tb_tlb__DOT__expect_miss__139__tag = std::string{"T10 gone after the edge"};
     __Vtask_tb_tlb__DOT__expect_miss__139__v = 0x810U;
@@ -4241,7 +4479,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__140__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__139__tag, 
                                                                              std::string{": expected miss"}));
@@ -4275,7 +4514,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4286,10 +4526,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb01U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa01U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4302,7 +4544,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4313,10 +4556,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb02U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa02U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4329,7 +4574,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4340,10 +4586,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb03U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa03U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4356,7 +4604,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4367,10 +4616,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb04U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa04U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4383,7 +4634,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4394,10 +4646,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb05U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa05U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4410,7 +4664,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4421,10 +4676,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb06U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa06U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4437,7 +4694,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4448,10 +4706,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__refill__142__p = 0xb07U;
     __Vtask_tb_tlb__DOT__refill__142__v = 0xa07U;
     __Vtask_tb_tlb__DOT__cycle__143__fl = 0U;
@@ -4464,7 +4724,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__143__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__143__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__143__rp;
@@ -4475,17 +4736,21 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk11__DOT__i = 8U;
     co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       175);
+                                       180);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__rst_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       175);
+                                       180);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__expect_miss__144__tag = std::string{"T11 reset clears"};
     __Vtask_tb_tlb__DOT__expect_miss__144__v = 0xa00U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -4493,7 +4758,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__145__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__144__tag, 
                                                                              std::string{": expected miss"}));
@@ -4522,7 +4788,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__148__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__147__tag, 
                                                                              std::string{": expected miss"}));
@@ -4548,7 +4815,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       178);
+                                                       183);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__rst_n = 1U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd00U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc00U;
@@ -4562,7 +4830,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4573,10 +4842,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 1U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd01U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc01U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4589,7 +4860,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4600,10 +4872,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 2U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd02U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc02U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4616,7 +4890,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4627,10 +4902,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 3U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd03U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc03U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4643,7 +4920,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4654,10 +4932,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 4U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd04U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc04U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4670,7 +4950,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4681,10 +4962,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 5U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd05U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc05U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4697,7 +4980,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4708,10 +4992,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 6U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd06U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc06U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4724,7 +5010,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4735,10 +5022,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 7U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd07U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc07U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4751,7 +5040,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4762,10 +5052,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 8U;
     __Vtask_tb_tlb__DOT__refill__150__p = 0xd08U;
     __Vtask_tb_tlb__DOT__refill__150__v = 0xc08U;
     __Vtask_tb_tlb__DOT__cycle__151__fl = 0U;
@@ -4778,7 +5070,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__151__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__151__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__151__rp;
@@ -4789,10 +5082,12 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk12__DOT__i = 9U;
     __Vtask_tb_tlb__DOT__expect_miss__152__tag = std::string{"T11 pointer/ages re-initialised by reset"};
     __Vtask_tb_tlb__DOT__expect_miss__152__v = 0xc00U;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
@@ -4800,7 +5095,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       58);
+                                       63);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__153__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_miss__152__tag, 
                                                                              std::string{": expected miss"}));
@@ -4830,7 +5126,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                             << 0xcU));
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       52);
+                                       57);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__156__msg = VL_CVT_PACK_STR_NN(
                                                               VL_CONCATN_NNN(__Vtask_tb_tlb__DOT__expect_hit__155__tag, 
                                                                              std::string{": expected hit"}));
@@ -4865,7 +5162,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       35);
+                                                       40);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__159__rf;
     vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__159__rv;
     vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__159__rp;
@@ -4876,14 +5174,15 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                        nullptr, 
                                                        "@(negedge tb_tlb.clk)", 
                                                        "tb/tb_tlb.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_tlb__DOT__refill_en = 0U;
     vlSelf->tb_tlb__DOT__inv_en = 0U;
     vlSelf->tb_tlb__DOT__flush_all = 0U;
     vlSelf->tb_tlb__DOT__m_vpn.clear();
     vlSelf->tb_tlb__DOT__m_ppn.clear();
-    tb_tlb__DOT__unnamedblk13__DOT__n = 0U;
-    while (VL_GTS_III(32, 0xbb8U, tb_tlb__DOT__unnamedblk13__DOT__n)) {
+    vlSelf->tb_tlb__DOT__unnamedblk13__DOT__n = 0U;
+    while (VL_GTS_III(32, 0xbb8U, vlSelf->tb_tlb__DOT__unnamedblk13__DOT__n)) {
         vlSelf->tb_tlb__DOT__unnamedblk13__DOT__unnamedblk14__DOT__r 
             = VL_URANDOM_RANGE_I(0U, 0x63U);
         vlSelf->tb_tlb__DOT__unnamedblk13__DOT__unnamedblk14__DOT__v 
@@ -4903,7 +5202,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                                nullptr, 
                                                                "@(negedge tb_tlb.clk)", 
                                                                "tb/tb_tlb.sv", 
-                                                               35);
+                                                               40);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__161__rf;
             vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__161__rv;
             vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__161__rp;
@@ -4914,7 +5214,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                                nullptr, 
                                                                "@(negedge tb_tlb.clk)", 
                                                                "tb/tb_tlb.sv", 
-                                                               38);
+                                                               43);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_tlb__DOT__refill_en = 0U;
             vlSelf->tb_tlb__DOT__inv_en = 0U;
             vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -4961,7 +5262,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                                nullptr, 
                                                                "@(negedge tb_tlb.clk)", 
                                                                "tb/tb_tlb.sv", 
-                                                               35);
+                                                               40);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__165__rf;
             vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__165__rv;
             vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__165__rp;
@@ -4972,7 +5274,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                                nullptr, 
                                                                "@(negedge tb_tlb.clk)", 
                                                                "tb/tb_tlb.sv", 
-                                                               38);
+                                                               43);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_tlb__DOT__refill_en = 0U;
             vlSelf->tb_tlb__DOT__inv_en = 0U;
             vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -5009,7 +5312,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                                nullptr, 
                                                                "@(negedge tb_tlb.clk)", 
                                                                "tb/tb_tlb.sv", 
-                                                               35);
+                                                               40);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_tlb__DOT__refill_en = __Vtask_tb_tlb__DOT__cycle__169__rf;
             vlSelf->tb_tlb__DOT__refill_vpn = __Vtask_tb_tlb__DOT__cycle__169__rv;
             vlSelf->tb_tlb__DOT__refill_ppn = __Vtask_tb_tlb__DOT__cycle__169__rp;
@@ -5020,7 +5324,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                                                                nullptr, 
                                                                "@(negedge tb_tlb.clk)", 
                                                                "tb/tb_tlb.sv", 
-                                                               38);
+                                                               43);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_tlb__DOT__refill_en = 0U;
             vlSelf->tb_tlb__DOT__inv_en = 0U;
             vlSelf->tb_tlb__DOT__flush_all = 0U;
@@ -5052,7 +5357,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_tlb.sv", 
-                                               194);
+                                               199);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             __Vtask_tb_tlb__DOT__check__171__msg = VL_SFORMATF_NX("T12 hit mismatch vpn=%0x",
                                                                   20,
                                                                   vlSelf->tb_tlb__DOT__unnamedblk13__DOT__unnamedblk14__DOT__v) ;
@@ -5084,8 +5390,8 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
             }
             vlSelf->tb_tlb__DOT__lookup_valid = 0U;
         }
-        tb_tlb__DOT__unnamedblk13__DOT__n = ((IData)(1U) 
-                                             + tb_tlb__DOT__unnamedblk13__DOT__n);
+        vlSelf->tb_tlb__DOT__unnamedblk13__DOT__n = 
+            ((IData)(1U) + vlSelf->tb_tlb__DOT__unnamedblk13__DOT__n);
     }
     __Vfunc_tb_tlb__DOT__m_find__173__v = 0U;
     {
@@ -5103,16 +5409,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel4: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=0"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5120,6 +5427,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 1U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 1U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5136,16 +5444,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel5: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x1000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=1"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5153,6 +5462,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 2U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 2U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5169,16 +5479,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel6: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x2000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=2"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5186,6 +5497,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 3U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 3U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5202,16 +5514,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel7: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x3000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=3"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5219,6 +5532,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 4U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 4U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5235,16 +5549,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel8: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x4000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=4"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5252,6 +5567,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 5U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 5U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5268,16 +5584,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel9: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x5000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=5"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5285,6 +5602,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 6U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 6U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5301,16 +5619,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel10: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x6000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=6"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5318,6 +5637,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 7U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 7U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5334,16 +5654,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel11: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x7000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=7"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5351,6 +5672,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 8U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 8U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5367,16 +5689,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel12: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x8000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=8"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5384,6 +5707,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 9U;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 9U;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5400,16 +5724,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel13: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0x9000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=9"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5417,6 +5742,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 0xaU;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 0xaU;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5433,16 +5759,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel14: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0xa000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=10"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5450,6 +5777,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 0xbU;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 0xbU;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5466,16 +5794,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel15: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0xb000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=11"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5483,6 +5812,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 0xcU;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 0xcU;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5499,16 +5829,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel16: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0xc000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=12"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5516,6 +5847,7 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 0xdU;
     __Vfunc_tb_tlb__DOT__m_find__173__v = 0xdU;
     {
         __Vfunc_tb_tlb__DOT__m_find__173__unnamedblk1__DOT__i = 0U;
@@ -5532,16 +5864,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout = 0xffffffffU;
         __Vlabel17: ;
     }
-    tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k 
         = __Vfunc_tb_tlb__DOT__m_find__173__Vfuncout;
     vlSelf->tb_tlb__DOT__lookup_valid = 1U;
     vlSelf->tb_tlb__DOT__vaddr = 0xd000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_tlb.sv", 
-                                       202);
+                                       207);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_tlb__DOT__check__174__msg = std::string{"T12 final sweep vpn=13"};
     __Vtask_tb_tlb__DOT__check__174__cond = ((IData)(vlSelf->tb_tlb__DOT__tlb_hit) 
-                                             == VL_LTES_III(32, 0U, tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
+                                             == VL_LTES_III(32, 0U, vlSelf->tb_tlb__DOT__unnamedblk16__DOT__unnamedblk17__DOT__k));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_tlb__DOT__check__174__cond))))) {
         vlSelf->tb_tlb__DOT__errors = ((IData)(1U) 
                                        + vlSelf->tb_tlb__DOT__errors);
@@ -5549,15 +5882,17 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__0(Vtb_
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
     vlSelf->tb_tlb__DOT__lookup_valid = 0U;
+    vlSelf->tb_tlb__DOT__unnamedblk16__DOT__v = 0xeU;
     if (VL_LIKELY((0U == vlSelf->tb_tlb__DOT__errors))) {
         VL_WRITEF("PASS: tb_tlb - all TLB tests passed\n");
     } else {
-        VL_WRITEF("[%0t] %%Fatal: tb_tlb.sv:208: Assertion failed in %Ntb_tlb: FAIL: tb_tlb - %0d error(s)\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_tlb.sv:213: Assertion failed in %Ntb_tlb: FAIL: tb_tlb - %0d error(s)\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,vlSelf->tb_tlb__DOT__errors);
-        VL_STOP_MT("tb/tb_tlb.sv", 208, "");
+        VL_STOP_MT("tb/tb_tlb.sv", 213, "");
     }
-    VL_FINISH_MT("tb/tb_tlb.sv", 209, "");
+    VL_FINISH_MT("tb/tb_tlb.sv", 214, "");
+    vlSelf->__Vm_traceActivity[2U] = 1U;
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__1(Vtb_tlb___024root* vlSelf) {
@@ -5567,10 +5902,10 @@ VL_INLINE_OPT VlCoroutine Vtb_tlb___024root___eval_initial__TOP__Vtiming__1(Vtb_
     // Body
     co_await vlSelf->__VdlySched.delay(0x77359400ULL, 
                                        nullptr, "tb/tb_tlb.sv", 
-                                       212);
-    VL_WRITEF("[%0t] %%Fatal: tb_tlb.sv:212: Assertion failed in %Ntb_tlb: FAIL: tb_tlb timeout\n",
+                                       217);
+    VL_WRITEF("[%0t] %%Fatal: tb_tlb.sv:217: Assertion failed in %Ntb_tlb: FAIL: tb_tlb timeout\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("tb/tb_tlb.sv", 212, "");
+    VL_STOP_MT("tb/tb_tlb.sv", 217, "");
 }
 
 #ifdef VL_DEBUG

@@ -1,5 +1,11 @@
 `timescale 1ns/1ps
 module tb_cache;
+
+    initial begin
+    $dumpfile("waves/phase3_cache.vcd");
+    $dumpvars(0, tb_cache);
+    end
+    
     logic clk=0, rst_n=0;
     logic req_valid=0, req_we=0, req_unsigned=1;
     logic [31:0] req_addr=0, req_wdata=0;

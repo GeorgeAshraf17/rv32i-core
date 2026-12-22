@@ -11,8 +11,6 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
     Vtb_page_table_walker__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
-    IData/*31:0*/ tb_page_table_walker__DOT__unnamedblk2__DOT__n;
-    tb_page_table_walker__DOT__unnamedblk2__DOT__n = 0;
     CData/*0:0*/ __Vtask_tb_page_table_walker__DOT__check__0__cond;
     __Vtask_tb_page_table_walker__DOT__check__0__cond = 0;
     std::string __Vtask_tb_page_table_walker__DOT__check__0__msg;
@@ -657,12 +655,14 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       60);
+                                                       65);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_h3124d739__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       60);
+                                                       65);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__0__msg = 
         std::string{"reset state"};
     __Vtask_tb_page_table_walker__DOT__check__0__cond 
@@ -687,7 +687,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__2__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__1__tag, 
                                             std::string{": must start idle"}));
@@ -706,7 +707,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__3__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__1__tag, 
@@ -725,7 +727,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__1__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__1__n);
     }
@@ -804,7 +807,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__10__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__1__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -834,7 +838,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__12__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__12__v;
@@ -843,7 +848,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__map_write__13__p = 0xabcU;
@@ -853,7 +859,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__13__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__13__v;
@@ -862,7 +869,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__walk__14__tag = 
@@ -875,7 +883,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__15__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__14__tag, 
                                             std::string{": must start idle"}));
@@ -894,7 +903,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__16__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__14__tag, 
@@ -913,7 +923,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__14__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__14__n);
     }
@@ -992,7 +1003,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__23__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__14__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -1025,7 +1037,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__26__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__25__tag, 
                                             std::string{": must start idle"}));
@@ -1044,7 +1057,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__27__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__25__tag, 
@@ -1063,7 +1077,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__25__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__25__n);
     }
@@ -1142,7 +1157,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__34__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__25__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -1175,7 +1191,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__37__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__36__tag, 
                                             std::string{": must start idle"}));
@@ -1194,7 +1211,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__38__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__36__tag, 
@@ -1213,7 +1231,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__36__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__36__n);
     }
@@ -1292,7 +1311,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__45__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__36__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -1333,7 +1353,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__48__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__48__v;
@@ -1342,7 +1363,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__walk__49__tag = 
@@ -1355,7 +1377,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__50__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__49__tag, 
                                             std::string{": must start idle"}));
@@ -1374,7 +1397,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__51__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__49__tag, 
@@ -1393,7 +1417,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__49__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__49__n);
     }
@@ -1472,7 +1497,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__58__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__49__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -1502,7 +1528,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__60__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__60__v;
@@ -1511,9 +1538,11 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 1U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__p = 0x2001U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__v = 0x1001U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__valid = 1U;
@@ -1521,7 +1550,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__60__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__60__v;
@@ -1530,9 +1560,11 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 2U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__p = 0x2002U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__v = 0x1002U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__valid = 1U;
@@ -1540,7 +1572,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__60__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__60__v;
@@ -1549,9 +1582,11 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 3U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__p = 0x2003U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__v = 0x1003U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__valid = 1U;
@@ -1559,7 +1594,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__60__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__60__v;
@@ -1568,9 +1604,11 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 4U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__p = 0x2004U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__v = 0x1004U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__valid = 1U;
@@ -1578,7 +1616,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__60__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__60__v;
@@ -1587,9 +1626,11 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 5U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__p = 0x2005U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__v = 0x1005U;
     __Vtask_tb_page_table_walker__DOT__map_write__60__valid = 1U;
@@ -1597,7 +1638,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__60__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__60__v;
@@ -1606,9 +1648,11 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 6U;
     __Vtask_tb_page_table_walker__DOT__check__61__msg = 
         std::string{"table full after 8 distinct VPNs"};
     __Vtask_tb_page_table_walker__DOT__check__61__cond 
@@ -1639,7 +1683,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__64__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__63__tag, 
                                             std::string{": must start idle"}));
@@ -1658,7 +1703,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__65__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__63__tag, 
@@ -1677,7 +1723,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__63__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__63__n);
     }
@@ -1756,7 +1803,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__72__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__63__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -1783,7 +1831,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       85);
+                                                       90);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 1U;
     vlSelf->tb_page_table_walker__DOT__map_vpn = 0x3333U;
@@ -1792,7 +1841,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       87);
+                                                       92);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     __Vtask_tb_page_table_walker__DOT__check__74__msg = 
         std::string{"full table must pulse map_full_err"};
@@ -1808,7 +1858,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       90);
+                                                       95);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__75__msg = 
         std::string{"map_full_err is a 1-cycle pulse"};
     __Vtask_tb_page_table_walker__DOT__check__75__cond 
@@ -1829,7 +1880,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__77__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__76__tag, 
                                             std::string{": must start idle"}));
@@ -1848,7 +1900,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__78__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__76__tag, 
@@ -1867,7 +1920,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__76__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__76__n);
     }
@@ -1946,7 +2000,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__85__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__76__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -1976,7 +2031,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__87__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__87__v;
@@ -1985,7 +2041,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__88__msg = 
@@ -2008,7 +2065,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__90__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__89__tag, 
                                             std::string{": must start idle"}));
@@ -2027,7 +2085,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__91__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__89__tag, 
@@ -2046,7 +2105,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__89__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__89__n);
     }
@@ -2125,7 +2185,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__98__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__89__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -2155,7 +2216,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__100__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__100__v;
@@ -2164,7 +2226,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__101__msg = 
@@ -2187,7 +2250,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__103__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__102__tag, 
                                             std::string{": must start idle"}));
@@ -2206,7 +2270,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__104__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__102__tag, 
@@ -2225,7 +2290,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__102__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__102__n);
     }
@@ -2304,7 +2370,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__111__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__102__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -2334,7 +2401,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__113__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__113__v;
@@ -2343,7 +2411,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__114__msg = 
@@ -2363,7 +2432,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       28);
+                                                       33);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 1U;
     vlSelf->tb_page_table_walker__DOT__map_valid = __Vtask_tb_page_table_walker__DOT__map_write__115__valid;
     vlSelf->tb_page_table_walker__DOT__map_vpn = __Vtask_tb_page_table_walker__DOT__map_write__115__v;
@@ -2372,7 +2442,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       30);
+                                                       35);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__map_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__walk__116__tag = 
@@ -2385,7 +2456,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__117__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__116__tag, 
                                             std::string{": must start idle"}));
@@ -2404,7 +2476,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__118__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__116__tag, 
@@ -2423,7 +2496,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__116__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__116__n);
     }
@@ -2502,7 +2576,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__125__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__116__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -2539,14 +2614,16 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       109);
+                                                       114);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_vpn = 0x1000U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 1U;
     co_await vlSelf->__VtrigSched_h3124d739__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       111);
+                                                       116);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__128__msg = 
         std::string{"walking"};
@@ -2568,7 +2645,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       116);
+                                                       121);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__map_we = 0U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__129__msg = 
@@ -2581,16 +2659,17 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
         VL_WRITEF("FAIL: %@ (t=%0t)\n",-1,&(__Vtask_tb_page_table_walker__DOT__check__129__msg),
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
-    tb_page_table_walker__DOT__unnamedblk2__DOT__n = 0U;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk2__DOT__n = 0U;
     while (((~ (IData)(vlSelf->tb_page_table_walker__DOT__done)) 
-            & VL_GTS_III(32, 0x28U, tb_page_table_walker__DOT__unnamedblk2__DOT__n))) {
+            & VL_GTS_III(32, 0x28U, vlSelf->tb_page_table_walker__DOT__unnamedblk2__DOT__n))) {
         co_await vlSelf->__VtrigSched_h3124d739__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           121);
-        tb_page_table_walker__DOT__unnamedblk2__DOT__n 
-            = ((IData)(1U) + tb_page_table_walker__DOT__unnamedblk2__DOT__n);
+                                                           126);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        vlSelf->tb_page_table_walker__DOT__unnamedblk2__DOT__n 
+            = ((IData)(1U) + vlSelf->tb_page_table_walker__DOT__unnamedblk2__DOT__n);
     }
     __Vtask_tb_page_table_walker__DOT__check__130__msg = 
         std::string{"walk result must be the ORIGINAL request / unchanged table"};
@@ -2608,7 +2687,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       125);
+                                                       130);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__131__msg = 
         std::string{"second (ignored) request left no walk behind"};
     __Vtask_tb_page_table_walker__DOT__check__131__cond 
@@ -2630,7 +2710,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__133__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__132__tag, 
                                             std::string{": must start idle"}));
@@ -2649,7 +2730,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__134__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__132__tag, 
@@ -2668,7 +2750,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__132__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__132__n);
     }
@@ -2747,7 +2830,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__141__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__132__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -2780,7 +2864,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__144__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__143__tag, 
                                             std::string{": must start idle"}));
@@ -2799,7 +2884,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__145__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__143__tag, 
@@ -2818,7 +2904,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__143__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__143__n);
     }
@@ -2897,7 +2984,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__152__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__143__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -2930,7 +3018,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__155__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__154__tag, 
                                             std::string{": must start idle"}));
@@ -2949,7 +3038,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__156__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__154__tag, 
@@ -2968,7 +3058,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__154__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__154__n);
     }
@@ -3047,7 +3138,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__163__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__154__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -3074,21 +3166,24 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       134);
+                                                       139);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_vpn = 0x1005U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 1U;
     co_await vlSelf->__VtrigSched_h3124d739__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       136);
+                                                       141);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     vlSelf->tb_page_table_walker__DOT__rst_n = 0U;
     co_await vlSelf->__VtrigSched_h3124d739__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       137);
+                                                       142);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__rst_n = 1U;
     __Vtask_tb_page_table_walker__DOT__check__165__msg = 
         std::string{"reset aborts walk and clears table"};
@@ -3112,7 +3207,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       38);
+                                                       43);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__167__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__166__tag, 
                                             std::string{": must start idle"}));
@@ -3131,7 +3227,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       41);
+                                                       46);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_page_table_walker__DOT__req_valid = 0U;
     __Vtask_tb_page_table_walker__DOT__check__168__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__166__tag, 
@@ -3150,7 +3247,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                            nullptr, 
                                                            "@(negedge tb_page_table_walker.clk)", 
                                                            "tb/tb_page_table_walker.sv", 
-                                                           45);
+                                                           50);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_page_table_walker__DOT__walk__166__n 
             = ((IData)(1U) + __Vtask_tb_page_table_walker__DOT__walk__166__n);
     }
@@ -3229,7 +3327,8 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
                                                        nullptr, 
                                                        "@(negedge tb_page_table_walker.clk)", 
                                                        "tb/tb_page_table_walker.sv", 
-                                                       53);
+                                                       58);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_page_table_walker__DOT__check__175__msg 
         = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_page_table_walker__DOT__walk__166__tag, 
                                             std::string{": done must be a single-cycle pulse"}));
@@ -3255,12 +3354,13 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
     if (VL_LIKELY((0U == vlSelf->tb_page_table_walker__DOT__errors))) {
         VL_WRITEF("PASS: tb_page_table_walker - all page table walker tests passed\n");
     } else {
-        VL_WRITEF("[%0t] %%Fatal: tb_page_table_walker.sv:142: Assertion failed in %Ntb_page_table_walker: FAIL: tb_page_table_walker - %0d error(s)\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_page_table_walker.sv:147: Assertion failed in %Ntb_page_table_walker: FAIL: tb_page_table_walker - %0d error(s)\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,vlSelf->tb_page_table_walker__DOT__errors);
-        VL_STOP_MT("tb/tb_page_table_walker.sv", 142, "");
+        VL_STOP_MT("tb/tb_page_table_walker.sv", 147, "");
     }
-    VL_FINISH_MT("tb/tb_page_table_walker.sv", 143, "");
+    VL_FINISH_MT("tb/tb_page_table_walker.sv", 148, "");
+    vlSelf->__Vm_traceActivity[2U] = 1U;
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__Vtiming__1(Vtb_page_table_walker___024root* vlSelf) {
@@ -3270,10 +3370,10 @@ VL_INLINE_OPT VlCoroutine Vtb_page_table_walker___024root___eval_initial__TOP__V
     // Body
     co_await vlSelf->__VdlySched.delay(0xbebc200ULL, 
                                        nullptr, "tb/tb_page_table_walker.sv", 
-                                       146);
-    VL_WRITEF("[%0t] %%Fatal: tb_page_table_walker.sv:146: Assertion failed in %Ntb_page_table_walker: FAIL: tb_page_table_walker timeout\n",
+                                       151);
+    VL_WRITEF("[%0t] %%Fatal: tb_page_table_walker.sv:151: Assertion failed in %Ntb_page_table_walker: FAIL: tb_page_table_walker timeout\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("tb/tb_page_table_walker.sv", 146, "");
+    VL_STOP_MT("tb/tb_page_table_walker.sv", 151, "");
 }
 
 #ifdef VL_DEBUG

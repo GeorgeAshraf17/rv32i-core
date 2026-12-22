@@ -11,12 +11,6 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
     Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
-    IData/*31:0*/ tb_cache__DOT__rd;
-    tb_cache__DOT__rd = 0;
-    IData/*31:0*/ tb_cache__DOT__hits_before_lru;
-    tb_cache__DOT__hits_before_lru = 0;
-    IData/*31:0*/ tb_cache__DOT__misses_before_lru;
-    tb_cache__DOT__misses_before_lru = 0;
     CData/*0:0*/ __Vtask_tb_cache__DOT__access__0__wr;
     __Vtask_tb_cache__DOT__access__0__wr = 0;
     IData/*31:0*/ __Vtask_tb_cache__DOT__access__0__a;
@@ -204,17 +198,20 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       65);
+                                                       71);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       65);
+                                                       71);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       65);
+                                                       71);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__rst_n = 1U;
     __Vtask_tb_cache__DOT__access__0__uns = 1U;
     __Vtask_tb_cache__DOT__access__0__sz = 2U;
@@ -225,7 +222,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__0__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__0__a;
@@ -239,29 +237,31 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__0__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__0__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__0__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__0__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__0__rd;
-    if (VL_UNLIKELY((0U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:68: Assertion failed in %Ntb_cache: initial miss should read zero\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__0__rd;
+    if (VL_UNLIKELY((0U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:74: Assertion failed in %Ntb_cache: initial miss should read zero\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 68, "");
+        VL_STOP_MT("tb/tb_cache.sv", 74, "");
     }
     __Vtask_tb_cache__DOT__access__1__uns = 1U;
     __Vtask_tb_cache__DOT__access__1__sz = 2U;
@@ -272,7 +272,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__1__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__1__a;
@@ -286,29 +287,31 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__1__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__1__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__1__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__1__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__1__rd;
-    if (VL_UNLIKELY((0U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:70: Assertion failed in %Ntb_cache: cache hit read mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__1__rd;
+    if (VL_UNLIKELY((0U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:76: Assertion failed in %Ntb_cache: cache hit read mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 70, "");
+        VL_STOP_MT("tb/tb_cache.sv", 76, "");
     }
     __Vtask_tb_cache__DOT__access__2__uns = 1U;
     __Vtask_tb_cache__DOT__access__2__sz = 2U;
@@ -319,7 +322,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__2__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__2__a;
@@ -333,25 +337,27 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__2__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__2__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__2__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__2__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__2__rd;
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__2__rd;
     __Vtask_tb_cache__DOT__access__3__uns = 1U;
     __Vtask_tb_cache__DOT__access__3__sz = 2U;
     __Vtask_tb_cache__DOT__access__3__wd = 0U;
@@ -361,7 +367,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__3__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__3__a;
@@ -375,29 +382,31 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__3__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__3__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__3__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__3__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__3__rd;
-    if (VL_UNLIKELY((0xa1b2eed4U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:73: Assertion failed in %Ntb_cache: write-through/write-allocate word mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__3__rd;
+    if (VL_UNLIKELY((0xa1b2eed4U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:79: Assertion failed in %Ntb_cache: write-through/write-allocate word mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 73, "");
+        VL_STOP_MT("tb/tb_cache.sv", 79, "");
     }
     __Vtask_tb_cache__DOT__access__4__uns = 1U;
     __Vtask_tb_cache__DOT__access__4__sz = 0U;
@@ -408,7 +417,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__4__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__4__a;
@@ -422,25 +432,27 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__4__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__4__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__4__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__4__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__4__rd;
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__4__rd;
     __Vtask_tb_cache__DOT__access__5__uns = 1U;
     __Vtask_tb_cache__DOT__access__5__sz = 0U;
     __Vtask_tb_cache__DOT__access__5__wd = 0U;
@@ -450,7 +462,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__5__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__5__a;
@@ -464,29 +477,31 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__5__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__5__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__5__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__5__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__5__rd;
-    if (VL_UNLIKELY((0xeeU != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:76: Assertion failed in %Ntb_cache: byte lane read mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__5__rd;
+    if (VL_UNLIKELY((0xeeU != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:82: Assertion failed in %Ntb_cache: byte lane read mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 76, "");
+        VL_STOP_MT("tb/tb_cache.sv", 82, "");
     }
     __Vtask_tb_cache__DOT__access__6__uns = 1U;
     __Vtask_tb_cache__DOT__access__6__sz = 2U;
@@ -497,7 +512,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__6__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__6__a;
@@ -511,25 +527,27 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__6__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__6__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__6__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__6__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__6__rd;
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__6__rd;
     __Vtask_tb_cache__DOT__access__7__uns = 1U;
     __Vtask_tb_cache__DOT__access__7__sz = 2U;
     __Vtask_tb_cache__DOT__access__7__wd = 0U;
@@ -539,7 +557,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__7__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__7__a;
@@ -553,29 +572,31 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__7__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__7__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__7__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__7__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__7__rd;
-    if (VL_UNLIKELY((0xa1b2eed4U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:83: Assertion failed in %Ntb_cache: LRU setup: A data mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__7__rd;
+    if (VL_UNLIKELY((0xa1b2eed4U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:89: Assertion failed in %Ntb_cache: LRU setup: A data mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 83, "");
+        VL_STOP_MT("tb/tb_cache.sv", 89, "");
     }
     __Vtask_tb_cache__DOT__access__8__uns = 1U;
     __Vtask_tb_cache__DOT__access__8__sz = 2U;
@@ -586,7 +607,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__8__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__8__a;
@@ -600,25 +622,27 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__8__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__8__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__8__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__8__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__8__rd;
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__8__rd;
     __Vtask_tb_cache__DOT__access__9__uns = 1U;
     __Vtask_tb_cache__DOT__access__9__sz = 2U;
     __Vtask_tb_cache__DOT__access__9__wd = 0U;
@@ -628,7 +652,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__9__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__9__a;
@@ -642,29 +667,31 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__9__timeout = 
             ((IData)(1U) + __Vtask_tb_cache__DOT__access__9__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__9__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__9__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__9__rd;
-    if (VL_UNLIKELY((0xcccc3333U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:88: Assertion failed in %Ntb_cache: LRU setup: C data mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__9__rd;
+    if (VL_UNLIKELY((0xcccc3333U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:94: Assertion failed in %Ntb_cache: LRU setup: C data mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 88, "");
+        VL_STOP_MT("tb/tb_cache.sv", 94, "");
     }
     __Vtask_tb_cache__DOT__access__10__uns = 1U;
     __Vtask_tb_cache__DOT__access__10__sz = 2U;
@@ -675,7 +702,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__10__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__10__a;
@@ -689,31 +717,33 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__10__timeout 
             = ((IData)(1U) + __Vtask_tb_cache__DOT__access__10__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__10__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__10__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__10__rd;
-    if (VL_UNLIKELY((0xa1b2eed4U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:92: Assertion failed in %Ntb_cache: LRU setup: A should remain cached\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__10__rd;
+    if (VL_UNLIKELY((0xa1b2eed4U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:98: Assertion failed in %Ntb_cache: LRU setup: A should remain cached\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 92, "");
+        VL_STOP_MT("tb/tb_cache.sv", 98, "");
     }
-    tb_cache__DOT__misses_before_lru = vlSelf->tb_cache__DOT__misses;
+    vlSelf->tb_cache__DOT__misses_before_lru = vlSelf->tb_cache__DOT__misses;
     __Vtask_tb_cache__DOT__access__11__uns = 1U;
     __Vtask_tb_cache__DOT__access__11__sz = 2U;
     __Vtask_tb_cache__DOT__access__11__wd = 0U;
@@ -723,7 +753,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__11__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__11__a;
@@ -737,37 +768,39 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__11__timeout 
             = ((IData)(1U) + __Vtask_tb_cache__DOT__access__11__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__11__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__11__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__11__rd;
-    if (VL_UNLIKELY((0xbbbb2222U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:97: Assertion failed in %Ntb_cache: LRU eviction: B refill data mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__11__rd;
+    if (VL_UNLIKELY((0xbbbb2222U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:103: Assertion failed in %Ntb_cache: LRU eviction: B refill data mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 97, "");
+        VL_STOP_MT("tb/tb_cache.sv", 103, "");
     }
     if (VL_UNLIKELY((vlSelf->tb_cache__DOT__misses 
-                     != ((IData)(1U) + tb_cache__DOT__misses_before_lru)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:99: Assertion failed in %Ntb_cache: LRU eviction: expected B to miss\n",
+                     != ((IData)(1U) + vlSelf->tb_cache__DOT__misses_before_lru)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:105: Assertion failed in %Ntb_cache: LRU eviction: expected B to miss\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 99, "");
+        VL_STOP_MT("tb/tb_cache.sv", 105, "");
     }
-    tb_cache__DOT__hits_before_lru = vlSelf->tb_cache__DOT__hits;
+    vlSelf->tb_cache__DOT__hits_before_lru = vlSelf->tb_cache__DOT__hits;
     __Vtask_tb_cache__DOT__access__12__uns = 1U;
     __Vtask_tb_cache__DOT__access__12__sz = 2U;
     __Vtask_tb_cache__DOT__access__12__wd = 0U;
@@ -777,7 +810,8 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       46);
+                                                       52);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 1U;
     vlSelf->tb_cache__DOT__req_we = __Vtask_tb_cache__DOT__access__12__wr;
     vlSelf->tb_cache__DOT__req_addr = __Vtask_tb_cache__DOT__access__12__a;
@@ -791,49 +825,52 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__0(Vt
                                                            nullptr, 
                                                            "@(negedge tb_cache.clk)", 
                                                            "tb/tb_cache.sv", 
-                                                           51);
+                                                           57);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
         __Vtask_tb_cache__DOT__access__12__timeout 
             = ((IData)(1U) + __Vtask_tb_cache__DOT__access__12__timeout);
     }
     if (VL_UNLIKELY((3U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:54: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:60: Assertion failed in %Ntb_cache.access: cache request timeout at %08x\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,__Vtask_tb_cache__DOT__access__12__a);
-        VL_STOP_MT("tb/tb_cache.sv", 54, "");
+        VL_STOP_MT("tb/tb_cache.sv", 60, "");
     }
     __Vtask_tb_cache__DOT__access__12__rd = vlSelf->tb_cache__DOT__dut__DOT__response_q;
     co_await vlSelf->__VtrigSched_hab840ecf__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_cache.clk)", 
                                                        "tb/tb_cache.sv", 
-                                                       56);
+                                                       62);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_cache__DOT__req_valid = 0U;
     vlSelf->tb_cache__DOT__req_we = 0U;
-    tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__12__rd;
-    if (VL_UNLIKELY((0xa1b2eed4U != tb_cache__DOT__rd))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:104: Assertion failed in %Ntb_cache: LRU eviction: A data mismatch\n",
+    vlSelf->tb_cache__DOT__rd = __Vtask_tb_cache__DOT__access__12__rd;
+    if (VL_UNLIKELY((0xa1b2eed4U != vlSelf->tb_cache__DOT__rd))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:110: Assertion failed in %Ntb_cache: LRU eviction: A data mismatch\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 104, "");
+        VL_STOP_MT("tb/tb_cache.sv", 110, "");
     }
     if (VL_UNLIKELY((vlSelf->tb_cache__DOT__hits != 
-                     ((IData)(1U) + tb_cache__DOT__hits_before_lru)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:106: Assertion failed in %Ntb_cache: LRU eviction: A should remain a cache hit\n",
+                     ((IData)(1U) + vlSelf->tb_cache__DOT__hits_before_lru)))) {
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:112: Assertion failed in %Ntb_cache: LRU eviction: A should remain a cache hit\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 106, "");
+        VL_STOP_MT("tb/tb_cache.sv", 112, "");
     }
     if (VL_UNLIKELY(((((6U > vlSelf->tb_cache__DOT__accesses) 
                        | (3U > vlSelf->tb_cache__DOT__hits)) 
                       | (1U > vlSelf->tb_cache__DOT__misses)) 
                      | (1U > vlSelf->tb_cache__DOT__refills)))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:109: Assertion failed in %Ntb_cache: performance event counters invalid\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:115: Assertion failed in %Ntb_cache: performance event counters invalid\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("tb/tb_cache.sv", 109, "");
+        VL_STOP_MT("tb/tb_cache.sv", 115, "");
     }
     VL_WRITEF("PASS: tb_cache - accesses=%0# hits=%0# misses=%0# refills=%0#\n",
               32,vlSelf->tb_cache__DOT__accesses,32,
               vlSelf->tb_cache__DOT__hits,32,vlSelf->tb_cache__DOT__misses,
               32,vlSelf->tb_cache__DOT__refills);
-    VL_FINISH_MT("tb/tb_cache.sv", 112, "");
+    VL_FINISH_MT("tb/tb_cache.sv", 118, "");
+    vlSelf->__Vm_traceActivity[2U] = 1U;
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__1(Vtb_cache___024root* vlSelf) {
@@ -843,10 +880,10 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__1(Vt
     // Body
     co_await vlSelf->__VdlySched.delay(0x5f5e100ULL, 
                                        nullptr, "tb/tb_cache.sv", 
-                                       114);
-    VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:114: Assertion failed in %Ntb_cache: tb_cache timeout\n",
+                                       120);
+    VL_WRITEF("[%0t] %%Fatal: tb_cache.sv:120: Assertion failed in %Ntb_cache: tb_cache timeout\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("tb/tb_cache.sv", 114, "");
+    VL_STOP_MT("tb/tb_cache.sv", 120, "");
 }
 
 #ifdef VL_DEBUG
@@ -924,6 +961,16 @@ VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__0(Vtb_cache___024root
     if (vlSelf->tb_cache__DOT__perf_access) {
         vlSelf->tb_cache__DOT__accesses = ((IData)(1U) 
                                            + vlSelf->tb_cache__DOT__accesses);
+    }
+    if (((IData)(vlSelf->tb_cache__DOT__memory__DOT____VdfgTmp_hfbb6be50__0) 
+         & (IData)(vlSelf->tb_cache__DOT__mem_req_we))) {
+        vlSelf->tb_cache__DOT__memory_writes = ((IData)(1U) 
+                                                + vlSelf->tb_cache__DOT__memory_writes);
+    }
+    if (((~ (IData)(vlSelf->tb_cache__DOT__mem_req_we)) 
+         & (IData)(vlSelf->tb_cache__DOT__memory__DOT____VdfgTmp_hfbb6be50__0))) {
+        vlSelf->tb_cache__DOT__memory_reads = ((IData)(1U) 
+                                               + vlSelf->tb_cache__DOT__memory_reads);
     }
     if (((~ (IData)(vlSelf->tb_cache__DOT__dut__DOT__hit)) 
          & (IData)(vlSelf->tb_cache__DOT__perf_access))) {
@@ -1142,9 +1189,14 @@ VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__1(Vtb_cache___024root
     __Vdlyvset__tb_cache__DOT__dut__DOT__data__v1 = 0U;
     __Vdlyvset__tb_cache__DOT__dut__DOT__data__v2 = 0U;
     __Vdlyvset__tb_cache__DOT__dut__DOT__data__v3 = 0U;
-    __Vdly__tb_cache__DOT__dut__DOT__state = vlSelf->tb_cache__DOT__dut__DOT__state;
     __Vdlyvset__tb_cache__DOT__dut__DOT__valid__v0 = 0U;
+    __Vdly__tb_cache__DOT__dut__DOT__state = vlSelf->tb_cache__DOT__dut__DOT__state;
     __Vdlyvset__tb_cache__DOT__dut__DOT__lru__v2 = 0U;
+    if ((1U & (~ (IData)(vlSelf->tb_cache__DOT__rst_n)))) {
+        vlSelf->tb_cache__DOT__dut__DOT__unnamedblk2__DOT__unnamedblk3__DOT__w = 2U;
+        vlSelf->tb_cache__DOT__dut__DOT__unnamedblk2__DOT__unnamedblk3__DOT__unnamedblk4__DOT__k = 4U;
+        vlSelf->tb_cache__DOT__dut__DOT__unnamedblk2__DOT__s = 8U;
+    }
     if (vlSelf->tb_cache__DOT__rst_n) {
         if ((4U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
             __Vdly__tb_cache__DOT__dut__DOT__state = 0U;
@@ -1683,17 +1735,19 @@ VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__1(Vtb_cache___024root
         vlSelf->tb_cache__DOT__dut__DOT__tags[7U][0U] = 0U;
         vlSelf->tb_cache__DOT__dut__DOT__tags[7U][1U] = 0U;
     }
-    vlSelf->tb_cache__DOT__mem_req_we = 0U;
     vlSelf->tb_cache__DOT__mem_req_wdata = 0U;
     vlSelf->tb_cache__DOT__mem_req_size = 2U;
+    vlSelf->tb_cache__DOT__mem_req_addr = 0U;
+    vlSelf->tb_cache__DOT__mem_req_we = 0U;
     if ((1U != (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
         if ((2U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
-            vlSelf->tb_cache__DOT__mem_req_we = 1U;
             vlSelf->tb_cache__DOT__mem_req_wdata = vlSelf->tb_cache__DOT__dut__DOT__wdata_q;
             vlSelf->tb_cache__DOT__mem_req_size = vlSelf->tb_cache__DOT__dut__DOT__size_q;
+            vlSelf->tb_cache__DOT__mem_req_we = 1U;
         }
     }
-    vlSelf->tb_cache__DOT__mem_req_addr = 0U;
+    vlSelf->tb_cache__DOT__memory__DOT__active = __Vdly__tb_cache__DOT__memory__DOT__active;
+    vlSelf->tb_cache__DOT__memory__DOT__count = __Vdly__tb_cache__DOT__memory__DOT__count;
     vlSelf->tb_cache__DOT__mem_req_valid = 0U;
     if ((1U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state))) {
         vlSelf->tb_cache__DOT__mem_req_addr = ((0xfffffff0U 
@@ -1704,8 +1758,6 @@ VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__1(Vtb_cache___024root
         vlSelf->tb_cache__DOT__mem_req_addr = vlSelf->tb_cache__DOT__dut__DOT__addr_q;
         vlSelf->tb_cache__DOT__mem_req_valid = 1U;
     }
-    vlSelf->tb_cache__DOT__memory__DOT__active = __Vdly__tb_cache__DOT__memory__DOT__active;
-    vlSelf->tb_cache__DOT__memory__DOT__count = __Vdly__tb_cache__DOT__memory__DOT__count;
     if ((1U & (~ VL_ONEHOT0_I((((1U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q)) 
                                 << 1U) | (0U == (IData)(vlSelf->tb_cache__DOT__memory__DOT__size_q))))))) {
         if (VL_UNLIKELY(vlSymsp->_vm_contextp__->assertOn())) {
@@ -1719,4 +1771,7 @@ VL_INLINE_OPT void Vtb_cache___024root___nba_sequent__TOP__1(Vtb_cache___024root
                                              & ((IData)(vlSelf->tb_cache__DOT__memory__DOT__active) 
                                                 & (0U 
                                                    == vlSelf->tb_cache__DOT__memory__DOT__count)));
+    vlSelf->tb_cache__DOT__memory__DOT____VdfgTmp_hfbb6be50__0 
+        = ((IData)(vlSelf->tb_cache__DOT__mem_req_valid) 
+           & (IData)(vlSelf->tb_cache__DOT__mem_resp_ready));
 }

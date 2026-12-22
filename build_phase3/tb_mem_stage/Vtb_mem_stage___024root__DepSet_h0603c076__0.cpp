@@ -11,12 +11,6 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     Vtb_mem_stage__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
-    IData/*31:0*/ tb_mem_stage__DOT__unnamedblk1__DOT__i;
-    tb_mem_stage__DOT__unnamedblk1__DOT__i = 0;
-    IData/*31:0*/ tb_mem_stage__DOT__unnamedblk2__DOT__w0;
-    tb_mem_stage__DOT__unnamedblk2__DOT__w0 = 0;
-    IData/*31:0*/ tb_mem_stage__DOT__unnamedblk2__DOT__k0;
-    tb_mem_stage__DOT__unnamedblk2__DOT__k0 = 0;
     IData/*19:0*/ __Vtask_tb_mem_stage__DOT__map_page__0__v;
     __Vtask_tb_mem_stage__DOT__map_page__0__v = 0;
     IData/*19:0*/ __Vtask_tb_mem_stage__DOT__map_page__0__p;
@@ -1564,30 +1558,35 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       189);
+                                                       194);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_h3b727868__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       189);
+                                                       194);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     co_await vlSelf->__VtrigSched_h3b727868__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       189);
+                                                       194);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__rst_n = 1U;
     co_await vlSelf->__VtrigSched_h3b727868__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       192);
+                                                       197);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_mem_stage__DOT__map_page__0__p = 1U;
     __Vtask_tb_mem_stage__DOT__map_page__0__v = 0x10U;
     co_await vlSelf->__VtrigSched_h3b727868__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       65);
+                                                       70);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__map_we = 1U;
     vlSelf->tb_mem_stage__DOT__map_valid = 1U;
     vlSelf->tb_mem_stage__DOT__map_vpn = __Vtask_tb_mem_stage__DOT__map_page__0__v;
@@ -1596,7 +1595,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       71);
+                                                       76);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__map_we = 0U;
     vlSelf->tb_mem_stage__DOT__map_valid = 0U;
     __Vtask_tb_mem_stage__DOT__map_page__1__p = 2U;
@@ -1605,7 +1605,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       65);
+                                                       70);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__map_we = 1U;
     vlSelf->tb_mem_stage__DOT__map_valid = 1U;
     vlSelf->tb_mem_stage__DOT__map_vpn = __Vtask_tb_mem_stage__DOT__map_page__1__v;
@@ -1614,7 +1615,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       71);
+                                                       76);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__map_we = 0U;
     vlSelf->tb_mem_stage__DOT__map_valid = 0U;
     __Vtask_tb_mem_stage__DOT__mem_op__2__tag = std::string{"T1 store miss"};
@@ -1655,7 +1657,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__2__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -1665,7 +1668,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__4__msg 
@@ -1895,7 +1899,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__19__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__2__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -1981,7 +1986,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel1: ;
@@ -2058,7 +2064,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__27__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -2068,7 +2075,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__29__msg 
@@ -2298,7 +2306,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__44__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__27__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -2384,7 +2393,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel2: ;
@@ -2438,7 +2448,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__50__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -2448,7 +2459,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__52__msg 
@@ -2678,7 +2690,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__67__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__50__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -2764,7 +2777,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel3: ;
@@ -2816,7 +2830,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__73__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -2826,7 +2841,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__75__msg 
@@ -3056,7 +3072,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__90__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__73__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -3142,7 +3159,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel4: ;
@@ -3194,7 +3212,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__96__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -3204,7 +3223,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__98__msg 
@@ -3434,7 +3454,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__113__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__96__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -3520,7 +3541,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel5: ;
@@ -3574,7 +3596,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__119__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -3584,7 +3607,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__121__msg 
@@ -3814,7 +3838,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__136__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__119__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -3900,7 +3925,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel6: ;
@@ -3954,7 +3980,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__142__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -3964,7 +3991,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__144__msg 
@@ -4194,7 +4222,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__159__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__142__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -4280,7 +4309,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel7: ;
@@ -4345,7 +4375,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__165__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -4355,7 +4386,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__167__msg 
@@ -4585,7 +4617,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__182__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__165__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -4671,7 +4704,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel8: ;
@@ -4724,7 +4758,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__188__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -4734,7 +4769,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__190__msg 
@@ -4964,7 +5000,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__205__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__188__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -5050,7 +5087,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel9: ;
@@ -5065,15 +5103,15 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
         VL_WRITEF("FAIL: %@ (t=%0t)\n",-1,&(__Vtask_tb_mem_stage__DOT__check__210__msg),
                   64,VL_TIME_UNITED_Q(1000),-9);
     }
-    tb_mem_stage__DOT__unnamedblk1__DOT__i = 0U;
-    while (VL_GTS_III(32, 0x4000U, tb_mem_stage__DOT__unnamedblk1__DOT__i)) {
+    vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x4000U, vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i)) {
         if (((0U != vlSelf->tb_mem_stage__DOT__dut__DOT__backing_memory__DOT__dmem_inst__DOT__mem
-              [(0x3fffU & tb_mem_stage__DOT__unnamedblk1__DOT__i)]) 
-             & (~ ((0x1abcU <= tb_mem_stage__DOT__unnamedblk1__DOT__i) 
-                   & (0x1abfU >= tb_mem_stage__DOT__unnamedblk1__DOT__i))))) {
+              [(0x3fffU & vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i)]) 
+             & (~ ((0x1abcU <= vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i) 
+                   & (0x1abfU >= vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i))))) {
             __Vtask_tb_mem_stage__DOT__check__211__msg 
                 = VL_SFORMATF_NX("T4 stray memory change at %0x",
-                                 32,tb_mem_stage__DOT__unnamedblk1__DOT__i) ;
+                                 32,vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i) ;
             __Vtask_tb_mem_stage__DOT__check__211__cond = 0U;
             if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_mem_stage__DOT__check__211__cond))))) {
                 vlSelf->tb_mem_stage__DOT__errors = 
@@ -5083,8 +5121,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                           -9);
             }
         }
-        tb_mem_stage__DOT__unnamedblk1__DOT__i = ((IData)(1U) 
-                                                  + tb_mem_stage__DOT__unnamedblk1__DOT__i);
+        vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i 
+            = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__unnamedblk1__DOT__i);
     }
     __Vtask_tb_mem_stage__DOT__mem_op__212__tag = std::string{"T5 a store miss VPN11"};
     __Vtask_tb_mem_stage__DOT__mem_op__212__extra_wait = 0U;
@@ -5126,7 +5164,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__212__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -5136,7 +5175,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__214__msg 
@@ -5366,7 +5406,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__229__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__212__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -5452,7 +5493,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel10: ;
@@ -5497,7 +5539,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__234__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -5507,7 +5550,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__236__msg 
@@ -5737,7 +5781,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__251__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__234__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -5823,7 +5868,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel11: ;
@@ -5880,7 +5926,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__257__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -5890,7 +5937,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__259__msg 
@@ -6120,7 +6168,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__274__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__257__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -6206,7 +6255,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel12: ;
@@ -6251,7 +6301,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__279__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -6261,7 +6312,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__281__msg 
@@ -6491,7 +6543,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__296__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__279__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -6577,7 +6630,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel13: ;
@@ -6596,7 +6650,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     vlSelf->tb_mem_stage__DOT__alu_result = 0x999000U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_mem_stage.sv", 
-                                       307);
+                                       312);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_mem_stage__DOT__check__302__msg = std::string{"T6 ALU op must not translate"};
     __Vtask_tb_mem_stage__DOT__check__302__cond = (1U 
                                                    & (((~ (IData)(vlSelf->tb_mem_stage__DOT__mem_stall)) 
@@ -6630,7 +6685,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     vlSelf->tb_mem_stage__DOT__valid = 0U;
     co_await vlSelf->__VdlySched.delay(0x3e8ULL, nullptr, 
                                        "tb/tb_mem_stage.sv", 
-                                       318);
+                                       323);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     __Vtask_tb_mem_stage__DOT__check__304__msg = std::string{"T6 invalid slot must be ignored"};
     __Vtask_tb_mem_stage__DOT__check__304__cond = (1U 
                                                    & ((~ (IData)(vlSelf->tb_mem_stage__DOT__mem_stall)) 
@@ -6645,22 +6701,27 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       325);
+                                                       330);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__valid = 0U;
     co_await vlSelf->__VtrigSched_h3b727868__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       395);
+                                                       400);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__tlb_flush = 1U;
     co_await vlSelf->__VtrigSched_h3b727868__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       397);
+                                                       402);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__tlb_flush = 0U;
-    tb_mem_stage__DOT__unnamedblk2__DOT__w0 = vlSelf->tb_mem_stage__DOT__writes;
-    tb_mem_stage__DOT__unnamedblk2__DOT__k0 = vlSelf->tb_mem_stage__DOT__walks;
+    vlSelf->tb_mem_stage__DOT__unnamedblk2__DOT__w0 
+        = vlSelf->tb_mem_stage__DOT__writes;
+    vlSelf->tb_mem_stage__DOT__unnamedblk2__DOT__k0 
+        = vlSelf->tb_mem_stage__DOT__walks;
     __Vtask_tb_mem_stage__DOT__mem_op__306__tag = std::string{"T7 store, mem_wait 4"};
     __Vtask_tb_mem_stage__DOT__mem_op__306__extra_wait = 4U;
     __Vtask_tb_mem_stage__DOT__mem_op__306__wd = 0xa5a5a5a5U;
@@ -6701,7 +6762,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__306__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -6711,7 +6773,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__308__msg 
@@ -6941,7 +7004,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__323__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__306__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -7027,7 +7091,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel14: ;
@@ -7036,7 +7101,7 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     __Vtask_tb_mem_stage__DOT__check__328__cond = (vlSelf->tb_mem_stage__DOT__writes 
                                                    == 
                                                    ((IData)(1U) 
-                                                    + tb_mem_stage__DOT__unnamedblk2__DOT__w0));
+                                                    + vlSelf->tb_mem_stage__DOT__unnamedblk2__DOT__w0));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_mem_stage__DOT__check__328__cond))))) {
         vlSelf->tb_mem_stage__DOT__errors = ((IData)(1U) 
                                              + vlSelf->tb_mem_stage__DOT__errors);
@@ -7047,7 +7112,7 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     __Vtask_tb_mem_stage__DOT__check__329__cond = (vlSelf->tb_mem_stage__DOT__walks 
                                                    == 
                                                    ((IData)(1U) 
-                                                    + tb_mem_stage__DOT__unnamedblk2__DOT__k0));
+                                                    + vlSelf->tb_mem_stage__DOT__unnamedblk2__DOT__k0));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_mem_stage__DOT__check__329__cond))))) {
         vlSelf->tb_mem_stage__DOT__errors = ((IData)(1U) 
                                              + vlSelf->tb_mem_stage__DOT__errors);
@@ -7102,7 +7167,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__331__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -7112,7 +7178,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__333__msg 
@@ -7342,7 +7409,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__348__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__331__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -7428,7 +7496,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel15: ;
@@ -7446,7 +7515,7 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     __Vtask_tb_mem_stage__DOT__check__354__cond = (vlSelf->tb_mem_stage__DOT__walks 
                                                    == 
                                                    ((IData)(1U) 
-                                                    + tb_mem_stage__DOT__unnamedblk2__DOT__k0));
+                                                    + vlSelf->tb_mem_stage__DOT__unnamedblk2__DOT__k0));
     if (VL_UNLIKELY((1U & (~ (IData)(__Vtask_tb_mem_stage__DOT__check__354__cond))))) {
         vlSelf->tb_mem_stage__DOT__errors = ((IData)(1U) 
                                              + vlSelf->tb_mem_stage__DOT__errors);
@@ -7493,7 +7562,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
             co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                nullptr, 
                                                "tb/tb_mem_stage.sv", 
-                                               104);
+                                               109);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             if (((IData)(vlSelf->tb_mem_stage__DOT__phys_req_valid) 
                  & VL_LTS_III(32, 0U, __Vtask_tb_mem_stage__DOT__mem_op__355__wait_left))) {
                 vlSelf->tb_mem_stage__DOT__mem_wait = 1U;
@@ -7503,7 +7573,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                 co_await vlSelf->__VdlySched.delay(0x3e8ULL, 
                                                    nullptr, 
                                                    "tb/tb_mem_stage.sv", 
-                                                   109);
+                                                   114);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
             }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
                 __Vtask_tb_mem_stage__DOT__check__357__msg 
@@ -7733,7 +7804,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                    nullptr, 
                                                                    "@(negedge tb_mem_stage.clk)", 
                                                                    "tb/tb_mem_stage.sv", 
-                                                                   162);
+                                                                   167);
+                vlSelf->__Vm_traceActivity[2U] = 1U;
                 __Vtask_tb_mem_stage__DOT__check__372__msg 
                     = VL_CVT_PACK_STR_NN(VL_CONCATN_NNN(__Vtask_tb_mem_stage__DOT__mem_op__355__tag, 
                                                         std::string{": store must be written exactly once"}));
@@ -7819,7 +7891,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                                nullptr, 
                                                                "@(negedge tb_mem_stage.clk)", 
                                                                "tb/tb_mem_stage.sv", 
-                                                               183);
+                                                               188);
+            vlSelf->__Vm_traceActivity[2U] = 1U;
             vlSelf->tb_mem_stage__DOT__mem_wait = 0U;
         }
         __Vlabel16: ;
@@ -7837,7 +7910,8 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       373);
+                                                       378);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__map_we = 1U;
     vlSelf->tb_mem_stage__DOT__map_valid = 1U;
     vlSelf->tb_mem_stage__DOT__map_vpn = 0x33U;
@@ -7846,18 +7920,20 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
                                                        nullptr, 
                                                        "@(negedge tb_mem_stage.clk)", 
                                                        "tb/tb_mem_stage.sv", 
-                                                       379);
+                                                       384);
+    vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->tb_mem_stage__DOT__map_we = 0U;
     vlSelf->tb_mem_stage__DOT__valid = 0U;
     if (VL_LIKELY((0U == vlSelf->tb_mem_stage__DOT__errors))) {
         VL_WRITEF("PASS: tb_mem_stage - all MEM stage tests passed\n");
     } else {
-        VL_WRITEF("[%0t] %%Fatal: tb_mem_stage.sv:388: Assertion failed in %Ntb_mem_stage: FAIL: tb_mem_stage - %0d error(s)\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_mem_stage.sv:393: Assertion failed in %Ntb_mem_stage: FAIL: tb_mem_stage - %0d error(s)\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name(),
                   32,vlSelf->tb_mem_stage__DOT__errors);
-        VL_STOP_MT("tb/tb_mem_stage.sv", 388, "");
+        VL_STOP_MT("tb/tb_mem_stage.sv", 393, "");
     }
-    VL_FINISH_MT("tb/tb_mem_stage.sv", 390, "");
+    VL_FINISH_MT("tb/tb_mem_stage.sv", 395, "");
+    vlSelf->__Vm_traceActivity[2U] = 1U;
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__1(Vtb_mem_stage___024root* vlSelf) {
@@ -7867,10 +7943,10 @@ VL_INLINE_OPT VlCoroutine Vtb_mem_stage___024root___eval_initial__TOP__Vtiming__
     // Body
     co_await vlSelf->__VdlySched.delay(0x1dcd6500ULL, 
                                        nullptr, "tb/tb_mem_stage.sv", 
-                                       402);
-    VL_WRITEF("[%0t] %%Fatal: tb_mem_stage.sv:403: Assertion failed in %Ntb_mem_stage: FAIL: tb_mem_stage timeout\n",
+                                       407);
+    VL_WRITEF("[%0t] %%Fatal: tb_mem_stage.sv:408: Assertion failed in %Ntb_mem_stage: FAIL: tb_mem_stage timeout\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("tb/tb_mem_stage.sv", 403, "");
+    VL_STOP_MT("tb/tb_mem_stage.sv", 408, "");
 }
 
 #ifdef VL_DEBUG
@@ -8311,21 +8387,21 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v1 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v1 = 0U;
-    __Vdly__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q 
-        = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q;
-    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lru__v1 = 0U;
-    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v0 = 0U;
-    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v1 = 0U;
-    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v2 = 0U;
-    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v3 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v0 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v8 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v9 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v10 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v11 = 0U;
+    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lru__v1 = 0U;
+    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v0 = 0U;
+    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v1 = 0U;
+    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v2 = 0U;
+    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__data__v3 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__valid__v0 = 0U;
     __Vdly__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state 
         = vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state;
+    __Vdly__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q 
+        = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lru__v2 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v0 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v8 = 0U;
@@ -8354,8 +8430,16 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 = 0U;
     __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v2 = 0U;
+    if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__rst_n)))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__unnamedblk3__DOT__i = 8U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__unnamedblk2__DOT__i = 8U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__unnamedblk3__DOT__w = 2U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__unnamedblk3__DOT__unnamedblk4__DOT__k = 4U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__unnamedblk2__DOT__s = 8U;
+    }
     if (vlSelf->tb_mem_stage__DOT__rst_n) {
         if (vlSelf->tb_mem_stage__DOT__tlb_flush) {
+            vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__unnamedblk4__DOT__i = 8U;
             __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v0 = 1U;
             __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v0 = 1U;
         } else if (vlSelf->tb_mem_stage__DOT__map_we) {
@@ -8514,8 +8598,31 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
             }
         }
         if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__tlb_flush)))) {
+            if (vlSelf->tb_mem_stage__DOT__map_we) {
+                if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__inv_idx)) {
+                    vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__unnamedblk5__DOT__i = 8U;
+                }
+            }
             if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__map_we)))) {
                 if (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_refill_en) {
+                    if ((0xffffffffU == vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx)) {
+                        if ((0xffffffffU == vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
+                            vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__unnamedblk6__DOT__i = 8U;
+                        }
+                        if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
+                            __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
+                                = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_vpn;
+                            __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 = 1U;
+                            __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
+                                = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx);
+                        } else {
+                            __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
+                                = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_vpn;
+                            __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 = 1U;
+                            __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
+                                = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
+                        }
+                    }
                     if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx)) {
                         __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v0 
                             = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_ppn;
@@ -8535,23 +8642,48 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
                         __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v2 
                             = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
                     }
-                    if ((0xffffffffU == vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__match_idx)) {
-                        if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx)) {
-                            __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
-                                = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_vpn;
-                            __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 = 1U;
-                            __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v0 
-                                = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__free_idx);
-                        } else {
-                            __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
-                                = vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_vpn;
-                            __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 = 1U;
-                            __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__vpn_array__v1 
-                                = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__oldest_idx);
-                        }
-                    }
                 }
             }
+        }
+        if (vlSelf->tb_mem_stage__DOT__dut__DOT__cache_access) {
+            vlSelf->tb_mem_stage__DOT__perf_cache_accesses 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_cache_accesses);
+        }
+        if (vlSelf->tb_mem_stage__DOT__mem_stall) {
+            vlSelf->tb_mem_stage__DOT__perf_mem_stall_cycles 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_mem_stall_cycles);
+        }
+        if (vlSelf->tb_mem_stage__DOT__dut__DOT__walk_start) {
+            vlSelf->tb_mem_stage__DOT__perf_page_walks 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_page_walks);
+            vlSelf->tb_mem_stage__DOT__perf_tlb_misses 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_tlb_misses);
+        }
+        if (((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__cache_access) 
+             & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit))) {
+            vlSelf->tb_mem_stage__DOT__perf_cache_hits 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_cache_hits);
+        }
+        if (((~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__hit)) 
+             & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__cache_access))) {
+            vlSelf->tb_mem_stage__DOT__perf_cache_misses 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_cache_misses);
+        }
+        if (((1U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state)) 
+             & ((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__backing_ready) 
+                & (3U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__refill_word))))) {
+            vlSelf->tb_mem_stage__DOT__perf_cache_refills 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_cache_refills);
+        }
+        if (((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__tlb_hit) 
+             & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_seen)))) {
+            vlSelf->tb_mem_stage__DOT__perf_tlb_hits 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_tlb_hits);
+        }
+        if (((IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__mem_req) 
+             & (~ (IData)(vlSelf->tb_mem_stage__DOT__translation_done)))) {
+            vlSelf->tb_mem_stage__DOT__perf_translation_stall_cycles 
+                = ((IData)(1U) + vlSelf->tb_mem_stage__DOT__perf_translation_stall_cycles);
         }
         if ((4U & (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state))) {
             __Vdly__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state = 0U;
@@ -8920,6 +9052,11 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
                 __Vdly__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__state = 1U;
             }
         }
+        if (vlSelf->tb_mem_stage__DOT__dut__DOT__resp_ack) {
+            vlSelf->tb_mem_stage__DOT__dut__DOT__translation_seen = 0U;
+        } else if (vlSelf->tb_mem_stage__DOT__translation_done) {
+            vlSelf->tb_mem_stage__DOT__dut__DOT__translation_seen = 1U;
+        }
         if ((0U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q))) {
             if (vlSelf->tb_mem_stage__DOT__dut__DOT__walk_start) {
                 vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_vpn 
@@ -8964,33 +9101,37 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
             }
         }
         vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_done = 0U;
+        vlSelf->tb_mem_stage__DOT__map_full_err = 0U;
+        vlSelf->tb_mem_stage__DOT__map_busy_err = 0U;
         if (vlSelf->tb_mem_stage__DOT__map_we) {
-            if ((1U & (~ (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__state_q)))) {
-                if (vlSelf->tb_mem_stage__DOT__map_valid) {
-                    if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx)) {
-                        __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v0 
-                            = vlSelf->tb_mem_stage__DOT__map_ppn;
-                        __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v0 = 1U;
-                        __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v0 
-                            = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx);
-                    } else if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx)) {
-                        __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 
-                            = vlSelf->tb_mem_stage__DOT__map_vpn;
-                        __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 = 1U;
-                        __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 
-                            = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx);
-                        __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v1 
-                            = vlSelf->tb_mem_stage__DOT__map_ppn;
-                        __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v1 
-                            = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx);
-                        __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v0 
-                            = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx);
-                    }
-                } else if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx)) {
-                    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v1 = 1U;
-                    __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v1 
+            if (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__state_q) {
+                vlSelf->tb_mem_stage__DOT__map_busy_err = 1U;
+            } else if (vlSelf->tb_mem_stage__DOT__map_valid) {
+                if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx)) {
+                    __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v0 
+                        = vlSelf->tb_mem_stage__DOT__map_ppn;
+                    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v0 = 1U;
+                    __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v0 
                         = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx);
+                } else if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx)) {
+                    __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 
+                        = vlSelf->tb_mem_stage__DOT__map_vpn;
+                    __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 = 1U;
+                    __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v0 
+                        = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx);
+                    __Vdlyvval__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v1 
+                        = vlSelf->tb_mem_stage__DOT__map_ppn;
+                    __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__ppn_table__v1 
+                        = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx);
+                    __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v0 
+                        = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx);
+                } else {
+                    vlSelf->tb_mem_stage__DOT__map_full_err = 1U;
                 }
+            } else if ((0xffffffffU != vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx)) {
+                __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v1 = 1U;
+                __Vdlyvdim0__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table__v1 
+                    = (7U & vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_hit_idx);
             }
         }
         if (vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__state_q) {
@@ -9028,6 +9169,15 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
             vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__state_q = 1U;
         }
     } else {
+        vlSelf->tb_mem_stage__DOT__perf_cache_accesses = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_mem_stall_cycles = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_page_walks = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_tlb_misses = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_cache_hits = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_cache_misses = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_cache_refills = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_tlb_hits = 0U;
+        vlSelf->tb_mem_stage__DOT__perf_translation_stall_cycles = 0U;
         __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__valid_array__v11 = 1U;
         __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v26 = 1U;
         __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__ppn_array__v3 = 1U;
@@ -9046,6 +9196,7 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__victim_way = 0U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__response_q = 0U;
         __Vdlyvset__tb_mem_stage__DOT__dut__DOT__g_cached__DOT__dcache_inst__DOT__lru__v2 = 1U;
+        vlSelf->tb_mem_stage__DOT__dut__DOT__translation_seen = 0U;
         __Vdly__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q = 0U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_vpn = 0U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__saved_offset = 0U;
@@ -9062,6 +9213,8 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
         vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_done = 0U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_valid = 0U;
         vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_ppn = 0U;
+        vlSelf->tb_mem_stage__DOT__map_full_err = 0U;
+        vlSelf->tb_mem_stage__DOT__map_busy_err = 0U;
         __Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__vpn_table__v1 = 1U;
     }
     if (__Vdlyvset__tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_inst__DOT__rank_array__v0) {
@@ -9686,11 +9839,41 @@ VL_INLINE_OPT void Vtb_mem_stage___024root___nba_sequent__TOP__1(Vtb_mem_stage__
             vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx = 6U;
         }
     }
+    vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 1U;
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [0U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [1U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [2U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [3U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [4U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [5U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
+    if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
+               [6U]))) {
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
+    }
     if ((1U & (~ vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__valid_table
                [7U]))) {
         if ((0xffffffffU == vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx)) {
             vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__ptw_inst__DOT__map_free_idx = 7U;
         }
+        vlSelf->tb_mem_stage__DOT__dut__DOT__pt_full = 0U;
     }
     vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__tlb_refill_en 
         = (((1U == (IData)(vlSelf->tb_mem_stage__DOT__dut__DOT__translation_inst__DOT__state_q)) 

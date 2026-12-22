@@ -13,6 +13,10 @@ VL_ATTR_COLD void Vtb_page_table_walker___024root___eval_static(Vtb_page_table_w
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_page_table_walker___024root___eval_static\n"); );
     // Body
     Vtb_page_table_walker___024root___eval_static__TOP(vlSelf);
+    vlSelf->__Vm_traceActivity[3U] = 1U;
+    vlSelf->__Vm_traceActivity[2U] = 1U;
+    vlSelf->__Vm_traceActivity[1U] = 1U;
+    vlSelf->__Vm_traceActivity[0U] = 1U;
 }
 
 VL_ATTR_COLD void Vtb_page_table_walker___024root___eval_static__TOP(Vtb_page_table_walker___024root* vlSelf) {
@@ -242,6 +246,10 @@ VL_ATTR_COLD void Vtb_page_table_walker___024root___eval_stl(Vtb_page_table_walk
     // Body
     if ((1ULL & vlSelf->__VstlTriggered.word(0U))) {
         Vtb_page_table_walker___024root___stl_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[3U] = 1U;
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        vlSelf->__Vm_traceActivity[1U] = 1U;
+        vlSelf->__Vm_traceActivity[0U] = 1U;
     }
 }
 
@@ -324,6 +332,8 @@ VL_ATTR_COLD void Vtb_page_table_walker___024root___ctor_var_reset(Vtb_page_tabl
     vlSelf->tb_page_table_walker__DOT__map_busy_err = VL_RAND_RESET_I(1);
     vlSelf->tb_page_table_walker__DOT__resp_ppn = VL_RAND_RESET_I(20);
     vlSelf->tb_page_table_walker__DOT__errors = 0;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk1__DOT__i = 0;
+    vlSelf->tb_page_table_walker__DOT__unnamedblk2__DOT__n = 0;
     vlSelf->tb_page_table_walker__DOT__dut__DOT__state_q = VL_RAND_RESET_I(1);
     for (int __Vi0 = 0; __Vi0 < 8; ++__Vi0) {
         vlSelf->tb_page_table_walker__DOT__dut__DOT__vpn_table[__Vi0] = VL_RAND_RESET_I(20);
@@ -338,8 +348,12 @@ VL_ATTR_COLD void Vtb_page_table_walker___024root___ctor_var_reset(Vtb_page_tabl
     vlSelf->tb_page_table_walker__DOT__dut__DOT__index_q = VL_RAND_RESET_I(3);
     vlSelf->tb_page_table_walker__DOT__dut__DOT__map_hit_idx = VL_RAND_RESET_I(32);
     vlSelf->tb_page_table_walker__DOT__dut__DOT__map_free_idx = VL_RAND_RESET_I(32);
+    vlSelf->tb_page_table_walker__DOT__dut__DOT__unnamedblk2__DOT__i = 0;
     vlSelf->__Vdlyvval__tb_page_table_walker__DOT__clk__v0 = VL_RAND_RESET_I(1);
     vlSelf->__Vdlyvset__tb_page_table_walker__DOT__clk__v0 = 0;
     vlSelf->__Vtrigprevexpr___TOP__tb_page_table_walker__DOT__clk__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr___TOP__tb_page_table_walker__DOT__rst_n__0 = VL_RAND_RESET_I(1);
+    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
+        vlSelf->__Vm_traceActivity[__Vi0] = 0;
+    }
 }

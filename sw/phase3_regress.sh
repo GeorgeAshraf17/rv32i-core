@@ -89,7 +89,7 @@ run_unit() {
 
     echo "=== Building $tb ===" >> "$LOG"
 
-    if ! build "$tb" "$@" "tb/$tb.sv"; then
+    if ! build "$tb" --trace "$@" "tb/$tb.sv"; then
         record "$tb (build)" 0
         return
     fi

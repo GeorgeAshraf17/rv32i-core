@@ -16,6 +16,7 @@ void Vtb_cache___024root___eval_initial(Vtb_cache___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___eval_initial\n"); );
     // Body
     Vtb_cache___024root___eval_initial__TOP(vlSelf);
+    vlSelf->__Vm_traceActivity[1U] = 1U;
     Vtb_cache___024root___eval_initial__TOP__Vtiming__0(vlSelf);
     Vtb_cache___024root___eval_initial__TOP__Vtiming__1(vlSelf);
     Vtb_cache___024root___eval_initial__TOP__Vtiming__2(vlSelf);
@@ -34,7 +35,7 @@ VL_INLINE_OPT VlCoroutine Vtb_cache___024root___eval_initial__TOP__Vtiming__2(Vt
         co_await vlSelf->__VdlySched.delay(0x1388ULL, 
                                            nullptr, 
                                            "tb/tb_cache.sv", 
-                                           18);
+                                           24);
         vlSelf->__Vdlyvval__tb_cache__DOT__clk__v0 
             = (1U & (~ (IData)(vlSelf->tb_cache__DOT__clk)));
         vlSelf->__Vdlyvset__tb_cache__DOT__clk__v0 = 1U;
@@ -45,9 +46,6 @@ VL_INLINE_OPT void Vtb_cache___024root___act_sequent__TOP__0(Vtb_cache___024root
     if (false && vlSelf) {}  // Prevent unused
     Vtb_cache__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_cache___024root___act_sequent__TOP__0\n"); );
-    // Init
-    IData/*24:0*/ tb_cache__DOT__dut__DOT__lookup_tag;
-    tb_cache__DOT__dut__DOT__lookup_tag = 0;
     // Body
     if (((0U == (IData)(vlSelf->tb_cache__DOT__dut__DOT__state)) 
          & (IData)(vlSelf->tb_cache__DOT__req_valid))) {
@@ -55,29 +53,29 @@ VL_INLINE_OPT void Vtb_cache___024root___act_sequent__TOP__0(Vtb_cache___024root
         vlSelf->tb_cache__DOT__dut__DOT__lookup_set 
             = (7U & (vlSelf->tb_cache__DOT__req_addr 
                      >> 4U));
-        tb_cache__DOT__dut__DOT__lookup_tag = (0x1ffffffU 
-                                               & (vlSelf->tb_cache__DOT__req_addr 
-                                                  >> 7U));
+        vlSelf->tb_cache__DOT__dut__DOT__lookup_tag 
+            = (0x1ffffffU & (vlSelf->tb_cache__DOT__req_addr 
+                             >> 7U));
     } else {
         vlSelf->tb_cache__DOT__perf_access = 0U;
         vlSelf->tb_cache__DOT__dut__DOT__lookup_set 
             = (7U & (IData)(vlSelf->tb_cache__DOT__dut__DOT__set_q));
-        tb_cache__DOT__dut__DOT__lookup_tag = (0x1ffffffU 
-                                               & vlSelf->tb_cache__DOT__dut__DOT__tag_q);
+        vlSelf->tb_cache__DOT__dut__DOT__lookup_tag 
+            = (0x1ffffffU & vlSelf->tb_cache__DOT__dut__DOT__tag_q);
     }
     vlSelf->tb_cache__DOT__dut__DOT__hit = 0U;
     vlSelf->tb_cache__DOT__dut__DOT__hit_way = 0U;
     if ((vlSelf->tb_cache__DOT__dut__DOT__valid[vlSelf->tb_cache__DOT__dut__DOT__lookup_set]
          [0U] & (vlSelf->tb_cache__DOT__dut__DOT__tags
                  [vlSelf->tb_cache__DOT__dut__DOT__lookup_set]
-                 [0U] == tb_cache__DOT__dut__DOT__lookup_tag))) {
+                 [0U] == vlSelf->tb_cache__DOT__dut__DOT__lookup_tag))) {
         vlSelf->tb_cache__DOT__dut__DOT__hit = 1U;
         vlSelf->tb_cache__DOT__dut__DOT__hit_way = 0U;
     }
     if ((vlSelf->tb_cache__DOT__dut__DOT__valid[vlSelf->tb_cache__DOT__dut__DOT__lookup_set]
          [1U] & (vlSelf->tb_cache__DOT__dut__DOT__tags
                  [vlSelf->tb_cache__DOT__dut__DOT__lookup_set]
-                 [1U] == tb_cache__DOT__dut__DOT__lookup_tag))) {
+                 [1U] == vlSelf->tb_cache__DOT__dut__DOT__lookup_tag))) {
         vlSelf->tb_cache__DOT__dut__DOT__hit = 1U;
         vlSelf->tb_cache__DOT__dut__DOT__hit_way = 1U;
     }
@@ -90,6 +88,7 @@ void Vtb_cache___024root___eval_act(Vtb_cache___024root* vlSelf) {
     // Body
     if ((8ULL & vlSelf->__VactTriggered.word(0U))) {
         Vtb_cache___024root___act_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[3U] = 1U;
     }
 }
 
@@ -133,15 +132,18 @@ void Vtb_cache___024root___eval_nba(Vtb_cache___024root* vlSelf) {
     // Body
     if ((1ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_cache___024root___nba_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[4U] = 1U;
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_cache___024root___nba_sequent__TOP__1(vlSelf);
+        vlSelf->__Vm_traceActivity[5U] = 1U;
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_cache___024root___nba_sequent__TOP__2(vlSelf);
     }
     if ((0xaULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_cache___024root___act_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[6U] = 1U;
     }
     if ((3ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_cache___024root___nba_comb__TOP__1(vlSelf);

@@ -65,8 +65,10 @@ assemble:
 # Phase regression tests
 # ------------------------------------------------------------
 
+.PHONY: phase0 phase1 phase2 phase3 all-phases regress
+
 phase0:
-	$(MAKE) test PROGRAM=tb/programs/phase0_basic.s
+	bash sw/phase0_regress.sh
 
 phase1: build
 	bash sw/phase1_regress.sh

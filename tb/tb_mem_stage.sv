@@ -6,6 +6,11 @@
 // to the next instruction (no bubble) when mem_stall=0.
 module tb_mem_stage;
 
+    initial begin
+    $dumpfile("waves/phase3_mem_stage.vcd");
+    $dumpvars(0, tb_mem_stage);
+    end
+    
     import rv32i_pkg::*;
 
     logic clk = 0, rst_n = 0;

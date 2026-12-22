@@ -3,6 +3,11 @@
 // Tests for rtl/page_table_walker.sv
 module tb_page_table_walker;
 
+    initial begin
+    $dumpfile("waves/phase3_page_table_walker.vcd");
+    $dumpvars(0, tb_page_table_walker);
+    end
+
     localparam int N = 8;
 
     logic clk = 0, rst_n = 0;

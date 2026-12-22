@@ -38,13 +38,17 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_page_table_walker___024root final : publi
     IData/*19:0*/ tb_page_table_walker__DOT__map_ppn;
     IData/*19:0*/ tb_page_table_walker__DOT__resp_ppn;
     IData/*31:0*/ tb_page_table_walker__DOT__errors;
+    IData/*31:0*/ tb_page_table_walker__DOT__unnamedblk1__DOT__i;
+    IData/*31:0*/ tb_page_table_walker__DOT__unnamedblk2__DOT__n;
     IData/*19:0*/ tb_page_table_walker__DOT__dut__DOT__req_vpn_q;
     IData/*31:0*/ tb_page_table_walker__DOT__dut__DOT__map_hit_idx;
     IData/*31:0*/ tb_page_table_walker__DOT__dut__DOT__map_free_idx;
+    IData/*31:0*/ tb_page_table_walker__DOT__dut__DOT__unnamedblk2__DOT__i;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*19:0*/, 8> tb_page_table_walker__DOT__dut__DOT__vpn_table;
     VlUnpacked<IData/*19:0*/, 8> tb_page_table_walker__DOT__dut__DOT__ppn_table;
     VlUnpacked<CData/*0:0*/, 8> tb_page_table_walker__DOT__dut__DOT__valid_table;
+    VlUnpacked<CData/*0:0*/, 4> __Vm_traceActivity;
     VlDelayScheduler __VdlySched;
     VlTriggerScheduler __VtrigSched_h3124d739__0;
     VlTriggerVec<1> __VstlTriggered;

@@ -504,6 +504,10 @@ VL_ATTR_COLD void Vtb_core___024root___stl_sequent__TOP__0(Vtb_core___024root* v
     vlSelf->tb_core__DOT__dut__DOT__memwb_retire = 
         ((~ (IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_retired_q)) 
          & (IData)(vlSelf->tb_core__DOT__dut__DOT__memwb_valid_q));
+    vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__idex_mem_read 
+        = ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
+           & (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
+              >> 0x14U));
     vlSelf->tb_core__DOT__dut__DOT__pred_taken_if = 
         ((vlSelf->tb_core__DOT__dut__DOT__branch_predictor_inst__DOT__vld
           [(0x3fU & (vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_q 
@@ -1202,14 +1206,17 @@ VL_ATTR_COLD void Vtb_core___024root___stl_sequent__TOP__0(Vtb_core___024root* v
         = ((IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__tlb_inst__DOT__hit_found) 
            & ((0U == (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__translation_inst__DOT__state_q)) 
               & (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stage_inst__DOT__mem_req)));
+    vlSelf->tb_core__DOT__cov_rs2_m = ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q) 
+                                       == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr));
+    vlSelf->tb_core__DOT__cov_rs1_m = ((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q) 
+                                       == (IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr));
     vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if 
-        = (((IData)(vlSelf->tb_core__DOT__dut__DOT__idex_valid_q) 
-            & (vlSelf->tb_core__DOT__dut__DOT__idex_ctrl_q 
-               >> 0x14U)) & ((0U != (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)) 
-                             & (((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
-                                 == (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)) 
-                                | ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
-                                   == (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)))));
+        = ((IData)(vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__idex_mem_read) 
+           & ((0U != (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)) 
+              & (((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs1_addr) 
+                  == (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)) 
+                 | ((IData)(vlSelf->tb_core__DOT__dut__DOT__id_rs2_addr) 
+                    == (IData)(vlSelf->tb_core__DOT__dut__DOT__idex_rd_addr_q)))));
     vlSelf->tb_core__DOT__dut__DOT__ex_stage_inst__DOT__rs2_fwd 
         = ((1U == (IData)(vlSelf->tb_core__DOT__dut__DOT__fwd_b_sel))
             ? vlSelf->tb_core__DOT__dut__DOT__exmem_fwd_data
@@ -1462,4 +1469,9 @@ VL_ATTR_COLD void Vtb_core___024root___stl_sequent__TOP__0(Vtb_core___024root* v
             : ((IData)(vlSelf->tb_core__DOT__dut__DOT__pred_taken_if)
                 ? vlSelf->tb_core__DOT__dut__DOT__pred_target_if
                 : ((IData)(4U) + vlSelf->tb_core__DOT__dut__DOT__if_stage_inst__DOT__pc_q)));
+    vlSelf->tb_core__DOT__cov_stall = (((~ (IData)(vlSelf->tb_core__DOT__dut__DOT__mem_stall)) 
+                                        & (~ (IData)(vlSelf->tb_core__DOT__dut__DOT__jump_commit))) 
+                                       & (IData)(vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if));
+    vlSelf->tb_core__DOT____VdfgTmp_h34041882__0 = 
+        ((IData)(vlSelf->tb_core__DOT__cov_rs1_m) & (IData)(vlSelf->tb_core__DOT__cov_stall));
 }

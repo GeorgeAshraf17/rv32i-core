@@ -24,10 +24,25 @@ void Vtb_core___024root___eval_initial(Vtb_core___024root* vlSelf) {
         = vlSelf->tb_core__DOT__rst_n;
 }
 
-VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____Vfork_1__0(Vtb_core___024root* vlSelf) {
+VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0(Vtb_core___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_initial__TOP__Vtiming__0____Vfork_1__0\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_initial__TOP__Vtiming__0\n"); );
+    // Body
+    vlSelf->tb_core__DOT__clk = 0U;
+    while (1U) {
+        co_await vlSelf->__VdlySched.delay(0x1388ULL, 
+                                           nullptr, 
+                                           "tb/tb_core.sv", 
+                                           53);
+        vlSelf->tb_core__DOT__clk = (1U & (~ (IData)(vlSelf->tb_core__DOT__clk)));
+    }
+}
+
+VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__1____Vfork_1__0(Vtb_core___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_initial__TOP__Vtiming__1____Vfork_1__0\n"); );
     // Init
     IData/*19:0*/ __Vtask_tb_core__DOT__map_page__0__vpn;
     __Vtask_tb_core__DOT__map_page__0__vpn = 0;
@@ -52,7 +67,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       97);
+                                                       100);
     vlSelf->tb_core__DOT__map_we = 1U;
     vlSelf->tb_core__DOT__map_valid = 1U;
     vlSelf->tb_core__DOT__map_vpn = __Vtask_tb_core__DOT__map_page__0__vpn;
@@ -61,7 +76,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       102);
+                                                       105);
     vlSelf->tb_core__DOT__map_we = 0U;
     vlSelf->tb_core__DOT__map_valid = 0U;
     __Vtask_tb_core__DOT__map_page__1__ppn = 1U;
@@ -70,7 +85,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       97);
+                                                       100);
     vlSelf->tb_core__DOT__map_we = 1U;
     vlSelf->tb_core__DOT__map_valid = 1U;
     vlSelf->tb_core__DOT__map_vpn = __Vtask_tb_core__DOT__map_page__1__vpn;
@@ -79,7 +94,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       102);
+                                                       105);
     vlSelf->tb_core__DOT__map_we = 0U;
     vlSelf->tb_core__DOT__map_valid = 0U;
     __Vtask_tb_core__DOT__map_page__2__ppn = 3U;
@@ -88,7 +103,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       97);
+                                                       100);
     vlSelf->tb_core__DOT__map_we = 1U;
     vlSelf->tb_core__DOT__map_valid = 1U;
     vlSelf->tb_core__DOT__map_vpn = __Vtask_tb_core__DOT__map_page__2__vpn;
@@ -97,7 +112,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       102);
+                                                       105);
     vlSelf->tb_core__DOT__map_we = 0U;
     vlSelf->tb_core__DOT__map_valid = 0U;
     __Vtask_tb_core__DOT__map_page__3__ppn = 2U;
@@ -106,7 +121,7 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       97);
+                                                       100);
     vlSelf->tb_core__DOT__map_we = 1U;
     vlSelf->tb_core__DOT__map_valid = 1U;
     vlSelf->tb_core__DOT__map_vpn = __Vtask_tb_core__DOT__map_page__3__vpn;
@@ -115,23 +130,9 @@ VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__0____
                                                        nullptr, 
                                                        "@(negedge tb_core.clk)", 
                                                        "tb/tb_core.sv", 
-                                                       102);
+                                                       105);
     vlSelf->tb_core__DOT__map_we = 0U;
     vlSelf->tb_core__DOT__map_valid = 0U;
-}
-
-VL_INLINE_OPT VlCoroutine Vtb_core___024root___eval_initial__TOP__Vtiming__1(Vtb_core___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_initial__TOP__Vtiming__1\n"); );
-    // Body
-    while (1U) {
-        co_await vlSelf->__VdlySched.delay(0x1388ULL, 
-                                           nullptr, 
-                                           "tb/tb_core.sv", 
-                                           51);
-        vlSelf->tb_core__DOT__clk = (1U & (~ (IData)(vlSelf->tb_core__DOT__clk)));
-    }
 }
 
 VL_INLINE_OPT void Vtb_core___024root___act_comb__TOP__0(Vtb_core___024root* vlSelf) {
@@ -276,7 +277,7 @@ void Vtb_core___024root___eval_act(Vtb_core___024root* vlSelf) {
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_act\n"); );
     // Body
-    if ((5ULL & vlSelf->__VactTriggered.word(0U))) {
+    if ((9ULL & vlSelf->__VactTriggered.word(0U))) {
         Vtb_core___024root___act_comb__TOP__0(vlSelf);
     }
 }
@@ -317,7 +318,7 @@ void Vtb_core___024root___eval_nba(Vtb_core___024root* vlSelf) {
         Vtb_core___024root___nba_sequent__TOP__1(vlSelf);
         vlSelf->__Vm_traceActivity[4U] = 1U;
     }
-    if ((7ULL & vlSelf->__VnbaTriggered.word(0U))) {
+    if ((0xbULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_core___024root___act_comb__TOP__0(vlSelf);
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
@@ -334,13 +335,13 @@ void Vtb_core___024root___timing_resume(Vtb_core___024root* vlSelf) {
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___timing_resume\n"); );
     // Body
-    if ((4ULL & vlSelf->__VactTriggered.word(0U))) {
+    if ((8ULL & vlSelf->__VactTriggered.word(0U))) {
         vlSelf->__VtrigSched_h3f7a0c1e__0.resume("@(negedge tb_core.clk)");
     }
     if ((1ULL & vlSelf->__VactTriggered.word(0U))) {
         vlSelf->__VtrigSched_h3f7a0a5b__0.resume("@(posedge tb_core.clk)");
     }
-    if ((8ULL & vlSelf->__VactTriggered.word(0U))) {
+    if ((4ULL & vlSelf->__VactTriggered.word(0U))) {
         vlSelf->__VdlySched.resume();
     }
 }
@@ -350,7 +351,7 @@ void Vtb_core___024root___timing_commit(Vtb_core___024root* vlSelf) {
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___timing_commit\n"); );
     // Body
-    if ((! (4ULL & vlSelf->__VactTriggered.word(0U)))) {
+    if ((! (8ULL & vlSelf->__VactTriggered.word(0U)))) {
         vlSelf->__VtrigSched_h3f7a0c1e__0.commit("@(negedge tb_core.clk)");
     }
     if ((! (1ULL & vlSelf->__VactTriggered.word(0U)))) {

@@ -26,7 +26,6 @@ VL_ATTR_COLD void Vtb_core___024root___eval_static__TOP(Vtb_core___024root* vlSe
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_static__TOP\n"); );
     // Body
-    vlSelf->tb_core__DOT__clk = 0U;
     vlSelf->tb_core__DOT__rst_n = 0U;
     vlSelf->tb_core__DOT__map_we = 0U;
     vlSelf->tb_core__DOT__map_valid = 0U;
@@ -36,13 +35,6 @@ VL_ATTR_COLD void Vtb_core___024root___eval_static__TOP(Vtb_core___024root* vlSe
     vlSelf->tb_core__DOT__expected_faults = 0xffffffffU;
     vlSelf->tb_core__DOT__cycles = 0U;
     vlSelf->tb_core__DOT__faults = 0U;
-    vlSelf->tb_core__DOT__cov_load_use = 0U;
-    vlSelf->tb_core__DOT__cov_branch_taken = 0U;
-    vlSelf->tb_core__DOT__cov_branch_not_taken = 0U;
-    vlSelf->tb_core__DOT__cov_ex_trap = 0U;
-    vlSelf->tb_core__DOT__cov_page_fault = 0U;
-    vlSelf->tb_core__DOT__prev_hazard_stall = 0U;
-    vlSelf->tb_core__DOT__prev_page_fault = 0U;
 }
 
 VL_ATTR_COLD void Vtb_core___024root___eval_initial__TOP(Vtb_core___024root* vlSelf) {
@@ -98,10 +90,33 @@ VL_ATTR_COLD void Vtb_core___024root___eval_initial__TOP(Vtb_core___024root* vlS
     }
 }
 
+VL_ATTR_COLD void Vtb_core___024root___eval_final__TOP(Vtb_core___024root* vlSelf);
+
 VL_ATTR_COLD void Vtb_core___024root___eval_final(Vtb_core___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_final\n"); );
+    // Body
+    Vtb_core___024root___eval_final__TOP(vlSelf);
+}
+
+VL_ATTR_COLD void Vtb_core___024root___eval_final__TOP(Vtb_core___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtb_core__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_core___024root___eval_final__TOP\n"); );
+    // Body
+    VL_WRITEF("=== Load-Use Coverage Summary (%@) ===\n  load_use_stall_total  : %0d\n  load_use_events       : %0d\n  back_to_back_events   : %0d\n  load_use_rs1_only     : %0d\n  load_use_rs2_only     : %0d\n  load_use_both         : %0d\n  load_to_x0_no_stall   : %0d\n  load_use_store_data   : %0d\n  load_use_load_base    : %0d\n  load_overrides_alu    : %0d\n  double_stall_errors   : %0d (must be 0)\n",
+              -1,&(vlSelf->tb_core__DOT__program_file),
+              32,vlSelf->tb_core__DOT__cnt_total,32,
+              vlSelf->tb_core__DOT__cnt_events,32,vlSelf->tb_core__DOT__cnt_back_to_back,
+              32,vlSelf->tb_core__DOT__cnt_rs1_only,
+              32,vlSelf->tb_core__DOT__cnt_rs2_only,
+              32,vlSelf->tb_core__DOT__cnt_both,32,
+              vlSelf->tb_core__DOT__cnt_x0_no_stall,
+              32,vlSelf->tb_core__DOT__cnt_store_data,
+              32,vlSelf->tb_core__DOT__cnt_load_base,
+              32,vlSelf->tb_core__DOT__cnt_override,
+              32,vlSelf->tb_core__DOT__cnt_double_stall);
 }
 
 #ifdef VL_DEBUG
@@ -202,10 +217,10 @@ VL_ATTR_COLD void Vtb_core___024root___dump_triggers__act(Vtb_core___024root* vl
         VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge tb_core.clk or negedge tb_core.rst_n)\n");
     }
     if ((4ULL & vlSelf->__VactTriggered.word(0U))) {
-        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(negedge tb_core.clk)\n");
+        VL_DBG_MSGF("         'act' region trigger index 2 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
     }
     if ((8ULL & vlSelf->__VactTriggered.word(0U))) {
-        VL_DBG_MSGF("         'act' region trigger index 3 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
+        VL_DBG_MSGF("         'act' region trigger index 3 is active: @(negedge tb_core.clk)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -226,10 +241,10 @@ VL_ATTR_COLD void Vtb_core___024root___dump_triggers__nba(Vtb_core___024root* vl
         VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge tb_core.clk or negedge tb_core.rst_n)\n");
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
-        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(negedge tb_core.clk)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
     }
     if ((8ULL & vlSelf->__VnbaTriggered.word(0U))) {
-        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @([true] __VdlySched.awaitingCurrentTime())\n");
+        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @(negedge tb_core.clk)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -270,6 +285,24 @@ VL_ATTR_COLD void Vtb_core___024root___ctor_var_reset(Vtb_core___024root* vlSelf
     vlSelf->tb_core__DOT__cov_page_fault = VL_RAND_RESET_I(32);
     vlSelf->tb_core__DOT__prev_hazard_stall = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__prev_page_fault = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__cov_stall = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__cov_rs1_m = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__cov_rs2_m = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__cov_stall_prev = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__cnt_total = 0;
+    vlSelf->tb_core__DOT__cnt_rs1_only = 0;
+    vlSelf->tb_core__DOT__cnt_rs2_only = 0;
+    vlSelf->tb_core__DOT__cnt_both = 0;
+    vlSelf->tb_core__DOT__cnt_x0_no_stall = 0;
+    vlSelf->tb_core__DOT__cnt_store_data = 0;
+    vlSelf->tb_core__DOT__cnt_load_base = 0;
+    vlSelf->tb_core__DOT__cnt_override = 0;
+    vlSelf->tb_core__DOT__cnt_double_stall = 0;
+    vlSelf->tb_core__DOT__cnt_events = 0;
+    vlSelf->tb_core__DOT__cnt_back_to_back = 0;
+    vlSelf->tb_core__DOT__cov_prev_consumer_pc = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT__cov_prev_consumer_instr = VL_RAND_RESET_I(32);
+    vlSelf->tb_core__DOT____VdfgTmp_h34041882__0 = 0;
     vlSelf->tb_core__DOT__dut__DOT__stall_if = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__hazard_stall_if = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__mem_stall = VL_RAND_RESET_I(1);
@@ -329,6 +362,7 @@ VL_ATTR_COLD void Vtb_core___024root___ctor_var_reset(Vtb_core___024root* vlSelf
     vlSelf->tb_core__DOT__dut__DOT__memwb_retire = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__memwb_reg_write = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__exmem_reg_write = VL_RAND_RESET_I(1);
+    vlSelf->tb_core__DOT__dut__DOT____Vcellinp__hazard_unit_inst__idex_mem_read = VL_RAND_RESET_I(1);
     vlSelf->tb_core__DOT__dut__DOT__prev_mem_stall = VL_RAND_RESET_I(1);
     VL_RAND_RESET_W(199, vlSelf->tb_core__DOT__dut__DOT__held_idex_state);
     VL_RAND_RESET_W(124, vlSelf->tb_core__DOT__dut__DOT__held_exmem_state);
