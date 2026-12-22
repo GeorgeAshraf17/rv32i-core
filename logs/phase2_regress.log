@@ -1,0 +1,743 @@
+=== Building core ===
+make[1]: Entering directory '/d/Mine/GitHub/eecg341-rv32i-core'
+make[1]: Nothing to be done for 'build'.
+make[1]: Leaving directory '/d/Mine/GitHub/eecg341-rv32i-core'
+=== branch_all_6_types_taken_nottaken (tb/programs/phase2_branch_all.s) ===
+asm.py: assembled 47 instructions -> tb/programs/phase2_branch_all.hex
+golden_model: halted (EBREAK at PC=0x000000b8)
+golden_model: 16 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_branch_all.s -> tb/programs/phase2_branch_all.hex ==
+== Running RTL simulation on tb/programs/phase2_branch_all.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 88 cycles (0 page faults)
+PERF: retired=34 cache_access=6 hits=4 misses=2 refills=2
+FCOV: load_use=0 branch_taken=6 branch_not_taken=6 ex_trap=0 page_fault=0 cache_hit=4 cache_miss=2 tlb_hit=5 tlb_miss=1 page_walk=1
+PERF: tlb_hits=5 tlb_misses=1 page_walks=1 mem_stall=37 translation_stall=3 CPI=2.558824
+- tb\tb_core.sv:198: Verilog $finish
+[905000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_branch_all.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 905ns; walltime 0.002 s; speed 596.081 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_branch_all.hex ==
+PASS: tb/programs/phase2_branch_all.hex matches golden_model.py (16 retirements).
+=== branch_forwarding_load_use_basic (tb/programs/phase2_branch_hazard.s) ===
+asm.py: assembled 17 instructions -> tb/programs/phase2_branch_hazard.hex
+golden_model: halted (EBREAK at PC=0x00000040)
+golden_model: 7 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_branch_hazard.s -> tb/programs/phase2_branch_hazard.hex ==
+== Running RTL simulation on tb/programs/phase2_branch_hazard.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 40 cycles (0 page faults)
+PERF: retired=10 cache_access=3 hits=2 misses=1 refills=1
+FCOV: load_use=1 branch_taken=3 branch_not_taken=0 ex_trap=0 page_fault=0 cache_hit=2 cache_miss=1 tlb_hit=2 tlb_miss=1 page_walk=1
+PERF: tlb_hits=2 tlb_misses=1 page_walks=1 mem_stall=18 translation_stall=3 CPI=3.900000
+- tb\tb_core.sv:198: Verilog $finish
+[425000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_branch_hazard.hex) ===
+  load_use_stall_total  : 1
+  load_use_events       : 1
+  back_to_back_events   : 0
+  load_use_rs1_only     : 1
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 425ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_branch_hazard.hex ==
+PASS: tb/programs/phase2_branch_hazard.hex matches golden_model.py (7 retirements).
+=== branch_forwarding_all_paths (tb/programs/phase2_branch_fwd_all.s) ===
+asm.py: assembled 27 instructions -> tb/programs/phase2_branch_fwd_all.hex
+golden_model: halted (EBREAK at PC=0x00000068)
+golden_model: 16 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_branch_fwd_all.s -> tb/programs/phase2_branch_fwd_all.hex ==
+== Running RTL simulation on tb/programs/phase2_branch_fwd_all.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 60 cycles (0 page faults)
+PERF: retired=22 cache_access=5 hits=4 misses=1 refills=1
+FCOV: load_use=1 branch_taken=4 branch_not_taken=2 ex_trap=0 page_fault=0 cache_hit=4 cache_miss=1 tlb_hit=4 tlb_miss=1 page_walk=1
+PERF: tlb_hits=4 tlb_misses=1 page_walks=1 mem_stall=24 translation_stall=3 CPI=2.681818
+- tb\tb_core.sv:198: Verilog $finish
+[625000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_branch_fwd_all.hex) ===
+  load_use_stall_total  : 1
+  load_use_events       : 1
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 1
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 625ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_branch_fwd_all.hex ==
+PASS: tb/programs/phase2_branch_fwd_all.hex matches golden_model.py (16 retirements).
+=== wrong_path_no_side_effects (tb/programs/phase2_wrongpath.s) ===
+asm.py: assembled 12 instructions -> tb/programs/phase2_wrongpath.hex
+golden_model: halted (EBREAK at PC=0x0000002c)
+golden_model: 10 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_wrongpath.s -> tb/programs/phase2_wrongpath.hex ==
+== Running RTL simulation on tb/programs/phase2_wrongpath.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 42 cycles (0 page faults)
+PERF: retired=15 cache_access=3 hits=2 misses=1 refills=1
+FCOV: load_use=0 branch_taken=4 branch_not_taken=1 ex_trap=0 page_fault=0 cache_hit=2 cache_miss=1 tlb_hit=2 tlb_miss=1 page_walk=1
+PERF: tlb_hits=2 tlb_misses=1 page_walks=1 mem_stall=16 translation_stall=3 CPI=2.733333
+- tb\tb_core.sv:198: Verilog $finish
+[445000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_wrongpath.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 445ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_wrongpath.hex ==
+PASS: tb/programs/phase2_wrongpath.hex matches golden_model.py (10 retirements).
+=== shift_immediates_legal (tb/programs/phase2_shift_legal.s) ===
+asm.py: assembled 21 instructions -> tb/programs/phase2_shift_legal.hex
+golden_model: halted (EBREAK at PC=0x00000050)
+golden_model: 14 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_shift_legal.s -> tb/programs/phase2_shift_legal.hex ==
+== Running RTL simulation on tb/programs/phase2_shift_legal.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 62 cycles (0 page faults)
+PERF: retired=20 cache_access=6 hits=4 misses=2 refills=2
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=0 page_fault=0 cache_hit=4 cache_miss=2 tlb_hit=5 tlb_miss=1 page_walk=1
+PERF: tlb_hits=5 tlb_misses=1 page_walks=1 mem_stall=37 translation_stall=3 CPI=3.050000
+- tb\tb_core.sv:198: Verilog $finish
+[645000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_shift_legal.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 645ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_shift_legal.hex ==
+PASS: tb/programs/phase2_shift_legal.hex matches golden_model.py (14 retirements).
+=== predictor_sample_branch (tb/programs/sample_branch.s) ===
+asm.py: assembled 8 instructions -> tb/programs/sample_branch.hex
+golden_model: halted (EBREAK at PC=0x0000001c)
+golden_model: 14 retirements written to golden_log.txt
+== Assembling tb/programs/sample_branch.s -> tb/programs/sample_branch.hex ==
+== Running RTL simulation on tb/programs/sample_branch.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 42 cycles (0 page faults)
+PERF: retired=19 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=4 branch_not_taken=1 ex_trap=0 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=14 translation_stall=3 CPI=2.157895
+- tb\tb_core.sv:198: Verilog $finish
+[445000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/sample_branch.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 445ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/sample_branch.hex ==
+PASS: tb/programs/sample_branch.hex matches golden_model.py (14 retirements).
+=== nested_loops_alternating_branch (tb/programs/phase2_pred_loops.s) ===
+asm.py: assembled 15 instructions -> tb/programs/phase2_pred_loops.hex
+golden_model: halted (EBREAK at PC=0x00000038)
+golden_model: 46 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_pred_loops.s -> tb/programs/phase2_pred_loops.hex ==
+== Running RTL simulation on tb/programs/phase2_pred_loops.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 110 cycles (0 page faults)
+PERF: retired=66 cache_access=2 hits=1 misses=1 refills=1
+FCOV: load_use=0 branch_taken=13 branch_not_taken=7 ex_trap=0 page_fault=0 cache_hit=1 cache_miss=1 tlb_hit=1 tlb_miss=1 page_walk=1
+PERF: tlb_hits=1 tlb_misses=1 page_walks=1 mem_stall=17 translation_stall=3 CPI=1.651515
+- tb\tb_core.sv:198: Verilog $finish
+[1125000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_pred_loops.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1us; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_pred_loops.hex ==
+PASS: tb/programs/phase2_pred_loops.hex matches golden_model.py (46 retirements).
+=== phase1_hazards_sample (tb/programs/sample_hazards.s) ===
+asm.py: assembled 8 instructions -> tb/programs/sample_hazards.hex
+golden_model: halted (EBREAK at PC=0x0000001c)
+golden_model: 7 retirements written to golden_log.txt
+== Assembling tb/programs/sample_hazards.s -> tb/programs/sample_hazards.hex ==
+== Running RTL simulation on tb/programs/sample_hazards.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 28 cycles (0 page faults)
+PERF: retired=7 cache_access=2 hits=1 misses=1 refills=1
+FCOV: load_use=1 branch_taken=0 branch_not_taken=0 ex_trap=0 page_fault=0 cache_hit=1 cache_miss=1 tlb_hit=1 tlb_miss=1 page_walk=1
+PERF: tlb_hits=1 tlb_misses=1 page_walks=1 mem_stall=15 translation_stall=3 CPI=3.857143
+- tb\tb_core.sv:198: Verilog $finish
+[305000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/sample_hazards.hex) ===
+  load_use_stall_total  : 1
+  load_use_events       : 1
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 1
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 305ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/sample_hazards.hex ==
+PASS: tb/programs/sample_hazards.hex matches golden_model.py (7 retirements).
+=== trap_ecall (tb/programs/phase2_trap_ecall.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_ecall.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_ecall.s -> tb/programs/phase2_trap_ecall.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_ecall.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_ecall.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_ecall.hex ==
+PASS: tb/programs/phase2_trap_ecall.hex matches golden_model.py (3 retirements).
+=== trap_illegal (tb/programs/phase2_trap_illegal.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal.s -> tb/programs/phase2_trap_illegal.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_illegal.hex ==
+PASS: tb/programs/phase2_trap_illegal.hex matches golden_model.py (3 retirements).
+=== trap_illegal_sys (tb/programs/phase2_trap_illegal_sys.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_sys.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_sys.s -> tb/programs/phase2_trap_illegal_sys.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_sys.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_sys.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_illegal_sys.hex ==
+PASS: tb/programs/phase2_trap_illegal_sys.hex matches golden_model.py (3 retirements).
+=== trap_lw_misaligned (tb/programs/phase2_trap_lw_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_lw_misaligned.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_lw_misaligned.s -> tb/programs/phase2_trap_lw_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_lw_misaligned.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_lw_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_lw_misaligned.hex ==
+PASS: tb/programs/phase2_trap_lw_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_lh_misaligned (tb/programs/phase2_trap_lh_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_lh_misaligned.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_lh_misaligned.s -> tb/programs/phase2_trap_lh_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_lh_misaligned.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_lh_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.015 s; speed 17.046 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_lh_misaligned.hex ==
+PASS: tb/programs/phase2_trap_lh_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_sw_misaligned (tb/programs/phase2_trap_sw_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_sw_misaligned.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 4 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_sw_misaligned.s -> tb/programs/phase2_trap_sw_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_sw_misaligned.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 24 cycles (0 page faults)
+PERF: retired=4 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=5.750000
+- tb\tb_core.sv:198: Verilog $finish
+[265000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_sw_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 265ns; walltime 0.008 s; speed 31.983 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_sw_misaligned.hex ==
+PASS: tb/programs/phase2_trap_sw_misaligned.hex matches golden_model.py (4 retirements).
+=== trap_jalr_misalign (tb/programs/phase2_trap_jalr_misalign.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_jalr_misalign.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_jalr_misalign.s -> tb/programs/phase2_trap_jalr_misalign.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_jalr_misalign.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_jalr_misalign.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.003 s; speed 93.101 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_jalr_misalign.hex ==
+PASS: tb/programs/phase2_trap_jalr_misalign.hex matches golden_model.py (3 retirements).
+=== trap_jal_misalign (tb/programs/phase2_trap_jal_misalign.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_jal_misalign.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_jal_misalign.s -> tb/programs/phase2_trap_jal_misalign.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_jal_misalign.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_jal_misalign.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_jal_misalign.hex ==
+PASS: tb/programs/phase2_trap_jal_misalign.hex matches golden_model.py (3 retirements).
+=== trap_br_taken_misaligned (tb/programs/phase2_trap_br_taken_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_br_taken_misaligned.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_br_taken_misaligned.s -> tb/programs/phase2_trap_br_taken_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_br_taken_misaligned.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=1 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_br_taken_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.002 s; speed 126.484 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_br_taken_misaligned.hex ==
+PASS: tb/programs/phase2_trap_br_taken_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_br_nottaken_misaligned (tb/programs/phase2_trap_br_nottaken_misaligned.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_br_nottaken_misaligned.hex
+golden_model: halted (EBREAK at PC=0x00000010)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_br_nottaken_misaligned.s -> tb/programs/phase2_trap_br_nottaken_misaligned.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_br_nottaken_misaligned.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 9 cycles (0 page faults)
+PERF: retired=4 cache_access=0 hits=0 misses=0 refills=0
+FCOV: load_use=0 branch_taken=0 branch_not_taken=1 ex_trap=0 page_fault=0 cache_hit=0 cache_miss=0 tlb_hit=0 tlb_miss=0 page_walk=0
+PERF: tlb_hits=0 tlb_misses=0 page_walks=0 mem_stall=0 translation_stall=0 CPI=2.000000
+- tb\tb_core.sv:198: Verilog $finish
+[115000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_br_nottaken_misaligned.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 115ns; walltime 0.008 s; speed 14.084 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_br_nottaken_misaligned.hex ==
+PASS: tb/programs/phase2_trap_br_nottaken_misaligned.hex matches golden_model.py (3 retirements).
+=== trap_illegal_slli_f7 (tb/programs/phase2_trap_illegal_slli_f7.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_slli_f7.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_slli_f7.s -> tb/programs/phase2_trap_illegal_slli_f7.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_slli_f7.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_slli_f7.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.002 s; speed 126.964 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_illegal_slli_f7.hex ==
+PASS: tb/programs/phase2_trap_illegal_slli_f7.hex matches golden_model.py (3 retirements).
+=== trap_illegal_srli_f7 (tb/programs/phase2_trap_illegal_srli_f7.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_srli_f7.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_srli_f7.s -> tb/programs/phase2_trap_illegal_srli_f7.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_srli_f7.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_srli_f7.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.021 s; speed 12.434 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_illegal_srli_f7.hex ==
+PASS: tb/programs/phase2_trap_illegal_srli_f7.hex matches golden_model.py (3 retirements).
+=== trap_illegal_sll_f7 (tb/programs/phase2_trap_illegal_sll_f7.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_sll_f7.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_sll_f7.s -> tb/programs/phase2_trap_illegal_sll_f7.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_sll_f7.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_sll_f7.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_illegal_sll_f7.hex ==
+PASS: tb/programs/phase2_trap_illegal_sll_f7.hex matches golden_model.py (3 retirements).
+=== trap_illegal_branch_f3 (tb/programs/phase2_trap_illegal_branch_f3.s) ===
+asm.py: assembled 67 instructions -> tb/programs/phase2_trap_illegal_branch_f3.hex
+golden_model: halted (EBREAK at PC=0x00000108)
+golden_model: 3 retirements written to golden_log.txt
+== Assembling tb/programs/phase2_trap_illegal_branch_f3.s -> tb/programs/phase2_trap_illegal_branch_f3.hex ==
+== Running RTL simulation on tb/programs/phase2_trap_illegal_branch_f3.hex ==
+tb_core: EBREAK retired
+PASS: core run finished in 23 cycles (0 page faults)
+PERF: retired=3 cache_access=1 hits=0 misses=1 refills=1
+FCOV: load_use=0 branch_taken=0 branch_not_taken=0 ex_trap=1 page_fault=0 cache_hit=0 cache_miss=1 tlb_hit=0 tlb_miss=1 page_walk=1
+PERF: tlb_hits=0 tlb_misses=1 page_walks=1 mem_stall=12 translation_stall=3 CPI=7.333333
+- tb\tb_core.sv:198: Verilog $finish
+[255000] %Fatal: tb_core.sv:204: Assertion failed in tb_core: tb_core: max cycle count reached (2000)
+=== Load-Use Coverage Summary (tb/programs/phase2_trap_illegal_branch_f3.hex) ===
+  load_use_stall_total  : 0
+  load_use_events       : 0
+  back_to_back_events   : 0
+  load_use_rs1_only     : 0
+  load_use_rs2_only     : 0
+  load_use_both         : 0
+  load_to_x0_no_stall   : 0
+  load_use_store_data   : 0
+  load_use_load_base    : 0
+  load_overrides_alu    : 0
+  double_stall_errors   : 0 (must be 0)
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 255ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 9 MB
+PASS: RTL simulation completed with EBREAK.
+== Running golden model on tb/programs/phase2_trap_illegal_branch_f3.hex ==
+PASS: tb/programs/phase2_trap_illegal_branch_f3.hex matches golden_model.py (3 retirements).
+make[1]: Entering directory '/d/Mine/GitHub/eecg341-rv32i-core/obj_bpred'
+g++ -Os -O2 -I.  -MMD -ID:/msys64/ucrt64/share/verilator/include -ID:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_bpred.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o D:/msys64/ucrt64/share/verilator/include/verilated.cpp
+D:/msys64/ucrt64/share/verilator/include/verilated.cpp:78:10: warning: 'STDOUT_FILENO' redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      |          ^~~~~~~~~~~~~
+In file included from D:/msys64/ucrt64/include/locale.h:12,
+                 from D:/msys64/ucrt64/include/c++/16.2.0/clocale:47,
+                 from D:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from D:/msys64/ucrt64/include/c++/16.2.0/bits/localefwd.h:42,
+                 from D:/msys64/ucrt64/include/c++/16.2.0/string:48,
+                 from D:/msys64/ucrt64/share/verilator/include/verilatedos.h:697,
+                 from D:/msys64/ucrt64/share/verilator/include/verilated.cpp:51:
+D:/msys64/ucrt64/include/stdio.h:56:9: note: this is the location of the previous definition
+   56 | #define STDOUT_FILENO   1
+      |         ^~~~~~~~~~~~~
+D:/msys64/ucrt64/share/verilator/include/verilated.cpp:79:10: warning: 'STDERR_FILENO' redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      |          ^~~~~~~~~~~~~
+D:/msys64/ucrt64/include/stdio.h:57:9: note: this is the location of the previous definition
+   57 | #define STDERR_FILENO   2
+      |         ^~~~~~~~~~~~~
+g++ -Os -O2 -I.  -MMD -ID:/msys64/ucrt64/share/verilator/include -ID:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_bpred.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o D:/msys64/ucrt64/share/verilator/include/verilated_timing.cpp
+g++ -Os -O2 -I.  -MMD -ID:/msys64/ucrt64/share/verilator/include -ID:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_bpred.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o D:/msys64/ucrt64/share/verilator/include/verilated_threads.cpp
+python3 D:/msys64/ucrt64/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_bpred.cpp Vtb_bpred___024root__0.cpp Vtb_bpred__main.cpp Vtb_bpred___024root__Slow.cpp Vtb_bpred___024root__0__Slow.cpp Vtb_bpred__Syms__Slow.cpp > Vtb_bpred__ALL.cpp
+g++ -Os -O2 -I.  -MMD -ID:/msys64/ucrt64/share/verilator/include -ID:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_bpred.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtb_bpred__ALL.o Vtb_bpred__ALL.cpp
+g++    verilated.o verilated_timing.o verilated_threads.o Vtb_bpred__ALL.a    -pthread -lpthread -latomic   -o Vtb_bpred
+rm Vtb_bpred__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/d/Mine/GitHub/eecg341-rv32i-core/obj_bpred'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.051 MB sources in 4 modules, into 0.097 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 20.435 s (elab=0.000, cvt=0.053, bld=20.333); cpu 0.016 s on 1 threads; allocated 20.957 MB
+PASS: invalid entry -> not taken
+PASS: invalid entry -> target = pc+4
+PASS: first taken allocates BHT=10
+PASS: hit + BHT>=2 -> predict taken
+PASS: BTB returns stored target
+PASS: taken: 10->11
+PASS: taken: saturates at 11
+PASS: not-taken: 11->10
+PASS: 10 still predicts taken
+PASS: not-taken: 10->01
+PASS: 01 predicts not taken
+PASS: not-taken: 01->00
+PASS: not-taken: saturates at 00
+PASS: taken: 00->01
+PASS: taken updates BTB target
+PASS: 01->10 predicts taken again
+PASS: tag mismatch -> not taken
+PASS: tag mismatch -> target = pc+4
+PASS: alias replaces entry, BHT=01
+PASS: old PC now misses (tag mismatch)
+PASS: misaligned target is not learned
+ALL BPRED TESTS PASSED
+- tb\tb_bpred.sv:56: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 146ps; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.016 s on 1 threads; allocated 9 MB
