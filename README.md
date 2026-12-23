@@ -1,4 +1,3 @@
-
 # 5-Stage Pipelined RV32I Processor
 
 A 32-bit RISC-V processor implementing a five-stage in-order pipeline, developed using SystemVerilog and verified with Verilator.
@@ -18,7 +17,7 @@ The project extends a baseline RV32I datapath with pipeline hazard handling, dyn
 - [Repository Structure](#repository-structure)
 - [Requirements](#requirements)
 - [Getting Started](#getting-started)
-- [Running Tests](#running-tests)
+- [Running the Project](#running-the-project)
 - [Waveform Inspection](#waveform-inspection)
 - [Documentation](#documentation)
 - [Team Contributions](#team-contributions)
@@ -49,32 +48,31 @@ The processor uses an in-order five-stage architecture with pipeline registers b
 ```text
                  ┌───────────────────────────────┐
                  │       Branch Predictor        │
-                 │         BHT + BTB             │
+                 │          BHT + BTB            │
                  └───────────────┬───────────────┘
                                  │
                                  ▼
 ┌────────┐   ┌────────┐   ┌────────┐   ┌────────┐   ┌────────┐
 │   IF   │──▶│   ID   │──▶│   EX   │──▶│  MEM   │──▶│   WB   │
-│ Fetch  │   │ Decode │   │ Execute│   │ Memory │   │Writeback│
+│ Fetch  │   │ Decode │   │Execute │   │ Memory │   │Writeback│
 └────────┘   └────────┘   └────────┘   └────────┘   └────────┘
-                  ▲          │           │
-                  │          │           │
-                  └──────────┘           ▼
-               Forwarding          ┌──────────────┐
-               & Hazard            │ Address      │
-               Detection           │ Translation  │
-                                   │ TLB + PTW    │
-                                   └──────┬───────┘
-                                          │
-                                          ▼
-                                   ┌──────────────┐
-                                   │  Data Cache  │
-                                   └──────┬───────┘
-                                          │
-                                          ▼
-                                   ┌──────────────┐
-                                   │ Main Memory  │
-                                   └──────────────┘
+                 ▲          │           │
+                 │          │           ▼
+                 └──────────┘    ┌──────────────┐
+                  Forwarding    │ Address      │
+                  & Hazard      │ Translation  │
+                  Detection     │ TLB + PTW    │
+                                └──────┬───────┘
+                                       │
+                                       ▼
+                                ┌──────────────┐
+                                │  Data Cache  │
+                                └──────┬───────┘
+                                       │
+                                       ▼
+                                ┌──────────────┐
+                                │ Main Memory  │
+                                └──────────────┘
 ```
 
 ### Pipeline Control
@@ -151,50 +149,50 @@ The processor includes:
 The memory access path is organized as follows:
 
 ```text
-        Virtual Address
-               │
-               ▼
-        ┌─────────────┐
-        │     TLB     │
-        └──────┬──────┘
-               │
-          TLB Hit?
-           /     \
-         Yes      No
-          │        │
-          │        ▼
-          │  ┌──────────────┐
-          │  │ Page Table   │
-          │  │ Walker       │
-          │  └──────┬───────┘
-          │         │
-          │    TLB Refill
-          │         │
-          └────┬────┘
-               │
-               ▼
-        Physical Address
-               │
-               ▼
-        ┌─────────────┐
-        │ Data Cache  │
-        └──────┬──────┘
-               │
-          Cache Hit?
-           /     \
-         Yes      No
-          │        │
-          │        ▼
-          │  ┌─────────────┐
-          │  │ Main Memory │
-          │  └──────┬──────┘
-          │         │
-          │     Cache Refill
-          │         │
-          └────┬────┘
-               │
-               ▼
-          MEM Response
+       Virtual Address
+              │
+              ▼
+       ┌─────────────┐
+       │     TLB     │
+       └──────┬──────┘
+              │
+         TLB Hit?
+          /     \
+        Yes      No
+         │        │
+         │        ▼
+         │  ┌──────────────┐
+         │  │ Page Table   │
+         │  │ Walker       │
+         │  └──────┬───────┘
+         │         │
+         │    TLB Refill
+         │         │
+         └────┬────┘
+              │
+              ▼
+       Physical Address
+              │
+              ▼
+       ┌─────────────┐
+       │ Data Cache  │
+       └──────┬──────┘
+              │
+         Cache Hit?
+          /     \
+        Yes      No
+         │        │
+         │        ▼
+         │  ┌─────────────┐
+         │  │ Main Memory │
+         │  └──────┬──────┘
+         │         │
+         │     Cache Refill
+         │         │
+         └────┬────┘
+              │
+              ▼
+         MEM Response
 ```
 
 Address translation takes place before the physical-address cache lookup. A memory request waits until the required translation and memory response are available.
@@ -221,7 +219,7 @@ These counters can be used to evaluate cache and TLB behavior and analyze their 
 
 ## Verification and Testing
 
-The project uses a combination of directed testbenches, assembly programs, assertions, and a software golden reference model.
+The project uses directed testbenches, assembly programs, assertions, and a software golden reference model.
 
 ### Verification Strategy
 
@@ -260,8 +258,6 @@ The regression tracks the following events:
 - Cache hits and misses.
 - TLB hits and misses.
 - Page-table walks.
-
----
 
 ## Repository Structure
 
@@ -371,9 +367,9 @@ Select the required project branch:
 git checkout phase0-verification
 ```
 
-## Running the Project and Generating Waveforms
+## Running the Project
 
-Follow these commands from the project root directory.
+All commands should be executed from the project root directory.
 
 ### 1. Clean Previous Build Files
 
@@ -387,169 +383,93 @@ make clean
 make build
 ```
 
-### 3. Run All Phase Regression Tests
+### 3. Run a Test Program
+
+Run an assembly program located in `tb/programs/`:
 
 ```bash
-make regress
-```
-
-This runs the regression tests for all project phases.
-
-### 4. Generate Phase 0 and Phase 1 Waveforms
-
-Set the simulator path:
-
-```bash
-SIM=obj_dir/Vtb_core
-```
-
-Generate the Phase 0 waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase0_basic.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase0.vcd
-```
-
-Generate the Phase 1 waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase1_loaduse.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase1.vcd
-```
-
-### 5. Generate Phase 2 Waveforms
-
-Generate the branch prediction waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase2_branch.vcd
-```
-
-Generate the forwarding and branch-hazard waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_branch_hazard.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase2_forwarding.vcd
-```
-
-Generate the wrong-path flushing waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_wrongpath.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase2_wrongpath.vcd
-```
-
-Generate the exception-handling waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 1000 --trap-vector 0x100
-cp dump.vcd waves/phase2_exception.vcd
-```
-
-### 6. Generate Phase 3 Core-Level Waveforms
-
-Set the Phase 3 simulator path:
-
-```bash
-SIM=build_phase3/tb_core/Vtb_core
-```
-
-Generate the address translation waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase3_translation.s --sim "$SIM" --max-cycles 500
-cp dump.vcd waves/phase3_translation.vcd
-```
-
-Generate the page fault waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase3_page_fault.s --sim "$SIM" --max-cycles 500 --expect-faults 2 --skip-golden
-cp dump.vcd waves/phase3_page_fault.vcd
-```
-
-Generate the load-use hazard waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase1_loaduse_chain.s --sim "$SIM" --max-cycles 500
-cp dump.vcd waves/phase3_loaduse.vcd
-```
-
-Generate the branch prediction waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 500
-cp dump.vcd waves/phase3_branches.vcd
-```
-
-Generate the ECALL exception waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_trap_ecall.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
-cp dump.vcd waves/phase3_ecall.vcd
-```
-
-Generate the illegal-instruction exception waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
-cp dump.vcd waves/phase3_illegal.vcd
-```
-
-### 7. Check the Generated Waveforms
-
-List all generated waveform files:
-
-```bash
-ls -lh waves/
-```
-
-Check the total waveform storage size:
-
-```bash
-du -sh waves/
-```
-
-### 8. Open Waveforms Using GTKWave
-
-Open an individual waveform:
-
-```bash
-gtkwave waves/phase0.vcd
+make test PROGRAM=tb/programs/my_test.s
 ```
 
 For example:
 
 ```bash
-gtkwave waves/phase2_branch.vcd
-gtkwave waves/phase3_cache.vcd
-gtkwave waves/phase3_translation.vcd
+make test PROGRAM=tb/programs/sample_hazards.s
 ```
 
----
+The `sw/run_test.py` script automatically:
 
-**Notes:**
+1. Assembles the `.s` file into a `.hex` file using `sw/asm.py`.
+2. Runs the Verilator RTL simulation.
+3. Executes the reference model using `sw/golden_model.py`.
+4. Compares `retire_log.txt` against `golden_log.txt`.
+5. Reports whether the test passes or fails.
+
+The test program should terminate with an `ebreak` instruction.
+
+### 4. Run Phase Regression Tests
+
+**Option A: Run an Individual Phase**
+
+```bash
+make phase0
+make phase1
+make phase2
+make phase3
+```
+
+Each command executes the corresponding regression script in `sw/`.
+
+**Option B: Run All Phase Regression Tests**
+
+```bash
+make regress
+```
+
+The regression suites cover:
+
+| Phase | Verification Scope |
+|---|---|
+| Phase 0 | Basic RV32I instruction execution and retirement |
+| Phase 1 | Data forwarding, RAW hazards, and load-use stalls |
+| Phase 2 | Branch prediction, misprediction recovery, pipeline flushing, and exception handling |
+| Phase 3 | Cache, TLB, address translation, page faults, and memory operations |
+
+## Waveform Inspection
+
+After running a simulation, open its waveform using GTKWave:
+
+```bash
+gtkwave dump.vcd
+```
+
+### Suggested Signals
+
+| Phase | Signals to Inspect |
+|---|---|
+| Phase 0 | `clk`, `reset`, `pc`, `if_id`, `id_ex`, `ex_mem`, `mem_wb`, `retire_valid`, `retire_pc`, `retire_insn` |
+| Phase 1 | Phase 0 signals, `forward_a`, `forward_b`, `stall`, `flush`, `load_use_hazard` |
+| Phase 2 | Pipeline signals, `branch_taken`, `branch_target`, `predicted_pc`, `mispredict`, `flush` |
+| Phase 3 | Pipeline signals, `cache_hit`, `cache_miss`, `tlb_hit`, `tlb_miss`, `page_fault`, `mem_stall`, `translation_valid` |
+
+> **Note:** Signal names may differ depending on the RTL implementation. Expand the corresponding modules in GTKWave to locate the exact signal names.
+
+### Important Notes
+
+- `make test` runs one selected assembly program. Use the `PROGRAM` variable to choose a different test.
+- `make phase0` through `make phase3` run the complete regression suite for the selected phase.
+- `make regress` runs all four phase regression suites.
+- Each simulation may overwrite `dump.vcd`. Therefore, after running multiple tests, the file generally contains the waveform from the most recent simulation only.
+- To inspect a particular test waveform, rerun that test and then open `dump.vcd`.
+- The Phase 3 regression script uses its own build directory (`build_phase3`) for its core-level simulations.
+
+### Additional Waveform Notes
 
 - Waveform files (`.vcd`) are generated locally for debugging and verification. They are not committed to the Git repository.
 - The `waves/` directory is already present in the project.
 - Run the regression tests before generating the core-level waveforms.
 - The page-fault waveform command uses `--skip-golden` because it is intended for waveform inspection. The Phase 3 regression remains the authoritative verification.
 - Avoid running `make clean` after generating waveforms if you want to keep the build outputs and local simulation artifacts.
-
-Useful signals to inspect include:
-
-- Pipeline registers and valid signals.
-- Forwarding selection signals.
-- Load-use stall and bubble signals.
-- Branch prediction and misprediction signals.
-- Exception and redirect signals.
-- Memory-stage stalls.
-- TLB lookup and page-table walker states.
-- Cache request and response signals.
-- Instruction retirement.
-
-Waveform inspection is an important part of verifying correct pipeline operation.
 
 ## Documentation
 

@@ -6,11 +6,16 @@
 VERILATOR  = verilator
 PYTHON     ?= python3
 TOP_MODULE ?= tb_core
-BUILD_DIR  = obj_dir
-SIM_BIN    = $(BUILD_DIR)/V$(TOP_MODULE)
 
-PROGRAM    ?= tb/programs/sample_hazards.s
+BUILD_DIR = obj_dir
+SIM_BIN   = $(BUILD_DIR)/V$(TOP_MODULE)
+
+# Separate build directory for Verilator code coverage
+COV_DIR = obj_coverage
+COV_SIM = $(COV_DIR)/V$(TOP_MODULE)
+
 MAX_CYCLES ?= 1000
+PROGRAM ?= tb/programs/phase0_basic.s
 
 RTL_SRCS = rtl/rv32i_pkg.sv \
            rtl/regfile.sv \
@@ -43,8 +48,15 @@ VFLAGS = --binary --timing --trace --assert -Wall \
 .PHONY: all build test coverage regress \
         phase0 phase1 phase2 phase3 all-phases \
         cache-test assemble clean
+# Common Verilator flags (without a build directory)
 
-all: test
+
+# Default target
+all: regress
+
+# ------------------------------------------------------------
+# Normal build
+# ------------------------------------------------------------
 
 # ------------------------------------------------------------
 # Build and basic test
@@ -55,11 +67,17 @@ build: $(SIM_BIN)
 $(SIM_BIN): $(RTL_SRCS) $(TB_SRCS)
 	$(VERILATOR) $(VFLAGS) $(RTL_SRCS) $(TB_SRCS)
 
-test: build
-	$(PYTHON) sw/run_test.py $(PROGRAM) --sim $(SIM_BIN) --max-cycles $(MAX_CYCLES)
+# ------------------------------------------------------------
+# Run one program against the golden model
+# ------------------------------------------------------------
 
-assemble:
-	$(PYTHON) sw/asm.py $(PROGRAM)
+test: build
+	$(PYTHON) sw/run_test.py $(PROGRAM) \
+		--sim $(SIM_BIN) \
+		--max-cycles $(MAX_CYCLES)
+
+# Example:
+# make test PROGRAM=tb/programs/phase0_basic.s
 
 # ------------------------------------------------------------
 # Phase regression tests
@@ -85,13 +103,12 @@ regress: all-phases
 
 # ------------------------------------------------------------
 # Coverage
+
+# Verilator code coverage
 # ------------------------------------------------------------
 
 coverage:
 	mkdir -p logs cov_report
-	$(VERILATOR) $(VFLAGS) --coverage $(RTL_SRCS) $(TB_SRCS)
-	$(PYTHON) sw/run_test.py $(PROGRAM) --sim $(SIM_BIN) --max-cycles $(MAX_CYCLES)
-	@if [ -f logs/coverage.dat ]; then verilator_coverage --annotate cov_report logs/coverage.dat; elif [ -f coverage.dat ]; then verilator_coverage --annotate cov_report coverage.dat; fi
 
 # ------------------------------------------------------------
 # Cache unit test
@@ -111,3 +128,4 @@ cache-test:
 clean:
 	rm -rf $(BUILD_DIR) build_phase3 build_cache *.vcd \
 		retire_log.txt golden_log.txt logs cov_report coverage.dat
+
