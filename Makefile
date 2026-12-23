@@ -6,11 +6,16 @@
 VERILATOR  = verilator
 PYTHON     ?= python3
 TOP_MODULE ?= tb_core
-BUILD_DIR  = obj_dir
-SIM_BIN    = $(BUILD_DIR)/V$(TOP_MODULE)
 
-PROGRAM    ?= tb/programs/sample_hazards.s
+BUILD_DIR = obj_dir
+SIM_BIN   = $(BUILD_DIR)/V$(TOP_MODULE)
+
+# Separate build directory for Verilator code coverage
+COV_DIR = obj_coverage
+COV_SIM = $(COV_DIR)/V$(TOP_MODULE)
+
 MAX_CYCLES ?= 1000
+PROGRAM ?= tb/programs/phase0_basic.s
 
 RTL_SRCS = rtl/rv32i_pkg.sv \
            rtl/regfile.sv \
@@ -33,21 +38,25 @@ RTL_SRCS = rtl/rv32i_pkg.sv \
 
 TB_SRCS = tb/tb_core.sv
 
-VFLAGS = --binary --timing --trace --assert -Wall \
-         -Wno-SYNCASYNCNET -Wno-BLKSEQ \
-         --timescale 1ns/1ps \
-         -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM \
-         --top-module $(TOP_MODULE) \
-         --Mdir $(BUILD_DIR)
+# Common Verilator flags (without a build directory)
+BASE_VFLAGS = --binary --timing --trace --assert -Wall \
+              -Wno-SYNCASYNCNET -Wno-BLKSEQ \
+              --timescale 1ns/1ps \
+              -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM \
+              --top-module $(TOP_MODULE)
+
+VFLAGS = $(BASE_VFLAGS) --Mdir $(BUILD_DIR)
+COV_FLAGS = $(BASE_VFLAGS) --coverage --Mdir $(COV_DIR)
 
 .PHONY: all build test coverage regress \
         phase0 phase1 phase2 phase3 all-phases \
-        cache-test assemble clean
+        cache-test clean
 
-all: test
+# Default target
+all: regress
 
 # ------------------------------------------------------------
-# Build and basic test
+# Normal build
 # ------------------------------------------------------------
 
 build: $(SIM_BIN)
@@ -55,19 +64,23 @@ build: $(SIM_BIN)
 $(SIM_BIN): $(RTL_SRCS) $(TB_SRCS)
 	$(VERILATOR) $(VFLAGS) $(RTL_SRCS) $(TB_SRCS)
 
+# ------------------------------------------------------------
+# Run one program against the golden model
+# ------------------------------------------------------------
+
 test: build
-	$(PYTHON) sw/run_test.py $(PROGRAM) --sim $(SIM_BIN) --max-cycles $(MAX_CYCLES)
+	$(PYTHON) sw/run_test.py $(PROGRAM) \
+		--sim $(SIM_BIN) \
+		--max-cycles $(MAX_CYCLES)
 
-assemble:
-	$(PYTHON) sw/asm.py $(PROGRAM)
+# Example:
+# make test PROGRAM=tb/programs/phase0_basic.s
 
 # ------------------------------------------------------------
-# Phase regression tests
+# Individual phase regressions
 # ------------------------------------------------------------
 
-.PHONY: phase0 phase1 phase2 phase3 all-phases regress
-
-phase0:
+phase0: build
 	bash sw/phase0_regress.sh
 
 phase1: build
@@ -84,14 +97,25 @@ all-phases: phase0 phase1 phase2 phase3
 regress: all-phases
 
 # ------------------------------------------------------------
-# Coverage
+# Verilator code coverage
 # ------------------------------------------------------------
 
 coverage:
 	mkdir -p logs cov_report
-	$(VERILATOR) $(VFLAGS) --coverage $(RTL_SRCS) $(TB_SRCS)
-	$(PYTHON) sw/run_test.py $(PROGRAM) --sim $(SIM_BIN) --max-cycles $(MAX_CYCLES)
-	@if [ -f logs/coverage.dat ]; then verilator_coverage --annotate cov_report logs/coverage.dat; elif [ -f coverage.dat ]; then verilator_coverage --annotate cov_report coverage.dat; fi
+
+	# Remove old coverage results
+	rm -f coverage.dat
+
+	# Build a separate coverage-enabled simulator
+	$(VERILATOR) $(COV_FLAGS) $(RTL_SRCS) $(TB_SRCS)
+
+	# Run the selected program using the coverage simulator
+	$(PYTHON) sw/run_test.py $(PROGRAM) \
+		--sim $(COV_SIM) \
+		--max-cycles $(MAX_CYCLES)
+
+	# Generate annotated coverage report
+	verilator_coverage --annotate cov_report coverage.dat
 
 # ------------------------------------------------------------
 # Cache unit test
@@ -109,5 +133,6 @@ cache-test:
 # ------------------------------------------------------------
 
 clean:
-	rm -rf $(BUILD_DIR) build_phase3 build_cache *.vcd \
-		retire_log.txt golden_log.txt logs cov_report coverage.dat
+	rm -rf obj_dir obj_coverage build_phase3 build_cache \
+		*.vcd retire_log.txt golden_log.txt \
+		logs cov_report coverage.dat

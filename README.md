@@ -18,8 +18,8 @@ The project extends a baseline RV32I datapath with pipeline hazard handling, dyn
 - [Repository Structure](#repository-structure)
 - [Requirements](#requirements)
 - [Getting Started](#getting-started)
-- [Running Tests](#running-tests)
-- [Waveform Inspection](#waveform-inspection)
+- [Running the Project and Generating Waveforms
+](#running-the-project-and-generating-waveforms)
 - [Documentation](#documentation)
 - [Team Contributions](#team-contributions)
 - [Acknowledgment](#acknowledgment)
@@ -375,7 +375,12 @@ git checkout phase0-verification
 
 Follow these commands from the project root directory.
 
+
+## Running and Verification Guide
+
 ### 1. Clean Previous Build Files
+
+Remove previous build files, simulation outputs, and generated reports:
 
 ```bash
 make clean
@@ -383,151 +388,107 @@ make clean
 
 ### 2. Build the Processor
 
+Compile the RV32I pipelined processor and testbench using Verilator:
+
 ```bash
 make build
 ```
 
-### 3. Run All Phase Regression Tests
+### 3. Run a Test Program
+
+Run any assembly program located in `tb/programs/`:
+
+```bash
+make test PROGRAM=tb/programs/my_test.s
+```
+
+For example, to run the Phase 1 hazard test:
+
+```bash
+make test PROGRAM=tb/programs/sample_hazards.s
+```
+
+The `sw/run_test.py` script automatically:
+
+1. Assembles the `.s` file into a `.hex` file using `sw/asm.py`.
+2. Runs the Verilator RTL simulation.
+3. Executes the reference model using `sw/golden_model.py`.
+4. Compares `retire_log.txt` against `golden_log.txt`.
+5. Reports whether the test passes or fails.
+
+The test program should terminate with an `ebreak` instruction.
+
+### 4. Run Phase Regression Tests
+
+#### Option A: Run an Individual Phase
+
+Choose the phase you want to verify:
+
+```bash
+make phase0
+```
+
+```bash
+make phase1
+```
+
+```bash
+make phase2
+```
+
+```bash
+make phase3
+```
+
+Each command executes the corresponding regression script in `sw/`.
+
+#### Option B: Run All Phase Regression Tests
+
+To execute all phase regression suites sequentially:
 
 ```bash
 make regress
 ```
 
-This runs the regression tests for all project phases.
+The regression suites cover:
 
-### 4. Generate Phase 0 and Phase 1 Waveforms
+| Phase | Verification Scope |
+|---|---|
+| Phase 0 | Basic RV32I instruction execution and retirement |
+| Phase 1 | Data forwarding, RAW hazards, and load-use stalls |
+| Phase 2 | Branch prediction, misprediction recovery, pipeline flushing, and exception handling |
+| Phase 3 | Cache, TLB, address translation, page faults, and memory operations |
 
-Set the simulator path:
+### 5. View Simulation Waveforms
 
-```bash
-SIM=obj_dir/Vtb_core
-```
-
-Generate the Phase 0 waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase0_basic.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase0.vcd
-```
-
-Generate the Phase 1 waveform:
+After running a simulation, open its waveform using GTKWave:
 
 ```bash
-python3 sw/run_test.py tb/programs/phase1_loaduse.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase1.vcd
+gtkwave dump.vcd
 ```
 
-### 5. Generate Phase 2 Waveforms
+In GTKWave, expand the relevant modules and select the signals needed to inspect the processor behavior.
 
-Generate the branch prediction waveform:
+Suggested signals for each phase:
 
-```bash
-python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase2_branch.vcd
-```
+| Phase | Signals to Inspect |
+|---|---|
+| Phase 0 | `clk`, `reset`, `pc`, `if_id`, `id_ex`, `ex_mem`, `mem_wb`, `retire_valid`, `retire_pc`, `retire_insn` |
+| Phase 1 | Phase 0 signals, `forward_a`, `forward_b`, `stall`, `flush`, `load_use_hazard` |
+| Phase 2 | Pipeline signals, `branch_taken`, `branch_target`, `predicted_pc`, `mispredict`, `flush` |
+| Phase 3 | Pipeline signals, `cache_hit`, `cache_miss`, `tlb_hit`, `tlb_miss`, `page_fault`, `mem_stall`, `translation_valid` |
 
-Generate the forwarding and branch-hazard waveform:
+> **Note:** Signal names may differ depending on the RTL implementation. Expand the corresponding modules in GTKWave to locate the exact signal names.
 
-```bash
-python3 sw/run_test.py tb/programs/phase2_branch_hazard.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase2_forwarding.vcd
-```
+### Important Notes
 
-Generate the wrong-path flushing waveform:
+- `make test` runs one selected assembly program. Use the `PROGRAM` variable to choose a different test.
+- `make phase0` through `make phase3` run the complete regression suite for the selected phase.
+- `make regress` runs all four phase regression suites.
+- Each simulation may overwrite `dump.vcd`. Therefore, after running multiple tests, the file generally contains the waveform from the most recent simulation only.
+- To inspect a particular test waveform, rerun that test and then open `dump.vcd`.
+- The Phase 3 regression script uses its own build directory (`build_phase3`) for its core-level simulations.
 
-```bash
-python3 sw/run_test.py tb/programs/phase2_wrongpath.s --sim "$SIM" --max-cycles 1000
-cp dump.vcd waves/phase2_wrongpath.vcd
-```
-
-Generate the exception-handling waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 1000 --trap-vector 0x100
-cp dump.vcd waves/phase2_exception.vcd
-```
-
-### 6. Generate Phase 3 Core-Level Waveforms
-
-Set the Phase 3 simulator path:
-
-```bash
-SIM=build_phase3/tb_core/Vtb_core
-```
-
-Generate the address translation waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase3_translation.s --sim "$SIM" --max-cycles 500
-cp dump.vcd waves/phase3_translation.vcd
-```
-
-Generate the page fault waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase3_page_fault.s --sim "$SIM" --max-cycles 500 --expect-faults 2 --skip-golden
-cp dump.vcd waves/phase3_page_fault.vcd
-```
-
-Generate the load-use hazard waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase1_loaduse_chain.s --sim "$SIM" --max-cycles 500
-cp dump.vcd waves/phase3_loaduse.vcd
-```
-
-Generate the branch prediction waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_branch_all.s --sim "$SIM" --max-cycles 500
-cp dump.vcd waves/phase3_branches.vcd
-```
-
-Generate the ECALL exception waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_trap_ecall.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
-cp dump.vcd waves/phase3_ecall.vcd
-```
-
-Generate the illegal-instruction exception waveform:
-
-```bash
-python3 sw/run_test.py tb/programs/phase2_trap_illegal.s --sim "$SIM" --max-cycles 500 --trap-vector 0x100
-cp dump.vcd waves/phase3_illegal.vcd
-```
-
-### 7. Check the Generated Waveforms
-
-List all generated waveform files:
-
-```bash
-ls -lh waves/
-```
-
-Check the total waveform storage size:
-
-```bash
-du -sh waves/
-```
-
-### 8. Open Waveforms Using GTKWave
-
-Open an individual waveform:
-
-```bash
-gtkwave waves/phase0.vcd
-```
-
-For example:
-
-```bash
-gtkwave waves/phase2_branch.vcd
-gtkwave waves/phase3_cache.vcd
-gtkwave waves/phase3_translation.vcd
-```
-
----
 
 **Notes:**
 
